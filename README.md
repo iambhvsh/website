@@ -8,10 +8,11 @@
   </a>
   <h1>iambhvsh.in</h1>
   <p>
-    Source code for <a href="https://iambhvsh.in">iambhvsh.in</a>, the personal website of Bhavesh Patil.
+    Source code for <a href="https://iambhvsh.in">iambhvsh.in</a>, the personal website of Bhavesh Patil. Built from scratch on top of Material Design 3 Expressive guidelines without a third-party UI library.
   </p>
   <p>
     <a href="https://iambhvsh.in"><img src="https://img.shields.io/badge/site-iambhvsh.in-E8DEF8?style=flat&labelColor=6750A4&logo=googlechrome&logoColor=white" alt="Site: iambhvsh.in" /></a>
+    <img src="https://img.shields.io/badge/design-M3%20Expressive-E8DEF8?style=flat&labelColor=6750A4&logo=materialdesign&logoColor=white" alt="Material Design 3 Expressive" />
     <img src="https://img.shields.io/badge/svelte-5-E8DEF8?style=flat&labelColor=6750A4&logo=svelte&logoColor=white" alt="Svelte 5" />
     <img src="https://img.shields.io/badge/typescript-5.7-E8DEF8?style=flat&labelColor=6750A4&logo=typescript&logoColor=white" alt="TypeScript" />
     <img src="https://img.shields.io/badge/vite-6-E8DEF8?style=flat&labelColor=6750A4&logo=vite&logoColor=white" alt="Vite 6" />
@@ -31,9 +32,18 @@
 ## Stack
 
 - **UI**: Svelte 5, TypeScript, Vite 6
-- **Styling**: Custom CSS tokens, `material-shapes-ts`, `@fontsource-variable/google-sans-flex`, Material Symbols (`unplugin-icons`)
+- **Design**: Material Design 3 Expressive tokens, `material-shapes-ts`, `@fontsource-variable/google-sans-flex`, Material Symbols (`unplugin-icons`)
 - **API**: Vercel Function (`api/music.ts`) with `@vercel/functions` and matching Vite dev middleware for `/api/music`
 - **Tooling**: `svelte-check`, Prettier (`prettier-plugin-svelte`), `pnpm`
+
+## Design System
+
+Very few web portfolios implement Material Design 3 Expressive directly in CSS and SVG without relying on a prebuilt component kit. Everything here is written from scratch around the M3 Expressive spec:
+
+- **Tonal Color System**: Light and dark surface hierarchy (`--sf-lowest` through `--sf4`) with primary, secondary, and tertiary container roles in `src/styles/tokens.css`
+- **Morphing Shapes**: Interactive Material shape masks and SVG path morphing via `material-shapes-ts` (`src/lib/ui/Shape.svelte`, `src/lib/utils/morpher.ts`), paired with expressive hover/press corner radius transitions on cards and pills
+- **Typography & Icons**: Variable `Google Sans Flex` (`@fontsource-variable/google-sans-flex`) with Material Symbols (`@iconify-json/material-symbols`)
+- **Expressive Motion**: Emphasized easing and spring-like curves (`src/styles/transitions.css`) with full `prefers-reduced-motion` support
 
 ## Routes
 
