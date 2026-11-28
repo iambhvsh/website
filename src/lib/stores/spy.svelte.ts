@@ -5,11 +5,7 @@ export interface ScrollSpyOptions {
 }
 
 export function createScrollSpy(options: ScrollSpyOptions) {
-  const {
-    sectionIds,
-    aliases = {},
-    triggerRatio = 0.25,
-  } = options;
+  const { sectionIds, aliases = {}, triggerRatio = 0.25 } = options;
 
   let activeId = $state<string>('');
   let isScrolled = $state(false);
@@ -52,17 +48,13 @@ export function createScrollSpy(options: ScrollSpyOptions) {
     const y = window.scrollY;
     updateScrolledState(y);
 
-    const atBottom =
-      window.innerHeight + y >= document.documentElement.scrollHeight - 8;
+    const atBottom = window.innerHeight + y >= document.documentElement.scrollHeight - 8;
     if (atBottom) {
       activeId = findLastPresentSection();
       return;
     }
 
-    const triggerY = Math.max(
-      120,
-      Math.min(220, Math.round(window.innerHeight * triggerRatio))
-    );
+    const triggerY = Math.max(120, Math.min(220, Math.round(window.innerHeight * triggerRatio)));
     activeId = findActiveSection(triggerY);
   }
 

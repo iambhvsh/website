@@ -1,14 +1,7 @@
-import type { Component } from 'svelte';
+import type { DeviceItem } from '$lib/types';
 import EarbudsIcon from '~icons/material-symbols/earbuds-outline-rounded';
 import LaptopMacIcon from '~icons/material-symbols/laptop-mac-outline-rounded';
 import SmartphoneIcon from '~icons/material-symbols/smartphone-outline';
-
-export interface DeviceItem {
-  name: string;
-  description: string;
-  icon: Component;
-  href?: string;
-}
 
 export const DEVICES: readonly DeviceItem[] = [
   {

@@ -1,89 +1,117 @@
-# Bhavesh Patil — Svelte 5 Portfolio
+<div align="center">
+  <a href="https://iambhvsh.in">
+    <img
+      src="https://images.weserv.nl/?url=github.com/iambhvsh.png&w=320&h=320&fit=cover&mask=circle&maxage=1d"
+      width="104"
+      alt="Bhavesh Patil"
+    />
+  </a>
+  <h1>iambhvsh.in</h1>
+  <p>
+    Source code for <a href="https://iambhvsh.in">iambhvsh.in</a>, the personal website of Bhavesh Patil.
+  </p>
+  <p>
+    <a href="https://iambhvsh.in"><img src="https://img.shields.io/badge/site-iambhvsh.in-E8DEF8?style=flat&labelColor=6750A4&logo=googlechrome&logoColor=white" alt="Site: iambhvsh.in" /></a>
+    <img src="https://img.shields.io/badge/svelte-5-E8DEF8?style=flat&labelColor=6750A4&logo=svelte&logoColor=white" alt="Svelte 5" />
+    <img src="https://img.shields.io/badge/typescript-5.7-E8DEF8?style=flat&labelColor=6750A4&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/vite-6-E8DEF8?style=flat&labelColor=6750A4&logo=vite&logoColor=white" alt="Vite 6" />
+    <img src="https://img.shields.io/badge/deploy-vercel-E8DEF8?style=flat&labelColor=6750A4&logo=vercel&logoColor=white" alt="Vercel" />
+  </p>
+  <p>
+    <a href="https://iambhvsh.in">Website</a>
+    &nbsp;&nbsp;
+    <a href="https://writing.iambhvsh.in">Writing</a>
+    &nbsp;&nbsp;
+    <a href="https://github.com/iambhvsh">GitHub</a>
+    &nbsp;&nbsp;
+    <a href="https://www.last.fm/user/iambhvsh">Last.fm</a>
+  </p>
+</div>
 
-Modular Svelte 5 + TypeScript + Vite rewrite of the single-file portfolio using:
+## Stack
 
-- **Shapes & Morphing**: [`material-shapes-ts`](https://github.com/ruanspies/material-shapes-ts) (`MaterialShapes`, `animateMorph`, `roundedPolygonToPath`) wrapped in a reusable `<Shape>` component and `<Badge>` primitive.
-- **Variable Font**: [`@fontsource-variable/google-sans-flex`](https://www.npmjs.com/package/@fontsource-variable/google-sans-flex) self-hosted via Vite with full `wght`, `wdth`, and `ROND` variable axis support.
-- **Tree-Shakeable Material Icons**: [`unplugin-icons`](https://github.com/unplugin/unplugin-icons) + `@iconify-json/material-symbols` compiling only statically imported icons (`src/lib/icons/index.ts`) into inline Svelte SVG components at build time.
+- **UI**: Svelte 5, TypeScript, Vite 6
+- **Styling**: Custom CSS tokens, `material-shapes-ts`, `@fontsource-variable/google-sans-flex`, Material Symbols (`unplugin-icons`)
+- **API**: Vercel Function (`api/music.ts`) with `@vercel/functions` and matching Vite dev middleware for `/api/music`
+- **Tooling**: `svelte-check`, Prettier (`prettier-plugin-svelte`), `pnpm`
 
-## Quick Start
+## Routes
 
-```bash
-npm install
-npm run dev
-```
+- `/`: Home, hero portrait, and navigation
+- `/about`: Background, tech stack, devices, and interests
+- `/work`: Web, Android, and CLI projects
+- `/writing`: Posts loaded from `https://writing.iambhvsh.in/rss.xml`
+- `/music`: Last.fm recent/now-playing status (`/api/music`), synced lyrics, iTunes 30s previews, and playlists
+- `/mac`: MacBook Air setup and macOS apps
+- `/phone`: Android phone setup and mobile apps
+- `/resume`: Rewrites to `/resume.pdf`
 
-Other scripts:
-
-```bash
-npm run check   # TypeScript + Svelte type checking
-npm run build   # Production build to dist/
-npm run preview # Preview production build locally
-```
-
-## Project Structure
+## Layout
 
 ```text
-├── index.html                      # Entry HTML + SEO & JSON-LD metadata
-├── package.json
-├── svelte.config.js
-├── tsconfig.json
-├── vite.config.ts                  # Svelte + unplugin-icons + path aliases
-└── src/
-    ├── main.ts                     # Loads Google Sans Flex + global CSS + mounts App
-    ├── App.svelte                  # Root layout + scroll spy
-    ├── env.d.ts               # Vite, Svelte & unplugin-icons types
-    ├── styles/
-    │   ├── tokens.css              # Material 3 Expressive light/dark palette & radii
-    │   ├── typography.css          # Google Sans Flex variable font classes
-    │   └── base.css                # Global resets, layout helpers, reduced motion
-    └── lib/
-        ├── shapes/
-        │   └── index.ts            # material-shapes-ts wrapper & M3E spring easing
-        ├── icons/
-        │   └── index.ts            # Tree-shakeable static Material Symbols imports
-        ├── stores/
-        │   ├── theme.svelte.ts     # Reactive light/dark theme toggle
-        │   └── spy.svelte.ts # Reusable IntersectionObserver scroll spy
-        ├── services/
-        │   ├── music.ts           # Last.fm latest-song + iTunes 600px artwork API
-        │   └── feed.ts              # Writing RSS feed parser
-        ├── data/                   # Typed content modules (easy to edit)
-        │   ├── site.ts
-        │   ├── projects.ts
-        │   ├── stack.ts
-        │   ├── devices.ts
-        │   ├── interests.ts
-        │   └── links.ts
-        └── components/
-            ├── ui/                 # Reusable M3E primitives
-            │   ├── Button.svelte
-            │   ├── Card.svelte
-            │   ├── Chip.svelte
-            │   ├── Github.svelte
-            │   ├── Shape.svelte
-            │   ├── Section.svelte
-            │   ├── Badge.svelte
-            │   ├── Stat.svelte
-            │   ├── Panel.svelte
-            │   ├── Pill.svelte
-            │   └── index.ts
-            └── sections/           # Modular page sections & cards
-                ├── Header.svelte
-                ├── Hero.svelte
-                ├── About.svelte
-                ├── Stack.svelte
-                ├── Project.svelte
-                ├── Projects.svelte
-                ├── Listening.svelte
-                ├── Device.svelte
-                ├── Devices.svelte
-                ├── Interests.svelte
-                ├── Post.svelte
-                ├── Writing.svelte
-                ├── Sponsor.svelte
-                ├── Link.svelte
-                ├── Links.svelte
-                ├── Footer.svelte
-                └── index.ts
+api/
+  music.ts              # Serverless proxy for Last.fm user.getRecentTracks
+public/
+  .well-known/
+    ai-catalog.json     # ARD v1.0 catalog manifest
+  media/                # WebP device images and app thumbnails
+  llms.txt              # Plain-text site index
+  resume.pdf
+  robots.txt
+  sitemap.xml
+src/
+  lib/
+    api/                # Last.fm, iTunes, lyrics, and RSS fetchers
+    config/             # Site constants, route metadata, navigation
+    data/               # Static lists (projects, devices, stack, interests, playlist)
+    features/           # Route views and page components
+    stores/             # Rune-based state (router, theme, listening, scroll spy)
+    types/              # Shared TypeScript types
+    ui/                 # Base primitives (Shape, Card, Button, Subhero, Split, Wave)
+    utils/              # DOM, SEO, media, morpher, RSS parser, URL helpers
+  styles/               # Tokens, typography, layout, transitions
 ```
+
+## Local Development
+
+Requires Node.js 20+ and `pnpm`.
+
+```bash
+pnpm install
+```
+
+Add a `.env` file in the root (see `.env.example`) for `/api/music`:
+
+```env
+LASTFM_API_KEY=your_lastfm_api_key
+```
+
+Start the dev server:
+
+```bash
+pnpm dev
+```
+
+## Scripts
+
+- `pnpm dev`: Run Vite dev server with local `/api/music` middleware
+- `pnpm build`: Build production assets into `dist/`
+- `pnpm preview`: Serve `dist/` locally
+- `pnpm check`: Run `svelte-check` against `tsconfig.json`
+- `pnpm format`: Format files with Prettier
+- `pnpm format:check`: Verify formatting
+
+## Deployment
+
+Deployed on Vercel via `vercel.json`:
+
+- Build command: `pnpm build`
+- Output directory: `dist`
+- SPA rewrites exclude `/api/*`, `/media/*`, `/.well-known/*`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/resume.pdf`, and `/favicon.ico`
+- Security headers and immutable caching for `/media/*`
+
+## Support & Contact
+
+- Email: `iambhvsh@proton.me`
+- GitHub: [@iambhvsh](https://github.com/iambhvsh)
+- Sponsors: [GitHub Sponsors](https://github.com/sponsors/iambhvsh), [Buy Me a Coffee](https://www.buymeacoffee.com/iambhvsh)

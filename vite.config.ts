@@ -22,7 +22,7 @@ function localMusicApiPlugin(): Plugin {
           return;
         }
         try {
-          const mod = await server.ssrLoadModule('/src/lib/services/lastfm.ts');
+          const mod = await server.ssrLoadModule('/src/lib/api/lastfm.ts');
           const track = await mod.fetchLastFmLatestTrack(apiKey, 10000);
           res.statusCode = 200;
           res.end(JSON.stringify(track));

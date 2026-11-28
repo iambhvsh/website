@@ -95,8 +95,29 @@ body {
   font-size: 28px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--p);
+  outline-offset: 3px;
+}
 
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 200;
+  padding: 10px 18px;
+  border-radius: var(--r-full);
+  background: var(--p);
+  color: var(--onp);
+  text-decoration: none;
+  transition: top var(--dur-short4) var(--ease-emphasized-decel);
+}
+
+.skip-link:focus-visible {
+  top: 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {

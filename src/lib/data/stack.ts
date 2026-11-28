@@ -1,20 +1,9 @@
-export interface StackGroup {
-  title: string;
-  items: readonly string[];
-}
+import type { StackGroup } from '$lib/types';
 
 export const STACK_GROUPS: readonly StackGroup[] = [
   {
     title: 'Web',
-    items: [
-      'Next.js',
-      'React',
-      'Svelte',
-      'Tailwind CSS',
-      'GSAP',
-      'TypeScript',
-      'JavaScript',
-    ],
+    items: ['Next.js', 'React', 'Svelte', 'Tailwind CSS', 'GSAP', 'TypeScript', 'JavaScript'],
   },
   {
     title: 'Android',

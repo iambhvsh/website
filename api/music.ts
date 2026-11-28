@@ -2,11 +2,7 @@ import { metric } from '@vercel/functions';
 
 // ── URL helpers ──────────────────────────────────────────────────────────────
 
-function sanitizeHttpsUrl(
-  raw: unknown,
-  allowedDomains: readonly string[],
-  fallback = ''
-): string {
+function sanitizeHttpsUrl(raw: unknown, allowedDomains: readonly string[], fallback = ''): string {
   if (typeof raw !== 'string') return fallback;
   const trimmed = raw.trim();
   if (!trimmed) return fallback;
@@ -15,9 +11,7 @@ function sanitizeHttpsUrl(
     if (parsed.protocol !== 'https:') return fallback;
     if (parsed.username || parsed.password) return fallback;
     const host = parsed.hostname.toLowerCase();
-    const allowed = allowedDomains.some(
-      (domain) => host === domain || host.endsWith(`.${domain}`)
-    );
+    const allowed = allowedDomains.some((domain) => host === domain || host.endsWith(`.${domain}`));
     return allowed ? parsed.toString() : fallback;
   } catch {
     return fallback;
@@ -74,9 +68,13 @@ const MAX_FIELD_LENGTH = 300;
 const LASTFM_DEFAULT_ART_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
 const LASTFM_IMAGE_SIZES = ['mega', 'extralarge', 'large', 'medium', 'small'] as const;
 
-interface LastFmImage { '#text'?: unknown; size?: unknown; }
+interface LastFmImage {
+  '#text'?: unknown;
+  size?: unknown;
+}
 interface RawLastFmTrack {
-  name?: unknown; url?: unknown;
+  name?: unknown;
+  url?: unknown;
   artist?: { '#text'?: unknown };
   album?: { '#text'?: unknown };
   date?: { '#text'?: unknown };
@@ -84,7 +82,8 @@ interface RawLastFmTrack {
   '@attr'?: { nowplaying?: unknown };
 }
 interface LastFmRecentTracksResponse {
-  error?: unknown; message?: unknown;
+  error?: unknown;
+  message?: unknown;
   recenttracks?: { track?: RawLastFmTrack | RawLastFmTrack[] };
 }
 
@@ -95,11 +94,16 @@ function readSafeText(value: unknown, fallback = ''): string {
 }
 
 function stripBrackets(value: string): string {
-  let out = ''; let depth = 0;
+  let out = '';
+  let depth = 0;
   for (const ch of value) {
-    if (ch === '(' || ch === '[') { depth += 1; }
-    else if ((ch === ')' || ch === ']') && depth > 0) { depth -= 1; }
-    else if (depth === 0) { out += ch; }
+    if (ch === '(' || ch === '[') {
+      depth += 1;
+    } else if ((ch === ')' || ch === ']') && depth > 0) {
+      depth -= 1;
+    } else if (depth === 0) {
+      out += ch;
+    }
   }
   return out;
 }
@@ -207,7 +211,10 @@ export async function GET(request: Request): Promise<Response> {
     outcome = rateLimited ? 'rate_limited' : 'error';
     console.error('Failed to fetch Last.fm track:', err instanceof Error ? err.message : err);
     return Response.json(
-      { error: rateLimited ? 'Last.fm rate limit exceeded' : 'Failed to fetch latest track', rateLimited },
+      {
+        error: rateLimited ? 'Last.fm rate limit exceeded' : 'Failed to fetch latest track',
+        rateLimited,
+      },
       { status: rateLimited ? 429 : 502, headers: { 'Cache-Control': 'no-store' } }
     );
   } finally {

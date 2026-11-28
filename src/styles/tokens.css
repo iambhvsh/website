@@ -1,29 +1,30 @@
 :root {
-  --font-sans: 'Google Sans Flex Variable', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
+  --font-sans:
+    'Google Sans Flex Variable', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
 
   /* Material 3 Expressive: Light palette */
-  --bg: #fdf7ff;
+  --bg: #fef7ff;
   --sf-lowest: #ffffff;
-  --sf: #f3edf7;
-  --sf2: #ece6f0;
-  --sf3: #e6e0e9;
-  --sf4: #dfd8e3;
+  --sf: #f7f2fa;
+  --sf2: #f3edf7;
+  --sf3: #ece6f0;
+  --sf4: #e6e0e9;
   --on: #1d1b20;
   --onv: #49454f;
   --ol: #79747e;
   --ol-v: #cac4d0;
-  --p: #6750a4;
+  --p: #6547b8;
   --onp: #ffffff;
-  --pc: #eaddff;
-  --onpc: #21005d;
-  --s: #625b71;
+  --pc: #e8ddff;
+  --onpc: #20005e;
+  --s: #5f5778;
   --ons: #ffffff;
-  --sc: #e8def8;
-  --onsc: #1d192b;
-  --t: #7d5260;
+  --sc: #e6defc;
+  --onsc: #1b1530;
+  --t: #8c4767;
   --ont: #ffffff;
-  --tc: #ffd8e4;
-  --ontc: #31111d;
+  --tc: #ffd8e7;
+  --ontc: #390722;
 
   --r-xs: 4px;
   --r-sm: 8px;
@@ -38,6 +39,11 @@
   --r-card: var(--r-xl);
   --r-card-hover: 36px;
   --r-card-press: var(--r-lg);
+  --r-pill-btn: 24px;
+  --r-pill-hover: 18px;
+
+  --hero-pad-desktop: 96px 0 80px;
+  --hero-pad-mobile: 72px 0 64px;
 
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --spring-fast: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -61,14 +67,58 @@
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
     --spring: linear(
-      0, 0.0440, 0.1478, 0.2786, 0.4151, 0.5438, 0.6575, 0.7530, 0.8299,
-      0.8895, 0.9340, 0.9658, 0.9876, 1.0015, 1.0097, 1.0138, 1.0151, 1.0147,
-      1.0132, 1.0113, 1.0092, 1.0072, 1.0055, 1.0040, 1
+      0,
+      0.044,
+      0.1478,
+      0.2786,
+      0.4151,
+      0.5438,
+      0.6575,
+      0.753,
+      0.8299,
+      0.8895,
+      0.934,
+      0.9658,
+      0.9876,
+      1.0015,
+      1.0097,
+      1.0138,
+      1.0151,
+      1.0147,
+      1.0132,
+      1.0113,
+      1.0092,
+      1.0072,
+      1.0055,
+      1.004,
+      1
     );
     --spring-fast: linear(
-      0, 0.0778, 0.2561, 0.4688, 0.6716, 0.8394, 0.9624, 1.0410, 1.0820,
-      1.0947, 1.0887, 1.0724, 1.0524, 1.0329, 1.0166, 1.0045, 0.9967, 0.9925,
-      0.9911, 0.9915, 0.9930, 0.9948, 0.9967, 0.9983, 1
+      0,
+      0.0778,
+      0.2561,
+      0.4688,
+      0.6716,
+      0.8394,
+      0.9624,
+      1.041,
+      1.082,
+      1.0947,
+      1.0887,
+      1.0724,
+      1.0524,
+      1.0329,
+      1.0166,
+      1.0045,
+      0.9967,
+      0.9925,
+      0.9911,
+      0.9915,
+      0.993,
+      0.9948,
+      0.9967,
+      0.9983,
+      1
     );
   }
 }
@@ -85,18 +135,18 @@
     --onv: #cac4d0;
     --ol: #938f99;
     --ol-v: #49454f;
-    --p: #d0bcff;
-    --onp: #381e72;
-    --pc: #4f378b;
-    --onpc: #eaddff;
-    --s: #ccc2dc;
-    --ons: #332d41;
-    --sc: #4a4458;
-    --onsc: #e8def8;
-    --t: #efb8c8;
-    --ont: #492532;
-    --tc: #633b48;
-    --ontc: #ffd8e4;
+    --p: #cfbcff;
+    --onp: #361688;
+    --pc: #4d319f;
+    --onpc: #e8ddff;
+    --s: #c8bfe2;
+    --ons: #312948;
+    --sc: #473f5f;
+    --onsc: #e6defc;
+    --t: #f9b1ce;
+    --ont: #541c38;
+    --tc: #6f314f;
+    --ontc: #ffd8e7;
     color-scheme: dark;
   }
 }
@@ -112,17 +162,17 @@
   --onv: #cac4d0;
   --ol: #938f99;
   --ol-v: #49454f;
-  --p: #d0bcff;
-  --onp: #381e72;
-  --pc: #4f378b;
-  --onpc: #eaddff;
-  --s: #ccc2dc;
-  --ons: #332d41;
-  --sc: #4a4458;
-  --onsc: #e8def8;
-  --t: #efb8c8;
-  --ont: #492532;
-  --tc: #633b48;
-  --ontc: #ffd8e4;
+  --p: #cfbcff;
+  --onp: #361688;
+  --pc: #4d319f;
+  --onpc: #e8ddff;
+  --s: #c8bfe2;
+  --ons: #312948;
+  --sc: #473f5f;
+  --onsc: #e6defc;
+  --t: #f9b1ce;
+  --ont: #541c38;
+  --tc: #6f314f;
+  --ontc: #ffd8e7;
   color-scheme: dark;
 }

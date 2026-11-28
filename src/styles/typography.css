@@ -23,7 +23,9 @@
 
 .hero {
   font-weight: 900;
-  font-variation-settings: 'ROND' 40, 'wdth' 112.5;
+  font-variation-settings:
+    'ROND' 40,
+    'wdth' 112.5;
 }
 
 .inline {

@@ -1,86 +1,7 @@
 import { flushSync } from 'svelte';
+import { NOT_FOUND_ROUTE, ROUTE_ORDER, ROUTES, type RouteMatch } from '$lib/config';
 
-export type RouteId =
-  | 'home'
-  | 'about'
-  | 'work'
-  | 'writing'
-  | 'music'
-  | 'mac'
-  | 'phone'
-  | 'not-found';
-
-export interface RouteMatch {
-  id: RouteId;
-  path: string;
-  navId: string;
-  title: string;
-}
-
-const ROUTES: Record<string, Omit<RouteMatch, 'path'>> = {
-  '/': {
-    id: 'home',
-    navId: '',
-    title: 'Bhavesh Patil',
-  },
-  '/about': {
-    id: 'about',
-    navId: 'about',
-    title: 'About Bhavesh',
-  },
-  '/work': {
-    id: 'work',
-    navId: 'work',
-    title: "Bhavesh's Projects",
-  },
-  '/writing': {
-    id: 'writing',
-    navId: 'writing',
-    title: "Bhavesh's Writings",
-  },
-  '/music': {
-    id: 'music',
-    navId: 'music',
-    title: "Bhavesh's Music",
-  },
-  '/playing': {
-    id: 'music',
-    navId: 'music',
-    title: "Bhavesh's Music",
-  },
-  '/now': {
-    id: 'music',
-    navId: 'music',
-    title: "Bhavesh's Music",
-  },
-  '/mac': {
-    id: 'mac',
-    navId: 'mac',
-    title: "Bhavesh's Mac",
-  },
-  '/phone': {
-    id: 'phone',
-    navId: 'phone',
-    title: "Bhavesh's Phone",
-  },
-};
-
-const ROUTE_ORDER: Record<RouteId, number> = {
-  home: 0,
-  about: 1,
-  work: 2,
-  writing: 3,
-  music: 4,
-  mac: 5,
-  phone: 6,
-  'not-found': 7,
-};
-
-const NOT_FOUND_ROUTE: Omit<RouteMatch, 'path'> = {
-  id: 'not-found',
-  navId: '',
-  title: 'Page not found',
-};
+export type { RouteId, RouteMatch } from '$lib/config';
 
 function normalizePath(pathname: string): string {
   if (!pathname || pathname === '/') return '/';
@@ -134,9 +55,12 @@ class RouterStore {
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const doc = typeof document !== 'undefined' ? (document as Document & {
-      startViewTransition?: (cb: () => void) => ViewTransitionHandle;
-    }) : undefined;
+    const doc =
+      typeof document !== 'undefined'
+        ? (document as Document & {
+            startViewTransition?: (cb: () => void) => ViewTransitionHandle;
+          })
+        : undefined;
 
     if (routeChanged && doc?.startViewTransition && !prefersReduced) {
       try {
@@ -229,7 +153,12 @@ class RouterStore {
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
-      if (url.pathname === '/resume' || url.pathname.startsWith('/assets/')) return;
+      if (
+        url.pathname === '/resume' ||
+        url.pathname === '/resume.pdf' ||
+        url.pathname.startsWith('/media/')
+      )
+        return;
 
       event.preventDefault();
       this.navigate(`${url.pathname}${url.search}${url.hash}`);

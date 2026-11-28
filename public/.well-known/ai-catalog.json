@@ -1,0 +1,22 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Bhavesh Patil"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:iambhvsh.in:docs:llms-txt",
+      "displayName": "Site Directory for AI Agents",
+      "description": "Concise overview of Bhavesh Patil's portfolio, projects, writing, music, and setup pages.",
+      "type": "text/markdown",
+      "url": "https://iambhvsh.in/llms.txt",
+      "representativeQueries": [
+        "who is Bhavesh Patil",
+        "what projects has iambhvsh built",
+        "read Bhavesh Patil's writing and setup"
+      ],
+      "tags": ["portfolio", "software-developer", "projects", "writing"],
+      "version": "1.0.0"
+    }
+  ]
+}

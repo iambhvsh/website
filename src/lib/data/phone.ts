@@ -11,14 +11,14 @@ import PlayCircleIcon from '~icons/material-symbols/play-circle-outline-rounded'
 import SendIcon from '~icons/material-symbols/send-outline-rounded';
 import SmartphoneIcon from '~icons/material-symbols/smartphone-outline';
 import StorefrontIcon from '~icons/material-symbols/storefront-outline-rounded';
-import type { SpecItem, SetupApp } from './mac';
+import type { SetupApp, SpecItem } from '$lib/types';
 
 export const PHONE_SPECS: readonly SpecItem[] = [
   { label: 'Device', value: 'Motorola Edge 50 Fusion', icon: SmartphoneIcon },
   { label: 'Chip', value: 'Snapdragon 7s Gen 2', icon: MemoryIcon },
   { label: 'Memory', value: '12GB RAM', icon: MemoryIcon },
   { label: 'Storage', value: '256GB', icon: HardDriveIcon },
-  { label: 'OS', value: 'Android 16 · PixelOS', icon: AndroidIcon },
+  { label: 'OS', value: 'Android 16, PixelOS', icon: AndroidIcon },
 ];
 
 export const PHONE_APPS: readonly SetupApp[] = [
@@ -28,7 +28,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     description:
       'Privacy-first, offline-first Android bookmark manager I built with link previews, collections, tags, reminders and biometric lock.',
     icon: BookmarksIcon,
-    image: '/assets/thumbs/shelf.png',
+    image: '/media/thumbs/shelf.webp',
     imageKind: 'banner',
     url: 'https://shelf.iambhvsh.in',
   },
@@ -38,7 +38,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     description:
       'Privacy-first, fully offline expense tracker in Material 3 Expressive with a spending dashboard and zero analytics.',
     icon: AccountBalanceWalletIcon,
-    image: '/assets/thumbs/outflow.png',
+    image: '/media/thumbs/outflow.webp',
     imageKind: 'icon',
     stageColor: '#04a6ba',
     url: 'https://github.com/iambhvsh/outflow',
@@ -48,7 +48,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Music',
     description: 'Clean, focused music client for everyday listening.',
     icon: MusicNoteIcon,
-    image: '/assets/thumbs/koda.png',
+    image: '/media/thumbs/koda.webp',
     imageKind: 'banner',
     url: 'https://github.com/Ivorisnoob/Koda',
   },
@@ -57,16 +57,17 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Transfer',
     description: 'Instant cross-device file transfers between Android and Mac.',
     icon: SendIcon,
-    image: '/assets/thumbs/blip.jpg',
+    image: '/media/thumbs/blip.webp',
     imageKind: 'banner',
     url: 'https://blip.net',
   },
   {
     name: 'YouTube (Morphe)',
     category: 'Video',
-    description: 'YouTube patched via Morphe for ad-free playback, SponsorBlock and background play.',
+    description:
+      'YouTube patched via Morphe for ad-free playback, SponsorBlock and background play.',
     icon: PlayCircleIcon,
-    image: '/assets/thumbs/youtube.png',
+    image: '/media/thumbs/youtube.webp',
     imageKind: 'icon',
     stageColor: '#fe0838',
     url: 'https://morphe.software',
@@ -76,7 +77,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Patcher',
     description: 'Open-source Android app patcher by the Morphe Team.',
     icon: BuildIcon,
-    image: '/assets/thumbs/morphe-manager.png',
+    image: '/media/thumbs/morphe.webp',
     imageKind: 'icon',
     stageColor: '#1e5ba9',
     url: 'https://github.com/MorpheApp/morphe-manager',
@@ -86,7 +87,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Apps',
     description: 'Clean, open-source Android app store for discovering and updating apps.',
     icon: StorefrontIcon,
-    image: '/assets/thumbs/orion-store.png',
+    image: '/media/thumbs/orion.webp',
     imageKind: 'icon',
     stageColor: '#666ae2',
     url: 'https://orionstore.pages.dev',
@@ -96,7 +97,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Security',
     description: 'End-to-end encrypted password, alias and passkey manager.',
     icon: LockIcon,
-    image: '/assets/thumbs/proton-pass.png',
+    image: '/media/thumbs/proton.webp',
     imageKind: 'banner',
     url: 'https://proton.me/pass',
   },
@@ -105,7 +106,7 @@ export const PHONE_APPS: readonly SetupApp[] = [
     category: 'Development',
     description: 'Lightweight code editor and Git client for quick edits right on Android.',
     icon: CodeIcon,
-    image: '/assets/thumbs/spck-editor.png',
+    image: '/media/thumbs/spck.webp',
     imageKind: 'icon',
     stageColor: '#161c25',
     url: 'https://spck.io',

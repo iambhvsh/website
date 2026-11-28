@@ -1,16 +1,10 @@
-import type { Component } from 'svelte';
+import type { InterestItem } from '$lib/types';
 import CropSquareIcon from '~icons/material-symbols/crop-square-outline-rounded';
 import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
 import FlightIcon from '~icons/material-symbols/flight-rounded';
 import MovieIcon from '~icons/material-symbols/movie-outline-rounded';
 import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
 import SkullIcon from '~icons/material-symbols/skull-outline';
-
-export interface InterestItem {
-  label: string;
-  icon: Component;
-  href?: string;
-}
 
 export const INTERESTS: readonly InterestItem[] = [
   { label: 'Aviation', icon: FlightIcon },

@@ -1,13 +1,4 @@
-export type ProjectCategory = 'All' | 'Web' | 'Android';
-
-export interface Project {
-  name: string;
-  tag: string;
-  category: Exclude<ProjectCategory, 'All'>;
-  description: string;
-  stack: string;
-  url: string;
-}
+import type { Project, ProjectCategory } from '$lib/types';
 
 export const PROJECT_CATEGORIES: readonly ProjectCategory[] = ['All', 'Web', 'Android'];
 

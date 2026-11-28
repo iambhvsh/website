@@ -1,0 +1,70 @@
+@keyframes m3-slide-out-left {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-36px);
+  }
+}
+
+@keyframes m3-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes m3-slide-out-right {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+}
+
+@keyframes m3-slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-old(route-main) {
+  animation: m3-slide-out-left var(--dur-short4) var(--ease-emphasized-accel) both;
+}
+
+::view-transition-new(route-main) {
+  animation: m3-slide-in-right var(--dur-med4) var(--ease-emphasized-decel) 40ms both;
+}
+
+:root[data-nav-dir='backward']::view-transition-old(route-main) {
+  animation: m3-slide-out-right var(--dur-short4) var(--ease-emphasized-accel) both;
+}
+
+:root[data-nav-dir='backward']::view-transition-new(route-main) {
+  animation: m3-slide-in-left var(--dur-med4) var(--ease-emphasized-decel) 40ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(route-main),
+  ::view-transition-new(route-main) {
+    animation: none;
+  }
+}
