@@ -107,7 +107,7 @@
 
 <Artists getAvatar={getArtistAvatar} />
 
-<Section id="favorites" title="Favorites">
+<Section id="favorites" title="Favorite tracks">
   <div class="categories">
     {#each categorizedTracks as category (category.name)}
       <div class="category">

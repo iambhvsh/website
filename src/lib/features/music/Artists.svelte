@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Section, Shape } from '#lib/ui/index.ts';
-  import { FAVORITE_ARTISTS } from '#lib/data/index.ts';
+  import { FAVORITE_ARTISTS, MUSIC_PREFERENCES } from '#lib/data/index.ts';
   import { ARTWORK_SHAPES, fetchArtistProfileImage } from '#lib/utils/index.ts';
   import PersonIcon from '~icons/material-symbols/person-outline-rounded';
 
@@ -66,6 +66,7 @@
 </script>
 
 <Section id="artists" title="Artists I love">
+  <p class="bl inline artist-intro">{MUSIC_PREFERENCES}</p>
   <div class="artist-cards" bind:this={cards}>
     {#each FAVORITE_ARTISTS as artist, i (artist.name)}
       {@const avatarUrl = avatars[artist.name] || getAvatar(artist.name)}
@@ -108,6 +109,11 @@
 </Section>
 
 <style>
+  .artist-intro {
+    color: var(--onv);
+    margin-bottom: 24px;
+  }
+
   .artist-cards {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));

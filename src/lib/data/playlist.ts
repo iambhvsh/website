@@ -1,5 +1,8 @@
 import type { FavoriteArtist, MusicCategory } from '#lib/types/index.ts';
 
+export const MUSIC_PREFERENCES =
+  'Lana Del Rey and Harris Jayaraj are two artists I keep coming back to. My favorite tracks range from indie and folk to classic rock, electronic pop, and South Asian film music.';
+
 export const FAVORITE_ARTISTS: readonly FavoriteArtist[] = [
   {
     name: 'Lana Del Rey',

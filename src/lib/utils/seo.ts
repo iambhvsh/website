@@ -1,5 +1,10 @@
 import { SITE, type RouteMeta } from '#lib/config/index.ts';
-import { PROJECTS } from '#lib/data/index.ts';
+import {
+  FAVORITE_ARTISTS,
+  MUSIC_CATEGORIES,
+  MUSIC_PREFERENCES,
+  PROJECTS,
+} from '#lib/data/index.ts';
 import type { WritingPost } from '#lib/types/index.ts';
 
 const ORIGIN = SITE.origin;
@@ -73,6 +78,70 @@ const website = {
   },
 };
 
+const musicGroups = new Set([
+  'Coldplay',
+  'Justice',
+  'Lord Huron',
+  'Tame Impala',
+  'The Chainsmokers',
+  'The Goo Goo Dolls',
+  'The Neighbourhood',
+  'The Stranglers',
+]);
+
+function buildMusicCollections(canonicalUrl: string) {
+  const artists = FAVORITE_ARTISTS.map(({ name, note }) => ({
+    '@type': 'Person',
+    '@id': `${canonicalUrl}#artist-${name.toLowerCase().replaceAll(' ', '-')}`,
+    name,
+    description: note,
+  }));
+  const artistsByName = new Map(artists.map((artist) => [artist.name, artist]));
+  const tracks = MUSIC_CATEGORIES.flatMap(({ tracks }) => tracks);
+
+  return [
+    {
+      '@type': 'ItemList',
+      '@id': `${canonicalUrl}#artists`,
+      name: 'Artists I love',
+      description: MUSIC_PREFERENCES,
+      itemListElement: artists.map((item, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        item,
+      })),
+    },
+    {
+      '@type': 'MusicPlaylist',
+      '@id': `${canonicalUrl}#favorites`,
+      name: 'Favorite tracks',
+      numTracks: tracks.length,
+      track: {
+        '@type': 'ItemList',
+        itemListElement: tracks.map((track, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: {
+            '@type': 'MusicRecording',
+            name: track.title,
+            url: track.appleMusicUrl,
+            byArtist: track.artist
+              .split(/,|\s&\s/)
+              .map((credit) => credit.trim())
+              .filter(Boolean)
+              .map((name) => {
+                const artist = artistsByName.get(name);
+                return artist
+                  ? { '@id': artist['@id'] }
+                  : { '@type': musicGroups.has(name) ? 'MusicGroup' : 'Person', name };
+              }),
+          },
+        })),
+      },
+    },
+  ];
+}
+
 export function buildRouteSchema(
   route: RouteMeta,
   canonicalUrl: string,
@@ -100,6 +169,7 @@ export function buildRouteSchema(
   const pageLabel = route.title.replace(' - Bhavesh Patil', '');
   const breadcrumb = {
     '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
       { '@type': 'ListItem', position: 2, name: pageLabel, item: canonicalUrl },
@@ -117,16 +187,19 @@ export function buildRouteSchema(
 
   const pageNode: Record<string, unknown> = {
     '@type': pageTypeMap[route.id] ?? 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
     url: canonicalUrl,
     name: route.title,
     description: route.description,
     isPartOf: { '@id': `${ORIGIN}/#website` },
     about: { '@id': `${ORIGIN}/#person` },
+    breadcrumb: { '@id': breadcrumb['@id'] },
   };
 
   if (route.id === 'work') {
     pageNode.mainEntity = {
       '@type': 'ItemList',
+      '@id': `${canonicalUrl}#projects-list`,
       itemListElement: PROJECTS.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -147,6 +220,7 @@ export function buildRouteSchema(
   if (route.id === 'writing' && writingPosts?.length) {
     pageNode.mainEntity = {
       '@type': 'ItemList',
+      '@id': `${canonicalUrl}#posts-list`,
       itemListElement: writingPosts.map((post, index) => ({
         '@type': 'ListItem',
         position: index + 1,
@@ -154,6 +228,10 @@ export function buildRouteSchema(
         url: post.link,
       })),
     };
+  }
+
+  if (route.id === 'music') {
+    pageNode.mainEntity = buildMusicCollections(canonicalUrl);
   }
 
   return {

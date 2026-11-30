@@ -2,22 +2,59 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { MUSIC_CATEGORIES } from '#lib/data/playlist.ts';
+import { ROUTES } from '#lib/config/routes.ts';
+import { SITE } from '#lib/config/site.ts';
+import { FAVORITE_ARTISTS, MUSIC_CATEGORIES, MUSIC_PREFERENCES } from '#lib/data/playlist.ts';
+
+interface SchemaNode {
+  '@type': string;
+  '@id'?: string;
+  url?: string;
+  name?: string;
+  description?: string;
+  mainEntity?: SchemaNode | SchemaNode[];
+  itemListElement?: { position: number; item: SchemaNode }[];
+  track?: SchemaNode;
+  numTracks?: number;
+}
 
 const output = '.vercel/output/static';
 const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');
 const urls = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => new URL(url));
 
-test('sitemap lists at least one page', () => {
-  assert.ok(urls.length > 0);
+test('sitemap lists every canonical public page', () => {
+  const canonicalUrls = Object.values(ROUTES)
+    .filter((route) => !route.noindex)
+    .map(({ canonicalPath }) => new URL(canonicalPath, SITE.origin).href);
+  assert.deepEqual(urls.map((url) => url.href).sort(), canonicalUrls.sort());
   assert.ok(urls.every((url) => !/^\/api(?:\/|$)/.test(url.pathname)));
+});
+
+test('crawler files advertise all public pages and exclude API routes', async () => {
+  const [robots, index] = await Promise.all(
+    ['robots.txt', 'llms.txt'].map((file) => readFile(`${output}/${file}`, 'utf8'))
+  );
+  assert.match(robots, /^User-agent: \*$/m);
+  assert.match(robots, /^Allow: \/$/m);
+  assert.match(robots, /^Disallow: \/api\$$/m);
+  assert.match(robots, /^Disallow: \/api\/$/m);
+  assert.ok(robots.includes(`Sitemap: ${SITE.origin}/sitemap.xml`));
+  for (const url of urls) {
+    assert.ok(index.includes(`](${url.href}): `), `Missing text index entry for ${url.pathname}`);
+  }
+  assert.doesNotMatch(index, /\]\(https:\/\/iambhvsh\.in\/api(?:[)/])/);
 });
 
 for (const url of urls) {
   test(`static HTML for ${url.pathname}`, async () => {
     const name = url.pathname.slice(1) || 'index';
     const html = await readFile(`${output}/${name}.html`, 'utf8');
-    assert.match(html, /<main\b[^>]*>[\s\S]+?<h1\b/);
+    const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
+    assert.ok(main);
+    const content = main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    assert.match(content, /<h1\b/);
+    assert.match(content, /<h2\b[^>]*>[^<]+<\/h2>/);
+    assert.match(content, /<p\b[^>]*>[^<]+/);
     assert.ok(html.includes(`rel="canonical" href="${url.href}"`));
     assert.match(html, /<link rel="icon" href="\/favicon-mark-32\.png\?v=\d+"/);
     const titles = [...html.matchAll(/<title(?:\s[^>]*)?>([^<]*)<\/title>/g)];
@@ -27,11 +64,12 @@ for (const url of urls) {
     assert.ok(html.includes(`property="og:title" content="${title}"`));
     const schemas = [
       ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
-    ].map(
-      ([, schema]) =>
-        JSON.parse(schema) as { '@graph': { '@type': string; '@id'?: string; url?: string }[] }
-    );
-    assert.ok(schemas.some((schema) => schema['@graph'].some((node) => node.url === url.href)));
+    ].map(([, schema]) => JSON.parse(schema) as { '@graph': SchemaNode[] });
+    const pageId = `${url.href}#${url.pathname === '/' ? 'profile' : 'webpage'}`;
+    const pageNode = schemas
+      .flatMap((schema) => schema['@graph'])
+      .find((node) => node['@id'] === pageId);
+    assert.equal(pageNode?.url, url.href);
     assert.equal(
       schemas.some((schema) => schema['@graph'].some((node) => node['@type'] === 'ProfilePage')),
       url.pathname === '/'
@@ -40,6 +78,12 @@ for (const url of urls) {
     assert.doesNotMatch(html, /iambhvsh\/ytdl|ytdl\.iambhvsh\.in/i);
     assert.doesNotMatch(html, /\s+on(?:error|load)="this\.__e=event"/);
     if (url.pathname === '/') {
+      const links = new Set(
+        Array.from(content.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g), ([, href]) => href)
+      );
+      for (const page of urls.filter(({ pathname }) => pathname !== '/')) {
+        assert.ok(links.has(page.pathname), `Missing home link to ${page.pathname}`);
+      }
       const profile = schemas.find((schema) =>
         schema['@graph'].some((node) => node['@type'] === 'ProfilePage')
       );
@@ -53,6 +97,33 @@ for (const url of urls) {
     if (url.pathname === '/music') {
       const [nowPlayingHtml, favoritesHtml] = html.split('id="favorites"');
       const tracks = MUSIC_CATEGORIES.flatMap((category) => category.tracks);
+      assert.equal(pageNode?.['@type'], 'CollectionPage');
+      assert.ok(Array.isArray(pageNode.mainEntity));
+      const artists = pageNode.mainEntity.find((node) => node['@id'] === `${url.href}#artists`);
+      const favorites = pageNode.mainEntity.find((node) => node['@id'] === `${url.href}#favorites`);
+      assert.ok(content.includes(MUSIC_PREFERENCES));
+      assert.equal(artists?.['@type'], 'ItemList');
+      assert.equal(artists.description, MUSIC_PREFERENCES);
+      assert.deepEqual(
+        artists.itemListElement?.map(({ item }) => [item['@type'], item.name, item.description]),
+        FAVORITE_ARTISTS.map(({ name, note }) => ['Person', name, note])
+      );
+      assert.equal(favorites?.['@type'], 'MusicPlaylist');
+      assert.equal(favorites.numTracks, tracks.length);
+      assert.deepEqual(
+        favorites.track?.itemListElement?.map(({ position, item }) => [
+          position,
+          item['@type'],
+          item.name,
+          item.url,
+        ]),
+        tracks.map(({ title, appleMusicUrl }, index) => [
+          index + 1,
+          'MusicRecording',
+          title,
+          appleMusicUrl,
+        ])
+      );
       assert.ok(nowPlayingHtml.includes('Open on Apple Music'));
       assert.ok(nowPlayingHtml.includes('href="https://music.apple.com/'));
       const appleMusicLinks = [
