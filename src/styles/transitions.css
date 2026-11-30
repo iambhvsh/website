@@ -46,6 +46,32 @@
   pointer-events: none;
 }
 
+@keyframes theme-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+:root.theme-switching,
+:root.theme-switching :where(*:not(.theme-glyph), *::before, *::after) {
+  transition: none !important;
+}
+
+:root.theme-switching::view-transition-group(root),
+:root.theme-switching::view-transition-new(root) {
+  animation: none;
+}
+
+:root.theme-switching::view-transition-old(root),
+:root.theme-switching::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+
+:root.theme-switching::view-transition-old(root) {
+  z-index: 1;
+  animation: theme-fade-out var(--dur-short4) var(--ease-emphasized) both;
+}
+
 ::view-transition-old(route-main) {
   animation: m3-slide-out-left var(--dur-short4) var(--ease-emphasized-accel) both;
 }

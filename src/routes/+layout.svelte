@@ -43,8 +43,10 @@
   });
 
   onNavigate((navigation) => {
+    const root = document.documentElement;
     if (
       !document.startViewTransition ||
+      root.classList.contains('theme-switching') ||
       !navigation.to ||
       navigation.from?.url.pathname === navigation.to.url.pathname ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -52,7 +54,6 @@
       return;
 
     const next = ROUTES[navigation.to.url.pathname] ?? NOT_FOUND_ROUTE;
-    const root = document.documentElement;
     root.dataset.navDir = ROUTE_ORDER[next.id] >= ROUTE_ORDER[route.id] ? 'forward' : 'backward';
     root.classList.add('vt-active');
 

@@ -19,6 +19,7 @@
   let pillVisible = $state(false);
   let themeSpin = $state(0);
   let mobileMenuOpen = $state(false);
+  let themeTransition: ViewTransition | undefined;
 
   function syncIndicator() {
     if (!navEl || !activeSection) {
@@ -51,7 +52,30 @@
 
   function handleThemeToggle() {
     themeSpin += 180;
-    themeStore.toggle();
+    if (themeTransition) {
+      themeTransition.skipTransition();
+      void themeTransition.updateCallbackDone.then(themeStore.toggle, themeStore.toggle);
+      return;
+    }
+
+    const root = document.documentElement;
+    if (
+      !document.startViewTransition ||
+      root.classList.contains('vt-active') ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      themeStore.toggle();
+      return;
+    }
+
+    root.classList.add('theme-switching');
+    themeTransition = document.startViewTransition(themeStore.toggle);
+    const finish = () => {
+      root.classList.remove('theme-switching');
+      themeTransition = undefined;
+    };
+    void themeTransition.ready.catch(() => {});
+    void themeTransition.finished.then(finish, finish);
   }
 
   function closeMobileMenu() {
