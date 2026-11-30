@@ -1,4 +1,3 @@
-import { SITE } from '#lib/config/site.ts';
 import type { FooterLink, NavItem } from '#lib/types/index.ts';
 
 export const NAV_ITEMS: readonly NavItem[] = [
@@ -15,5 +14,4 @@ export const FOOTER_LINKS: readonly FooterLink[] = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/iambhvsh', external: true },
   { label: 'Email', href: 'mailto:iambhvsh@proton.me' },
   { label: 'Résumé', href: '/resume.pdf' },
-  { label: 'Writing', href: SITE.writingUrl, external: true },
 ];

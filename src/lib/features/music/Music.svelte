@@ -340,15 +340,21 @@
     align-items: center;
     justify-content: center;
     gap: 6px;
-    border-radius: var(--r-full);
+    border-radius: var(--r-pill-btn);
     background: var(--sf3);
     color: var(--on);
     text-decoration: none;
     white-space: nowrap;
-    transition: background-color var(--dur-short4) var(--ease-emphasized);
+    transition:
+      border-radius var(--dur-spring-fast) var(--spring-fast),
+      background-color var(--dur-short4) var(--ease-emphasized);
   }
-  .apple-music-btn:hover {
+  .apple-music-btn:is(:hover, :focus-visible) {
+    border-radius: var(--r-lg);
     background: var(--sf4);
+  }
+  .apple-music-btn:active {
+    border-radius: var(--r-md);
   }
   .apple-music-btn :global(.open-icon) {
     width: 16px;

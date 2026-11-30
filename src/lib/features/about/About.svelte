@@ -1,11 +1,14 @@
 <script lang="ts">
-  import { Panel, Section, Subhero } from '#lib/ui/index.ts';
+  import { Badge, Section, Subhero } from '#lib/ui/index.ts';
   import { SITE } from '#lib/config/index.ts';
+  import { BADGE_REST_SHAPES, getTone } from '#lib/utils/index.ts';
   import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
   import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';
   import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';
   import PersonIcon from '~icons/material-symbols/person-outline-rounded';
   import SchoolIcon from '~icons/material-symbols/school-outline-rounded';
+  import LanguageIcon from '~icons/material-symbols/language';
+  import LightbulbIcon from '~icons/material-symbols/lightbulb-outline-rounded';
 
   const HIGHLIGHTS = [
     { label: 'Archive', value: '7 projects', icon: GridViewIcon },
@@ -27,24 +30,42 @@
     scrollHref="#bio"
     scrollLabel="Read more"
   />
+</Section>
 
-  <div id="bio" class="bio-section">
-    <Panel class="bio">
+<Section id="bio" title="Background and approach">
+  <div class="bio-grid">
+    <div>
+      <div class="bio-head">
+        <Badge shape={BADGE_REST_SHAPES[0]} tone={getTone(0)}><SchoolIcon /></Badge>
+        <h3 class="tl flex600">Education</h3>
+      </div>
       <p class="bl inline">
         Pursuing a <b>Bachelor of Science in Information Technology</b> while independently building web
         interfaces, developer tools and small systems.
       </p>
+    </div>
+    <div>
+      <div class="bio-head">
+        <Badge shape={BADGE_REST_SHAPES[1]} tone={getTone(1)}><LightbulbIcon /></Badge>
+        <h3 class="tl flex600">How I started</h3>
+      </div>
       <p class="bl inline">
         The interest in technology started early and mostly self-directed. Over time it became more
         focused: building things with care, and paying attention to the difference between software
         that <b>works</b> and software that <b>feels right</b>.
       </p>
+    </div>
+    <div>
+      <div class="bio-head">
+        <Badge shape={BADGE_REST_SHAPES[2]} tone={getTone(2)}><LanguageIcon /></Badge>
+        <h3 class="tl flex600">Frontend focus</h3>
+      </div>
       <p class="bl inline">
         Most projects are frontend. Transition timing, state, layout density, behaviour under edge
         conditions. Small decisions that compound. The preference throughout: do less, but do it
         carefully.
       </p>
-    </Panel>
+    </div>
   </div>
 </Section>
 
@@ -58,26 +79,30 @@
     color: var(--onpc);
   }
 
-  .bio-section {
-    padding: 32px 0 16px;
+  .bio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  :global(.bio) p {
+  .bio-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .bio-grid p {
     color: var(--onv);
   }
 
-  :global(.bio) b {
+  .bio-grid b {
     color: var(--on);
-    font-weight: 600;
   }
 
-  :global(.bio) p + p {
-    margin-top: 16px;
-  }
-
-  @media (max-width: 640px) {
-    :global(.bio) {
-      padding: 24px;
+  @media (max-width: 900px) {
+    .bio-grid {
+      grid-template-columns: 1fr;
     }
   }
 </style>

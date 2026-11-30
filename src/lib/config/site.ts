@@ -12,5 +12,7 @@ export const SITE = {
   lastfmUrl: 'https://www.last.fm/user/iambhvsh',
   githubSponsorsUrl: 'https://github.com/sponsors/iambhvsh',
   buyMeACoffeeUrl: 'https://www.buymeacoffee.com/iambhvsh',
-  copyright: '© Bhavesh Patil (iambhvsh)',
+  get copyright(): string {
+    return `© ${new Date().getUTCFullYear()} ${this.fullName} (${this.handle})`;
+  },
 } as const;

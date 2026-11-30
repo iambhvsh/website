@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Badge } from '#lib/ui/index.ts';
-  import { NAV_ITEMS, SITE } from '#lib/config/index.ts';
+  import { NAV_ITEMS } from '#lib/config/index.ts';
   import { BADGE_REST_SHAPES } from '#lib/utils/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
   import EditNoteIcon from '~icons/material-symbols/edit-note-rounded';
@@ -42,10 +42,7 @@
 <div class="mobile-drawer" class:open inert={!open}>
   <div class="mobile-drawer-inner">
     <nav class="mobile-nav" aria-label="Mobile navigation">
-      <div class="mobile-nav-head">
-        <span class="label mobile-eyebrow">Navigate</span>
-        <span class="bs mobile-handle">@{SITE.handle}</span>
-      </div>
+      <span class="label mobile-eyebrow">Navigate</span>
       <div class="mobile-list">
         {#each MOBILE_ITEMS as item, i (item.href)}
           {@const ItemIcon = MOBILE_ICONS[item.sectionId] ?? HomeIcon}
@@ -125,19 +122,9 @@
       border-radius: var(--r-xl-inc);
     }
 
-    .mobile-nav-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 2px 8px;
-    }
-
     .mobile-eyebrow {
+      padding: 2px 8px;
       color: var(--p);
-    }
-
-    .mobile-handle {
-      color: var(--onv);
     }
 
     .mobile-list {

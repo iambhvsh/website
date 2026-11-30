@@ -388,14 +388,15 @@ export const MUSIC_CATEGORIES: readonly MusicCategory[] = [
           'https://music.apple.com/in/album/mere-humsafar-original-score-female-version/1603983143?i=1603983149',
       },
       {
-        title: 'Rathinamo',
+        title: 'Rathinamo (Female Version)',
         artist: 'Saurav Srisan & Tanisha Gnanavel',
-        album: 'Rathinamo',
+        album: 'Rathinamo (Female Version) - Single',
         artworkUrl:
-          'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/82/b6/26/82b62695-2c9e-b5cf-f7e6-df98bbfeb89e/882652568578.jpg/160x160bb.jpg',
+          'https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/75/57/ae/7557ae9a-a44e-6efc-7e3c-7f280c933bff/882197580165.jpg/160x160bb.jpg',
         previewUrl:
-          'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fe/b5/97/feb59736-ec39-e822-e762-35b89915fc1a/mzaf_162560837911124197.plus.aac.p.m4a',
-        appleMusicUrl: 'https://music.apple.com/in/album/rathinamo/6815216837?i=6815216838',
+          'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/9b/61/11/9b61113c-c6de-0531-36c1-6bbddbbf2db9/mzaf_9897174029371281265.plus.aac.p.m4a',
+        appleMusicUrl:
+          'https://music.apple.com/in/album/rathinamo-female-version/6815217600?i=6815217781',
       },
     ],
   },
