@@ -8,7 +8,7 @@
   </a>
   <h1>iambhvsh.in</h1>
   <p>
-    Source code for <a href="https://iambhvsh.in">iambhvsh.in</a>, the personal website of Bhavesh Patil. Built from scratch on top of Material Design 3 Expressive guidelines without a third-party UI library.
+    Source code for <a href="https://iambhvsh.in">iambhvsh.in</a>, the personal website of Bhavesh Patil. Built from scratch on top of Material Design 3 Expressive guidelines.
   </p>
   <p>
     <a href="https://iambhvsh.in"><img src="https://img.shields.io/badge/site-iambhvsh.in-E8DEF8?style=flat&labelColor=6750A4&logo=googlechrome&logoColor=white" alt="Site: iambhvsh.in" /></a>
@@ -17,15 +17,6 @@
     <img src="https://img.shields.io/badge/typescript-6-E8DEF8?style=flat&labelColor=6750A4&logo=typescript&logoColor=white" alt="TypeScript" />
     <img src="https://img.shields.io/badge/vite-8-E8DEF8?style=flat&labelColor=6750A4&logo=vite&logoColor=white" alt="Vite 8" />
     <img src="https://img.shields.io/badge/deploy-vercel-E8DEF8?style=flat&labelColor=6750A4&logo=vercel&logoColor=white" alt="Vercel" />
-  </p>
-  <p>
-    <a href="https://iambhvsh.in">Website</a>
-    &nbsp;&nbsp;
-    <a href="https://writing.iambhvsh.in">Writing</a>
-    &nbsp;&nbsp;
-    <a href="https://github.com/iambhvsh">GitHub</a>
-    &nbsp;&nbsp;
-    <a href="https://www.last.fm/user/iambhvsh">Last.fm</a>
   </p>
 </div>
 
