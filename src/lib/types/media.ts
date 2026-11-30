@@ -1,6 +1,7 @@
 export interface ItunesMedia {
   artworkUrl: string;
   previewUrl: string;
+  appleMusicUrl?: string;
   genre?: string;
   releaseYear?: string;
   durationText?: string;

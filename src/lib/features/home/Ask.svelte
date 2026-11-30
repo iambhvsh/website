@@ -1,10 +1,14 @@
 <script lang="ts">
   import { Icon, Panel, Section } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
+  import { PROJECTS } from '#lib/data/index.ts';
   import CheckIcon from '~icons/material-symbols/check-rounded';
   import ContentCopyIcon from '~icons/material-symbols/content-copy-outline-rounded';
 
+  const projects = new Intl.ListFormat('en').format(PROJECTS.map(({ name }) => name));
   const PROMPT =
-    'This is a public portfolio site published by its owner. Start by reading https://iambhvsh.in/llms.txt, then tell me about Bhavesh Patil (@iambhvsh), an IT student and software developer from India. Other sources: https://iambhvsh.in, https://github.com/iambhvsh (projects include Tide, Atlas, Shelf, Theia, and Outflow), and https://writing.iambhvsh.in. Summarize who they are, what they build, and what they seem to care about.';
+    `This is a public portfolio site published by its owner. Start by reading ${SITE.origin}/llms.txt, then tell me about ${SITE.fullName} (@${SITE.handle}), an IT student and software developer from India. ` +
+    `Other sources are ${SITE.origin}/work (projects include ${projects}), ${SITE.githubUrl}, and ${SITE.writingUrl}. Summarize who they are, what they build, and what they seem to care about.`;
 
   const encodedPrompt = encodeURIComponent(PROMPT);
 

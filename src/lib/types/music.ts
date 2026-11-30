@@ -7,7 +7,9 @@ export interface FavoriteTrack {
   title: string;
   artist: string;
   album?: string;
-  itunesId?: number;
+  artworkUrl?: string;
+  previewUrl?: string;
+  appleMusicUrl?: string;
 }
 
 export interface MusicCategory {

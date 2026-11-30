@@ -1,10 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Button, Scroll, Section } from '#lib/ui/index.ts';
-  import { SITE } from '#lib/config/index.ts';
+  import { Button, Icon, Scroll, Section } from '#lib/ui/index.ts';
   import type { NowPlayingTrack } from '#lib/types/index.ts';
   import LyricsIcon from '~icons/material-symbols/lyrics-rounded';
-  import OpenInNewIcon from '~icons/material-symbols/open-in-new-rounded';
   import RefreshIcon from '~icons/material-symbols/refresh-rounded';
   import {
     clearMediaPosition,
@@ -41,6 +39,12 @@
   );
   const displayTrack = $derived(player.track ?? snapshot?.track);
   const titleText = $derived(displayTrack?.name ?? 'Music');
+  const appleMusicUrl = $derived(
+    player.appleMusicUrl ||
+      (displayTrack
+        ? `https://music.apple.com/in/search?term=${encodeURIComponent(`${displayTrack.name} ${displayTrack.artist}`)}`
+        : 'https://music.apple.com/')
+  );
   const lyricsOpen = $derived(player.lyricsEnabled && Boolean(player.track));
 
   function resetAudio() {
@@ -151,7 +155,7 @@
   <div class="subpage-hero music-hero">
     <div class="hero-left">
       <div class="subpage-head" aria-live="polite" aria-atomic="true">
-        <span class="label eyebrow">{displayTrack ? 'Music' : 'Listening'}</span>
+        <span class="label eyebrow">{displayTrack ? 'Now Playing' : 'Listening'}</span>
         <h1 class="hero music-title">{titleText}</h1>
         <p class="tl music-sub">
           {displayTrack?.artist ||
@@ -206,8 +210,8 @@
         onSeek={seekPreview}
       />
       <div class="row acts">
-        <Button href={displayTrack?.url ?? SITE.lastfmUrl} external>
-          {#snippet icon()}<OpenInNewIcon />{/snippet}Open on Last.fm
+        <Button href={appleMusicUrl} external>
+          {#snippet icon()}<Icon name="apple" />{/snippet}Open on Apple Music
         </Button>
         <Button
           variant={player.lyricsEnabled ? 'filled' : 'tonal'}
@@ -299,7 +303,7 @@
   }
   @media (max-width: 640px) {
     .acts {
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       gap: 8px;
     }
     .acts :global(.btn) {

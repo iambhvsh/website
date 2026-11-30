@@ -17,6 +17,7 @@ export function createListeningState() {
   let fallbackArtworkUrl = $state('');
   let artworkLoaded = $state(false);
   let previewUrl = $state('');
+  let appleMusicUrl = $state('');
   let loading = $state(false);
   let failed = $state(false);
 
@@ -39,6 +40,7 @@ export function createListeningState() {
     fallbackArtworkUrl = '';
     artworkLoaded = false;
     previewUrl = '';
+    appleMusicUrl = '';
     lyrics = null;
     lyricsError = '';
     lyricsReady = false;
@@ -152,6 +154,7 @@ export function createListeningState() {
       fallbackArtworkUrl = media.artworkUrl;
       if (!artworkSrc && media.artworkUrl) artworkSrc = media.artworkUrl;
       previewUrl = media.previewUrl;
+      appleMusicUrl = media.appleMusicUrl ?? '';
     } catch (err) {
       if (seq === requestSeq && !controller.signal.aborted) handleLoadError(err, silent);
     } finally {
@@ -183,6 +186,9 @@ export function createListeningState() {
     },
     get previewUrl() {
       return previewUrl;
+    },
+    get appleMusicUrl() {
+      return appleMusicUrl;
     },
     set previewUrl(v: string) {
       previewUrl = v;

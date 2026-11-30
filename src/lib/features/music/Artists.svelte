@@ -16,6 +16,23 @@
 
   $effect(() => {
     if (!cards) return;
+    const root = cards;
+    const recordFailure = (image: HTMLImageElement) => {
+      failedImages[image.alt] = image.getAttribute('src') ?? '';
+    };
+    const onImageError = (event: Event) => {
+      if (event.target instanceof HTMLImageElement) recordFailure(event.target);
+    };
+
+    root.addEventListener('error', onImageError, true);
+    for (const image of root.querySelectorAll('img')) {
+      if (image.complete && !image.naturalWidth) recordFailure(image);
+    }
+    return () => root.removeEventListener('error', onImageError, true);
+  });
+
+  $effect(() => {
+    if (!cards) return;
     const controller = new AbortController();
     const loadAvatars = async () => {
       const entries = await Promise.all(
@@ -70,7 +87,6 @@
               width="72"
               height="72"
               crossorigin="anonymous"
-              onerror={() => (failedImages[artist.name] = avatarUrl)}
               referrerpolicy="no-referrer"
               loading="lazy"
               decoding="async"

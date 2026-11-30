@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { MUSIC_CATEGORIES } from '#lib/data/playlist.ts';
 
 const output = '.vercel/output/static';
 const sitemap = await readFile(`${output}/sitemap.xml`, 'utf8');
@@ -37,6 +38,7 @@ for (const url of urls) {
     );
     assert.equal(html.includes('noindex, nofollow'), false);
     assert.doesNotMatch(html, /iambhvsh\/ytdl|ytdl\.iambhvsh\.in/i);
+    assert.doesNotMatch(html, /\s+on(?:error|load)="this\.__e=event"/);
     if (url.pathname === '/') {
       const profile = schemas.find((schema) =>
         schema['@graph'].some((node) => node['@type'] === 'ProfilePage')
@@ -48,19 +50,39 @@ for (const url of urls) {
       assert.match(postsHtml, /href="https:\/\/writing\.iambhvsh\.in\/[a-z0-9][^"]+"/i);
       assert.match(postsHtml, /<h3\b[^>]*>[^<]+<\/h3>/);
     }
+    if (url.pathname === '/music') {
+      const [nowPlayingHtml, favoritesHtml] = html.split('id="favorites"');
+      const tracks = MUSIC_CATEGORIES.flatMap((category) => category.tracks);
+      assert.ok(nowPlayingHtml.includes('Open on Apple Music'));
+      assert.ok(nowPlayingHtml.includes('href="https://music.apple.com/'));
+      const appleMusicLinks = [
+        ...favoritesHtml.matchAll(/href="(https:\/\/music\.apple\.com\/[^"]+\?i=\d+)"/g),
+      ].map(([, href]) => href);
+      assert.deepEqual(
+        appleMusicLinks,
+        tracks.map((track) => track.appleMusicUrl)
+      );
+      assert.equal(
+        [...favoritesHtml.matchAll(/aria-label="Play /g)].length,
+        tracks.filter((track) => track.previewUrl).length
+      );
+      assert.equal(
+        [...favoritesHtml.matchAll(/<img\b/g)].length,
+        tracks.filter((track) => track.artworkUrl).length
+      );
+    }
   });
 }
 
 test('theme bootstrap is allowed by the prerendered CSP', async () => {
   const html = await readFile(`${output}/index.html`, 'utf8');
   const policy = html.match(/http-equiv="content-security-policy" content="([^"]+)"/i)?.[1];
-  const bootstrap = html.match(
-    /<script>([\s\S]*?localStorage\.getItem\('theme'\)[\s\S]*?)<\/script>/
-  )?.[1];
+  const bootstrap = html.match(/<script id="theme-bootstrap">([\s\S]*?)<\/script>/)?.[1];
   assert.ok(policy);
   assert.ok(bootstrap);
   const hash = createHash('sha256').update(bootstrap).digest('base64');
   assert.ok(policy.includes(`'sha256-${hash}'`));
+  assert.ok(!policy.includes("'unsafe-hashes'"));
 });
 
 async function createServer(env: Record<string, string>) {

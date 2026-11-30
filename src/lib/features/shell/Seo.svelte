@@ -21,6 +21,8 @@
       fetchpriority="high"
       referrerpolicy="no-referrer"
     />
+  {:else if route.id === 'music'}
+    <link rel="preconnect" href="https://is1-ssl.mzstatic.com" />
   {/if}
   <title>{route.title}</title>
   <meta name="description" content={route.description} />

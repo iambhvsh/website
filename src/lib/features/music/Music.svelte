@@ -1,9 +1,9 @@
 <script lang="ts">
   import { Section, Shape } from '#lib/ui/index.ts';
   import { MUSIC_CATEGORIES } from '#lib/data/index.ts';
-  import { fetchItunesMedia } from '#lib/api/index.ts';
-  import type { FavoriteTrack, ItunesMedia } from '#lib/types/index.ts';
+  import type { FavoriteTrack } from '#lib/types/index.ts';
   import { ARTWORK_SHAPES, type ShapeName } from '#lib/utils/index.ts';
+  import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
   import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
   import PauseIcon from '~icons/material-symbols/pause-rounded';
   import PlayArrowIcon from '~icons/material-symbols/play-arrow-rounded';
@@ -17,17 +17,16 @@
     previewUrl: string;
   }
 
-  const initialTracks: LoadedTrack[] = MUSIC_CATEGORIES.flatMap((cat) =>
+  const tracks: LoadedTrack[] = MUSIC_CATEGORIES.flatMap((cat) =>
     cat.tracks.map((track) => ({
       ...track,
       category: cat.name,
       flatIndex: 0,
-      artworkUrl: '',
-      previewUrl: '',
+      artworkUrl: track.artworkUrl ?? '',
+      previewUrl: track.previewUrl ?? '',
     }))
   ).map((track, idx) => ({ ...track, flatIndex: idx }));
 
-  let tracks = $state<LoadedTrack[]>(initialTracks);
   let activeIndex = $state<number | null>(null);
   let hoveredIndex = $state<number | null>(null);
   let playing = $state(false);
@@ -37,12 +36,10 @@
 
   const activeTrack = $derived(activeIndex !== null ? tracks[activeIndex] : null);
   const progress = $derived(duration > 0 ? Math.min(1, currentTime / duration) : 0);
-  const categorizedTracks = $derived(
-    MUSIC_CATEGORIES.map((cat) => ({
-      name: cat.name,
-      tracks: tracks.filter((t) => t.category === cat.name),
-    }))
-  );
+  const categorizedTracks = MUSIC_CATEGORIES.map((cat) => ({
+    name: cat.name,
+    tracks: tracks.filter((track) => track.category === cat.name),
+  }));
 
   function getArtistAvatar(name: string): string {
     return tracks.find((track) => track.category === name && track.artworkUrl)?.artworkUrl ?? '';
@@ -91,72 +88,9 @@
     duration = 0;
   }
 
-  let categoriesEl = $state<HTMLElement | undefined>(undefined);
-  const loadedCategories = new Set<string>();
-
-  async function hydrateCategory(categoryName: string, signal: AbortSignal) {
-    if (loadedCategories.has(categoryName)) return;
-    loadedCategories.add(categoryName);
-    const items = initialTracks.filter((t) => t.category === categoryName);
-    for (let start = 0; start < items.length; start += 2) {
-      if (signal.aborted) return;
-      const batch = items.slice(start, start + 2);
-      await Promise.all(
-        batch.map(async (item) => {
-          const media: ItunesMedia = await fetchItunesMedia(
-            item.artist,
-            item.title,
-            item.album ?? '',
-            signal,
-            6000,
-            item.itunesId
-          );
-          if (signal.aborted) return;
-          tracks[item.flatIndex] = {
-            ...tracks[item.flatIndex],
-            artworkUrl: media.artworkUrl,
-            previewUrl: media.previewUrl,
-          };
-        })
-      );
-      if (start + 2 < items.length && !signal.aborted) {
-        await new Promise((r) => setTimeout(r, 450));
-      }
-    }
-  }
-
   $effect(() => {
-    const controller = new AbortController();
-    const root = categoriesEl;
-    if (root && typeof IntersectionObserver !== 'undefined') {
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const name = (entry.target as HTMLElement).dataset.category;
-            if (name) {
-              io.unobserve(entry.target);
-              void hydrateCategory(name, controller.signal);
-            }
-          }
-        },
-        { rootMargin: '120px 0px' }
-      );
-      for (const el of root.querySelectorAll<HTMLElement>('[data-category]')) {
-        io.observe(el);
-      }
-      return () => {
-        io.disconnect();
-        controller.abort();
-        audioEl?.pause();
-      };
-    }
-
-    if (MUSIC_CATEGORIES[0]) void hydrateCategory(MUSIC_CATEGORIES[0].name, controller.signal);
-    return () => {
-      controller.abort();
-      audioEl?.pause();
-    };
+    const audio = audioEl;
+    return () => audio?.pause();
   });
 
   $effect(() => {
@@ -174,9 +108,9 @@
 <Artists getAvatar={getArtistAvatar} />
 
 <Section id="favorites" title="Favorites">
-  <div class="categories" bind:this={categoriesEl}>
+  <div class="categories">
     {#each categorizedTracks as category (category.name)}
-      <div class="category" data-category={category.name}>
+      <div class="category">
         <div class="category-head">
           <h3 class="tl flex600 category-title">{category.name}</h3>
           <span class="label category-count">{category.tracks.length}</span>
@@ -202,7 +136,7 @@
               >
                 {#if track.artworkUrl}
                   <img
-                    src={track.artworkUrl.replace('600x600bb', '160x160bb')}
+                    src={track.artworkUrl}
                     alt="{track.title} by {track.artist}"
                     width="56"
                     height="56"
@@ -218,6 +152,19 @@
                 <span class="tm flex600 track-title">{track.title}</span>
                 <span class="bm track-artist">{track.artist}</span>
               </div>
+              {#if track.appleMusicUrl}
+                <a
+                  href={track.appleMusicUrl}
+                  class="apple-music-btn label"
+                  aria-label={`Open on Apple Music: ${track.title}`}
+                  title="Open on Apple Music"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Open
+                  <ArrowOutwardIcon class="open-icon" aria-hidden="true" />
+                </a>
+              {/if}
               {#if track.previewUrl}
                 <button
                   type="button"
@@ -384,6 +331,29 @@
     height: 44px;
     flex: none;
   }
+  .apple-music-btn {
+    min-width: 44px;
+    height: 44px;
+    padding: 0 12px;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: var(--r-full);
+    background: var(--sf3);
+    color: var(--on);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--dur-short4) var(--ease-emphasized);
+  }
+  .apple-music-btn:hover {
+    background: var(--sf4);
+  }
+  .apple-music-btn :global(.open-icon) {
+    width: 16px;
+    height: 16px;
+  }
   .play-btn {
     width: 44px;
     height: 44px;
@@ -409,6 +379,20 @@
     border-radius: var(--r-md);
     background: var(--p);
     color: var(--onp);
+  }
+  @media (max-width: 1000px) {
+    .track-pill {
+      gap: 8px;
+      padding-inline: 10px;
+    }
+    .track-pill :global(.pill-shape) {
+      width: 44px;
+      height: 44px;
+    }
+    .apple-music-btn {
+      gap: 4px;
+      padding-inline: 8px;
+    }
   }
   @media (max-width: 720px) {
     .pill-list {

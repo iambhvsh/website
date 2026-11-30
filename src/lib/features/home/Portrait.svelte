@@ -4,8 +4,8 @@
   import { HERO_SHAPE_CYCLE, prewarmMorphCycle } from '#lib/utils/index.ts';
 
   const PROFILE_IMAGE = '/media/portrait.jpg';
-  let imgLoaded = $state(false);
   let imgError = $state(false);
+  let portrait = $state<HTMLImageElement>();
 
   let shapeIndex = $state(0);
   const activeShape = $derived(HERO_SHAPE_CYCLE[shapeIndex]);
@@ -35,6 +35,15 @@
     nextShape();
     resetCycle();
   }
+
+  $effect(() => {
+    if (!portrait) return;
+    const image = portrait;
+    const showInitials = () => (imgError = true);
+    image.addEventListener('error', showInitials);
+    if (image.complete && !image.naturalWidth) showInitials();
+    return () => image.removeEventListener('error', showInitials);
+  });
 
   $effect(() => {
     const cancelPrewarm = prewarmMorphCycle(HERO_SHAPE_CYCLE);
@@ -69,6 +78,7 @@
     <Shape shape={activeShape} spring="default" masked class="hero-shape hero">
       {#if !imgError}
         <img
+          bind:this={portrait}
           src={PROFILE_IMAGE}
           alt={SITE.fullName}
           width="280"
@@ -76,15 +86,9 @@
           fetchpriority="high"
           referrerpolicy="no-referrer"
           class="profile-img"
-          onload={() => (imgLoaded = true)}
-          onerror={() => {
-            imgError = true;
-          }}
         />
       {/if}
-      {#if imgError || !imgLoaded}
-        <span class="initials" aria-hidden={!imgError}>{SITE.initials}</span>
-      {/if}
+      <span class="initials" aria-hidden={!imgError}>{SITE.initials}</span>
     </Shape>
   </button>
 </div>

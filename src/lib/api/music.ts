@@ -11,6 +11,7 @@ interface ItunesResult {
   trackName?: unknown;
   artworkUrl100?: unknown;
   previewUrl?: unknown;
+  trackViewUrl?: unknown;
   primaryGenreName?: unknown;
   releaseDate?: unknown;
   trackTimeMillis?: unknown;
@@ -112,6 +113,7 @@ function extractItunesMedia(hit: ItunesResult | undefined): ItunesMedia {
   return {
     artworkUrl: sanitizeHttpsUrl(upgraded, ['mzstatic.com']),
     previewUrl: sanitizeHttpsUrl(readSafeText(hit.previewUrl), ['itunes.apple.com']),
+    appleMusicUrl: sanitizeHttpsUrl(hit.trackViewUrl, ['music.apple.com']),
     genre: readSafeText(hit.primaryGenreName),
     releaseYear: yearMatch ? yearMatch[1] : '',
     durationText: formatDurationMs(hit.trackTimeMillis),
@@ -129,21 +131,6 @@ async function queryItunesMedia(
     const data = await fetchJson<{ results?: ItunesResult[] }>(url, timeoutMs, externalSignal);
     const results = Array.isArray(data.results) ? data.results : [];
     return extractItunesMedia(pickBestItunesHit(results, spec.entity, ctx));
-  } catch {
-    return { artworkUrl: '', previewUrl: '' };
-  }
-}
-
-async function lookupItunesMedia(
-  itunesId: number,
-  externalSignal?: AbortSignal,
-  timeoutMs = 6000
-): Promise<ItunesMedia> {
-  try {
-    const url = `https://itunes.apple.com/lookup?id=${encodeURIComponent(String(itunesId))}&country=IN`;
-    const data = await fetchJson<{ results?: ItunesResult[] }>(url, timeoutMs, externalSignal);
-    const results = Array.isArray(data.results) ? data.results : [];
-    return extractItunesMedia(results[0]);
   } catch {
     return { artworkUrl: '', previewUrl: '' };
   }
@@ -178,6 +165,7 @@ function mergeItunesMedia(acc: ItunesMedia, next: ItunesMedia): ItunesMedia {
   return {
     artworkUrl: acc.artworkUrl || next.artworkUrl,
     previewUrl: acc.previewUrl || next.previewUrl,
+    appleMusicUrl: acc.appleMusicUrl || next.appleMusicUrl,
     genre: acc.genre || next.genre || '',
     releaseYear: acc.releaseYear || next.releaseYear || '',
     durationText: acc.durationText || next.durationText || '',
@@ -191,20 +179,11 @@ export async function fetchItunesMedia(
   track: string,
   album: string,
   externalSignal?: AbortSignal,
-  timeoutMs = 6000,
-  itunesId?: number
+  timeoutMs = 6000
 ): Promise<ItunesMedia> {
-  const cacheKey = itunesId ? `id:${itunesId}` : `${artist}|${track}|${album}`.toLowerCase();
+  const cacheKey = `${artist}|${track}|${album}`.toLowerCase();
   const cached = mediaCache.get(cacheKey);
   if (cached) return cached;
-
-  if (itunesId) {
-    const direct = await lookupItunesMedia(itunesId, externalSignal, timeoutMs);
-    if (direct.artworkUrl && direct.previewUrl) {
-      mediaCache.set(cacheKey, direct);
-      return direct;
-    }
-  }
 
   const ctx: ItunesMatchContext = {
     artistParts: splitArtistParts(artist),
@@ -225,7 +204,9 @@ export async function fetchItunesMedia(
     if (result.artworkUrl && result.previewUrl && result.genre) break;
   }
 
-  if (result.artworkUrl || result.previewUrl) mediaCache.set(cacheKey, result);
+  if (result.artworkUrl || result.previewUrl || result.appleMusicUrl) {
+    mediaCache.set(cacheKey, result);
+  }
   return result;
 }
 
