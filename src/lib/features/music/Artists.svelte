@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Section, Shape } from '$lib/ui';
-  import { FAVORITE_ARTISTS } from '$lib/data/playlist';
-  import { ARTWORK_SHAPES } from '$lib/utils';
+  import { Section, Shape } from '#lib/ui/index.ts';
+  import { FAVORITE_ARTISTS } from '#lib/data/index.ts';
+  import { ARTWORK_SHAPES, fetchArtistProfileImage } from '#lib/utils/index.ts';
   import PersonIcon from '~icons/material-symbols/person-outline-rounded';
 
   interface Props {
@@ -10,12 +10,48 @@
 
   let { getAvatar }: Props = $props();
   let hoveredArtist = $state<number | null>(null);
+  let cards = $state<HTMLDivElement>();
+  let avatars = $state<Record<string, string>>({});
+  let failedImages = $state<Record<string, string>>({});
+
+  $effect(() => {
+    if (!cards) return;
+    const controller = new AbortController();
+    const loadAvatars = async () => {
+      const entries = await Promise.all(
+        FAVORITE_ARTISTS.map(
+          async ({ name }) =>
+            [name, await fetchArtistProfileImage(name, controller.signal)] as const
+        )
+      );
+      if (!controller.signal.aborted) avatars = Object.fromEntries(entries);
+    };
+
+    if (typeof IntersectionObserver === 'undefined') {
+      void loadAvatars();
+      return () => controller.abort();
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        void loadAvatars();
+      },
+      { rootMargin: '240px 0px' }
+    );
+    observer.observe(cards);
+    return () => {
+      observer.disconnect();
+      controller.abort();
+    };
+  });
 </script>
 
 <Section id="artists" title="Artists I love">
-  <div class="artist-cards">
+  <div class="artist-cards" bind:this={cards}>
     {#each FAVORITE_ARTISTS as artist, i (artist.name)}
-      {@const avatarUrl = getAvatar(artist.name)}
+      {@const avatarUrl = avatars[artist.name] || getAvatar(artist.name)}
       <article
         class="artist-card surface-morph"
         onpointerenter={() => (hoveredArtist = i)}
@@ -27,12 +63,14 @@
           masked
           class="artist-avatar"
         >
-          {#if avatarUrl}
+          {#if avatarUrl && failedImages[artist.name] !== avatarUrl}
             <img
               src={avatarUrl}
               alt={artist.name}
               width="72"
               height="72"
+              crossorigin="anonymous"
+              onerror={() => (failedImages[artist.name] = avatarUrl)}
               referrerpolicy="no-referrer"
               loading="lazy"
               decoding="async"

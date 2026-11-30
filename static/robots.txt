@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api$
+Disallow: /api/
+
+Sitemap: https://iambhvsh.in/sitemap.xml

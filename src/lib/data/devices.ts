@@ -1,4 +1,4 @@
-import type { DeviceItem } from '$lib/types';
+import type { DeviceItem } from '#lib/types/index.ts';
 import EarbudsIcon from '~icons/material-symbols/earbuds-outline-rounded';
 import LaptopMacIcon from '~icons/material-symbols/laptop-mac-outline-rounded';
 import SmartphoneIcon from '~icons/material-symbols/smartphone-outline';

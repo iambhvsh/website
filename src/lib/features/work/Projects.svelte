@@ -1,9 +1,16 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { Icon, Section, Split, Subhero, type SplitMenuItem, type SubheroChip } from '$lib/ui';
-  import { PROJECT_CATEGORIES, PROJECTS } from '$lib/data';
-  import type { ProjectCategory } from '$lib/types';
-  import { SITE } from '$lib/config';
+  import {
+    Icon,
+    Section,
+    Split,
+    Subhero,
+    type SplitMenuItem,
+    type SubheroChip,
+  } from '#lib/ui/index.ts';
+  import { PROJECT_CATEGORIES, PROJECTS } from '#lib/data/index.ts';
+  import type { ProjectCategory } from '#lib/types/index.ts';
+  import { SITE } from '#lib/config/index.ts';
   import AndroidIcon from '~icons/material-symbols/android';
   import AppsIcon from '~icons/material-symbols/apps';
   import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';

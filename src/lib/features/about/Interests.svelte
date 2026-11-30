@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge, Section } from '$lib/ui';
-  import { INTERESTS } from '$lib/data/interests';
-  import { getBadgeShape, getTone, type ShapeName } from '$lib/utils';
+  import { Badge, Section } from '#lib/ui/index.ts';
+  import { INTERESTS } from '#lib/data/interests.ts';
+  import { getBadgeShape, getTone, type ShapeName } from '#lib/utils/index.ts';
 
   let hoveredIndex = $state<number | null>(null);
   let hoverCount = $state(0);

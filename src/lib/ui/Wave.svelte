@@ -7,7 +7,7 @@
     WAVE_MAX_AMPLITUDE,
     WAVE_PAD_X,
     WAVE_STROKE_W,
-  } from '$lib/utils';
+  } from '#lib/utils/index.ts';
 
   interface Props {
     progress?: number;

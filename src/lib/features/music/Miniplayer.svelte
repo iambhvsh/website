@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Shape, Wave } from '$lib/ui';
-  import type { ShapeName } from '$lib/utils';
+  import { Shape, Wave } from '#lib/ui/index.ts';
+  import type { ShapeName } from '#lib/utils/index.ts';
   import CloseIcon from '~icons/material-symbols/close-rounded';
   import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
   import PauseIcon from '~icons/material-symbols/pause-rounded';

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import Shape from './Shape.svelte';
-  import type { ShapeName, SpringPreset } from '$lib/utils';
+  import type { ShapeName, SpringPreset } from '#lib/utils/index.ts';
 
   interface Props {
     shape: ShapeName;

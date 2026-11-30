@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge } from '$lib/ui';
-  import { NAV_ITEMS, SITE } from '$lib/config';
-  import { BADGE_REST_SHAPES } from '$lib/utils';
+  import { Badge } from '#lib/ui/index.ts';
+  import { NAV_ITEMS, SITE } from '#lib/config/index.ts';
+  import { BADGE_REST_SHAPES } from '#lib/utils/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
   import EditNoteIcon from '~icons/material-symbols/edit-note-rounded';
   import GridViewIcon from '~icons/material-symbols/grid-view-rounded';

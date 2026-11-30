@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Loader } from '$lib/ui';
-  import type { TrackLyrics } from '$lib/types';
+  import { Loader } from '#lib/ui/index.ts';
+  import type { TrackLyrics } from '#lib/types/index.ts';
 
   interface Props {
     lyrics: TrackLyrics | null;

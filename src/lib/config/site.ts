@@ -1,4 +1,5 @@
 export const SITE = {
+  origin: 'https://iambhvsh.in',
   brand: 'Bhavesh',
   fullName: 'Bhavesh Patil',
   initials: 'BP',

@@ -1,9 +1,38 @@
+# Dependencies and build output
 node_modules/
 dist/
 .svelte-kit/
+.vercel/
 .vite/
+*.tsbuildinfo
+
+# Local credentials and environment files
 .env
 .env.*
 !.env.example
+.envrc
+.npmrc
+/.aws/
+*.key
+*.pem
+*.p12
+*.pfx
 *.local
+
+# Local tools and generated reports
+/.agents/
+/.codex/
+/.idea/
+/.vscode/
+/.lighthouseci/
+/lighthouse-*.json
+/lighthouse-*.html
+coverage/
+playwright-report/
+test-results/
+*.log
+/*.zip
+
+# OS files
 .DS_Store
+Thumbs.db

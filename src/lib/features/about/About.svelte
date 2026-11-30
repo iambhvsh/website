@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Panel, Section, Subhero } from '$lib/ui';
-  import { SITE } from '$lib/config';
+  import { Panel, Section, Subhero } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
   import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
   import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';
   import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';

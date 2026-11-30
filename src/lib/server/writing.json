@@ -1,0 +1,97 @@
+[
+  {
+    "title": "Day 7: Learning to Think in Functions",
+    "description": "After more than three months away from Swift, I'm back with my MacBook Air M5 and learning about functions, parameters, return values, tuples, and…",
+    "link": "https://writing.iambhvsh.in/day-7-learning-to-think-in-functions",
+    "publishedAt": "2026-10-17T00:00:00.000Z",
+    "formattedDate": "17 Oct 2026",
+    "categories": ["Swift", "Swift Programming", "iOS Development"]
+  },
+  {
+    "title": "Day 6: Thinking in Loops",
+    "description": "On my sixth day learning Swift, I explored for loops, while loops, continue, break, and completed the classic FizzBuzz challenge. Today wasn't about…",
+    "link": "https://writing.iambhvsh.in/day-6-thinking-in-loops",
+    "publishedAt": "2026-07-02T00:00:00.000Z",
+    "formattedDate": "2 Jul 2026",
+    "categories": ["Swift", "Swift Programming", "iOS Development"]
+  },
+  {
+    "title": "Day 5: Teaching Swift to Make Decisions",
+    "description": "On my fifth day learning Swift, I explored conditions, comparison operators, logical operators, switch statements, and the ternary operator. Today was less…",
+    "link": "https://writing.iambhvsh.in/day-5-conditions",
+    "publishedAt": "2026-06-30T00:00:00.000Z",
+    "formattedDate": "30 Jun 2026",
+    "categories": ["Swift", "Swift Programming", "iOS Development"]
+  },
+  {
+    "title": "Day 4: Understanding Types in Swift",
+    "description": "Today I explored Swift's type annotations, learned when explicit types improve clarity, created empty collections, revisited enums, and completed a…",
+    "link": "https://writing.iambhvsh.in/day-4-type-annotations",
+    "publishedAt": "2026-06-29T00:00:00.000Z",
+    "formattedDate": "29 Jun 2026",
+    "categories": ["Swift", "Swift Programming", "Swift Tutorial"]
+  },
+  {
+    "title": "Day 3: Understanding Collection Types and Enums in Swift",
+    "description": "Today I learned Swift's collection types including arrays, dictionaries, sets, and enumerations. I explored how Swift organizes data, why different…",
+    "link": "https://writing.iambhvsh.in/day-3-swift-collection-types",
+    "publishedAt": "2026-06-26T00:00:00.000Z",
+    "formattedDate": "26 Jun 2026",
+    "categories": ["Swift", "Swift Programming", "Swift Tutorial"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.C_5qALaT.jpg"
+  },
+  {
+    "title": "Day 2: Thinking in Swift",
+    "description": "Today I explored Booleans, string interpolation, expressions, and completed my first Swift checkpoint by building a Celsius to Fahrenheit converter.",
+    "link": "https://writing.iambhvsh.in/day-2-thinking-in-swift",
+    "publishedAt": "2026-06-25T00:00:00.000Z",
+    "formattedDate": "25 Jun 2026",
+    "categories": ["Swift", "Swift Language", "Apple Development"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.BpC3kFh2.jpg"
+  },
+  {
+    "title": "Day 1: Writing My First Swift Code",
+    "description": "Today I wrote my first real Swift code. Variables, constants, strings, interpolation, properties, methods, numbers, and discovering how Swift encourages…",
+    "link": "https://writing.iambhvsh.in/day-1-writing-my-first-swift-code",
+    "publishedAt": "2026-06-20T00:00:00.000Z",
+    "formattedDate": "20 Jun 2026",
+    "categories": ["Swift", "SwiftUI", "Apple Development"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.BF85KhTG.jpg"
+  },
+  {
+    "title": "Day 0: Beginning My Swift Journey with 100 Days of SwiftUI",
+    "description": "After years of web development, I'm learning Swift and SwiftUI for the first time. Follow my journey into Apple development through 100 Days of SwiftUI.",
+    "link": "https://writing.iambhvsh.in/day-0-beginning-my-swift-journey",
+    "publishedAt": "2026-06-19T00:00:00.000Z",
+    "formattedDate": "19 Jun 2026",
+    "categories": ["Swift", "SwiftUI", "Apple Development"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.BstJXcAY.jpg"
+  },
+  {
+    "title": "Why Your AI Builds Look Like Everyone Else's",
+    "description": "On taste, judgment, and what actually separates quality software from the rest.",
+    "link": "https://writing.iambhvsh.in/why-your-ai-builds-look-like-everyone-elses",
+    "publishedAt": "2026-06-13T00:00:00.000Z",
+    "formattedDate": "13 Jun 2026",
+    "categories": ["vibe-coding", "ai", "craft"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.CRZ4HW1u.png"
+  },
+  {
+    "title": "Protecting Attention",
+    "description": "Notes on keeping enough quiet in the day to notice better ideas before they disappear.",
+    "link": "https://writing.iambhvsh.in/protecting-attention",
+    "publishedAt": "2026-06-11T00:00:00.000Z",
+    "formattedDate": "11 Jun 2026",
+    "categories": ["attention", "craft", "work"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.BJp030AS.png"
+  },
+  {
+    "title": "Introducing Writing",
+    "description": "A first note on this space, why it exists, and the system behind it.",
+    "link": "https://writing.iambhvsh.in/introducing-writing",
+    "publishedAt": "2026-06-10T00:00:00.000Z",
+    "formattedDate": "10 Jun 2026",
+    "categories": ["writing", "design", "engineering"],
+    "image": "https://writing.iambhvsh.in/_app/immutable/assets/cover.Dye9teIo.png"
+  }
+]

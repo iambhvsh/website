@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Section } from '$lib/ui';
-  import { DEVICES } from '$lib/data/devices';
+  import { Section } from '#lib/ui/index.ts';
+  import { DEVICES } from '#lib/data/devices.ts';
   import Device from './Device.svelte';
 </script>
 

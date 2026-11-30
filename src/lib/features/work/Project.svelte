@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Badge, Card, Item } from '$lib/ui';
-  import type { Project } from '$lib/types';
+  import { Badge, Card, Item } from '#lib/ui/index.ts';
+  import type { Project } from '#lib/types/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
-  import { getBadgeShape, getTone } from '$lib/utils';
+  import { getBadgeShape, getTone } from '#lib/utils/index.ts';
 
   interface Props {
     project: Project;

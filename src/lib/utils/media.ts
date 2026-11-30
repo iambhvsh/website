@@ -1,4 +1,4 @@
-import type { NowPlayingTrack } from '$lib/types';
+import type { NowPlayingTrack } from '#lib/types/index.ts';
 
 function getArtworkType(url: string): string | undefined {
   if (/\.png(?:\?|$)/i.test(url)) return 'image/png';

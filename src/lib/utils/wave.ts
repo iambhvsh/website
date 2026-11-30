@@ -2,7 +2,7 @@ export const WAVE_HEIGHT = 16;
 export const WAVE_CENTER_Y = WAVE_HEIGHT / 2;
 export const WAVE_STROKE_W = 3.5;
 export const WAVE_PAD_X = WAVE_STROKE_W / 2;
-export const WAVE_WAVELENGTH = 24;
+const WAVE_WAVELENGTH = 24;
 export const WAVE_MAX_AMPLITUDE = 3.2;
 
 export function buildWavePath(endX: number, amp: number, ph: number): string {

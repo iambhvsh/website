@@ -1,9 +1,9 @@
-import type { ItunesMedia, NowPlayingTrack } from '$lib/types';
-import { sanitizeHttpsUrl } from '$lib/utils';
+import type { ItunesMedia, NowPlayingTrack } from '#lib/types/index.ts';
+import { sanitizeHttpsUrl } from '#lib/utils/index.ts';
 import { cleanTrackText, LastFmFetchError, readSafeText } from './lastfm';
 import { fetchJson, fetchWithTimeout } from './client';
 
-export { LastFmFetchError, type NowPlayingTrack };
+export type { NowPlayingTrack };
 
 interface ItunesResult {
   artistName?: unknown;
@@ -233,9 +233,7 @@ export async function fetchLatestTrack(
   timeoutMs = 10000,
   externalSignal?: AbortSignal
 ): Promise<NowPlayingTrack> {
-  const res = await fetchWithTimeout('/api/music', timeoutMs, externalSignal, {
-    cache: 'no-store',
-  });
+  const res = await fetchWithTimeout('/api/music', timeoutMs, externalSignal);
   if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
   if (!res.ok) throw new LastFmFetchError(`Music API returned ${res.status}`);
 

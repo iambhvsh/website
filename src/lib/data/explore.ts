@@ -1,4 +1,4 @@
-import type { ExploreItem } from '$lib/types';
+import type { ExploreItem } from '#lib/types/index.ts';
 import EditNoteIcon from '~icons/material-symbols/edit-note-rounded';
 import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';
 import LaptopMacIcon from '~icons/material-symbols/laptop-mac-outline-rounded';

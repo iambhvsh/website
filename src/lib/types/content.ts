@@ -48,6 +48,7 @@ export interface SetupApp {
   description: string;
   icon: Component;
   image?: string;
+  imageSrcset?: string;
   imageKind?: 'banner' | 'icon';
   stageColor?: string;
   url?: string;
@@ -74,6 +75,7 @@ export interface WritingPost {
   description: string;
   link: string;
   formattedDate: string;
+  publishedAt?: string;
   categories: string[];
   image?: string;
 }

@@ -1,4 +1,5 @@
-import type { Project, ProjectCategory } from '$lib/types';
+import { SITE } from '#lib/config/site.ts';
+import type { Project, ProjectCategory } from '#lib/types/index.ts';
 
 export const PROJECT_CATEGORIES: readonly ProjectCategory[] = ['All', 'Web', 'Android'];
 
@@ -18,7 +19,7 @@ export const PROJECTS: readonly Project[] = [
     description:
       'My writing on design, code and craft. Built with SvelteKit, with search, RSS and generated social images.',
     stack: 'SvelteKit',
-    url: 'https://writings.iambhvsh.in/',
+    url: SITE.writingUrl,
   },
   {
     name: 'Atlas',

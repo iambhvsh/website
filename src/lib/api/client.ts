@@ -1,6 +1,6 @@
-import { createTimeoutSignal } from '$lib/utils';
+import { createTimeoutSignal } from '#lib/utils/index.ts';
 
-export class ApiError extends Error {
+class ApiError extends Error {
   status: number;
 
   constructor(message: string, status: number) {

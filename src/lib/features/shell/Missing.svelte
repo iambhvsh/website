@@ -1,8 +1,9 @@
 <script lang="ts">
-  import { Button, Section, Shape } from '$lib/ui';
-  import { NAV_ITEMS } from '$lib/config';
-  import { router } from '$lib/stores/router.svelte';
-  import { HERO_SHAPE_CYCLE } from '$lib/utils';
+  import { Button, Section, Shape } from '#lib/ui/index.ts';
+  import { NAV_ITEMS } from '#lib/config/index.ts';
+  import { goto } from '$app/navigation';
+  import { page } from '$app/state';
+  import { HERO_SHAPE_CYCLE } from '#lib/utils/index.ts';
   import ArrowBackIcon from '~icons/material-symbols/arrow-back-rounded';
   import HomeIcon from '~icons/material-symbols/home-rounded';
 
@@ -17,7 +18,7 @@
       window.history.back();
       return;
     }
-    router.navigate('/');
+    void goto('/');
   }
 </script>
 
@@ -29,7 +30,7 @@
       <h1 class="hero missing-title">Page not found</h1>
 
       <p class="bm missing-sub">
-        <code class="path-chip">{router.current.path}</code>
+        <code class="path-chip">{page.url.pathname}</code>
         doesn’t exist or may have moved.
       </p>
 

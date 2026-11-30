@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Panel, Section, Split, type SplitMenuItem } from '$lib/ui';
-  import { SITE } from '$lib/config';
+  import { Panel, Section, Split, type SplitMenuItem } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
   import FavoriteIcon from '~icons/material-symbols/favorite-outline-rounded';
   import LocalCafeIcon from '~icons/material-symbols/local-cafe-outline-rounded';
 

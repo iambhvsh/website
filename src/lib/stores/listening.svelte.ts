@@ -4,8 +4,8 @@ import {
   fetchTrackLyrics,
   LastFmFetchError,
   UnisonFetchError,
-} from '$lib/api';
-import type { NowPlayingTrack, TrackLyrics } from '$lib/types';
+} from '#lib/api/index.ts';
+import type { NowPlayingTrack, TrackLyrics } from '#lib/types/index.ts';
 
 const LIVE_POLL_MS = 20_000;
 const IDLE_POLL_MS = 60_000;
@@ -33,7 +33,6 @@ export function createListeningState() {
   let pollTimer: ReturnType<typeof setTimeout> | undefined;
   let lyricsSeq = 0;
   let lyricsController: AbortController | undefined;
-  let stackVisible = false;
 
   function clearMedia() {
     artworkSrc = '';
@@ -94,7 +93,7 @@ export function createListeningState() {
   }
 
   function isSameTrack(a: NowPlayingTrack | null, b: NowPlayingTrack): boolean {
-    return Boolean(a && a.name === b.name && a.artist === b.artist && a.album === b.album);
+    return a?.name === b.name && a.artist === b.artist && a.album === b.album;
   }
 
   function applyTrack(latest: NowPlayingTrack, silent: boolean, onBeforeReset?: () => void) {
@@ -102,7 +101,7 @@ export function createListeningState() {
     track = latest;
     clearMedia();
     artworkSrc = latest.artworkUrl;
-    if (stackVisible || lyricsEnabled) {
+    if (lyricsEnabled) {
       void loadLyrics(latest, !silent);
       return;
     }
@@ -212,10 +211,6 @@ export function createListeningState() {
     get lastFetchAt() {
       return lastFetchAt;
     },
-    setStackVisible(visible: boolean) {
-      stackVisible = visible;
-      if (visible && track && !lyricsReady && !lyricsLoading) void loadLyrics(track);
-    },
     toggleLyrics() {
       lyricsEnabled = !lyricsEnabled;
       if (lyricsEnabled && track && !lyricsReady && !lyricsLoading) void loadLyrics(track);
@@ -225,6 +220,7 @@ export function createListeningState() {
     loadTrack,
     destroy() {
       clearPollTimer();
+      requestSeq += 1;
       activeController?.abort();
       lyricsController?.abort();
     },

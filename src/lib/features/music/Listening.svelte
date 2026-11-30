@@ -1,7 +1,8 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Button, Scroll, Section } from '$lib/ui';
-  import { SITE } from '$lib/config';
+  import { Button, Scroll, Section } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
+  import type { NowPlayingTrack } from '#lib/types/index.ts';
   import LyricsIcon from '~icons/material-symbols/lyrics-rounded';
   import OpenInNewIcon from '~icons/material-symbols/open-in-new-rounded';
   import RefreshIcon from '~icons/material-symbols/refresh-rounded';
@@ -12,17 +13,17 @@
     syncMediaMetadata,
     syncMediaPlaybackState,
     syncMediaPosition,
-  } from '$lib/utils';
-  import { ARTWORK_SHAPES, LOADING_SHAPES } from '$lib/utils';
-  import { createListeningState } from '$lib/stores/listening.svelte';
+  } from '#lib/utils/index.ts';
+  import { ARTWORK_SHAPES, LOADING_SHAPES } from '#lib/utils/index.ts';
+  import { createListeningState } from '#lib/stores/listening.svelte.ts';
   import Artwork from './Artwork.svelte';
   import Lyrics from './Lyrics.svelte';
   import Player from './Player.svelte';
 
+  let { snapshot }: { snapshot: { track: NowPlayingTrack; capturedAt: string } | null } = $props();
   const player = createListeningState();
   const FOCUS_COOLDOWN_MS = 10_000;
 
-  let stackEl = $state<HTMLElement | undefined>(undefined);
   let audioEl = $state<HTMLAudioElement | undefined>(undefined);
   let previewPlaying = $state(false);
   let currentTime = $state(0);
@@ -38,9 +39,8 @@
   const previewProgress = $derived(
     duration > 0 ? Math.max(0, Math.min(1, currentTime / duration)) : 0
   );
-  const titleText = $derived(
-    player.failed ? 'Couldn’t load Last.fm' : player.track ? player.track.name : 'Loading…'
-  );
+  const displayTrack = $derived(player.track ?? snapshot?.track);
+  const titleText = $derived(displayTrack?.name ?? 'Music');
   const lyricsOpen = $derived(player.lyricsEnabled && Boolean(player.track));
 
   function resetAudio() {
@@ -99,15 +99,6 @@
   });
 
   $effect(() => {
-    if (!stackEl || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((entries) =>
-      player.setStackVisible(entries[0]?.isIntersecting ?? false)
-    );
-    io.observe(stackEl);
-    return () => io.disconnect();
-  });
-
-  $effect(() => {
     if (!player.track || !player.previewUrl) {
       clearMediaSession();
       return;
@@ -157,12 +148,24 @@
 </script>
 
 <Section id="now">
-  <div class="subpage-hero music-hero" bind:this={stackEl}>
+  <div class="subpage-hero music-hero">
     <div class="hero-left">
-      <div class="subpage-head">
-        <span class="label eyebrow">Music</span>
+      <div class="subpage-head" aria-live="polite" aria-atomic="true">
+        <span class="label eyebrow">{displayTrack ? 'Music' : 'Listening'}</span>
         <h1 class="hero music-title">{titleText}</h1>
-        <p class="tl music-sub">{player.track?.artist ?? 'Checking what’s playing right now.'}</p>
+        <p class="tl music-sub">
+          {displayTrack?.artist ||
+            'My listening activity, favorite artists, and curated playlists.'}
+        </p>
+        {#if !player.track && snapshot}
+          <p class="bs music-sub">
+            Last.fm snapshot from
+            <time datetime={snapshot.capturedAt}>{snapshot.capturedAt.slice(0, 10)}</time>
+          </p>
+        {/if}
+        {#if player.failed}
+          <p class="bs music-sub">Live listening is temporarily unavailable.</p>
+        {/if}
       </div>
       <Player
         bind:audioEl
@@ -203,7 +206,7 @@
         onSeek={seekPreview}
       />
       <div class="row acts">
-        <Button href={player.track?.url ?? SITE.lastfmUrl} external>
+        <Button href={displayTrack?.url ?? SITE.lastfmUrl} external>
           {#snippet icon()}<OpenInNewIcon />{/snippet}Open on Last.fm
         </Button>
         <Button

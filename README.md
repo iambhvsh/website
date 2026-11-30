@@ -14,8 +14,8 @@
     <a href="https://iambhvsh.in"><img src="https://img.shields.io/badge/site-iambhvsh.in-E8DEF8?style=flat&labelColor=6750A4&logo=googlechrome&logoColor=white" alt="Site: iambhvsh.in" /></a>
     <img src="https://img.shields.io/badge/design-M3%20Expressive-E8DEF8?style=flat&labelColor=6750A4&logo=materialdesign&logoColor=white" alt="Material Design 3 Expressive" />
     <img src="https://img.shields.io/badge/svelte-5-E8DEF8?style=flat&labelColor=6750A4&logo=svelte&logoColor=white" alt="Svelte 5" />
-    <img src="https://img.shields.io/badge/typescript-5.7-E8DEF8?style=flat&labelColor=6750A4&logo=typescript&logoColor=white" alt="TypeScript" />
-    <img src="https://img.shields.io/badge/vite-6-E8DEF8?style=flat&labelColor=6750A4&logo=vite&logoColor=white" alt="Vite 6" />
+    <img src="https://img.shields.io/badge/typescript-6-E8DEF8?style=flat&labelColor=6750A4&logo=typescript&logoColor=white" alt="TypeScript" />
+    <img src="https://img.shields.io/badge/vite-8-E8DEF8?style=flat&labelColor=6750A4&logo=vite&logoColor=white" alt="Vite 8" />
     <img src="https://img.shields.io/badge/deploy-vercel-E8DEF8?style=flat&labelColor=6750A4&logo=vercel&logoColor=white" alt="Vercel" />
   </p>
   <p>
@@ -31,9 +31,9 @@
 
 ## Stack
 
-- **UI**: Svelte 5, TypeScript, Vite 6
+- **UI**: SvelteKit 3, Svelte 5, TypeScript 6, and Vite 8
 - **Design**: Material Design 3 Expressive tokens, `material-shapes-ts`, `@fontsource-variable/google-sans-flex`, Material Symbols (`unplugin-icons`)
-- **API**: Vercel Function (`api/music.ts`) with `@vercel/functions` and matching Vite dev middleware for `/api/music`
+- **API**: SvelteKit server endpoint at `/api/music`, deployed through the Vercel adapter
 - **Tooling**: `svelte-check`, Prettier (`prettier-plugin-svelte`), `pnpm`
 
 ## Design System
@@ -50,7 +50,7 @@ Very few web portfolios implement Material Design 3 Expressive directly in CSS a
 - `/`: Home, hero portrait, and navigation
 - `/about`: Background, tech stack, devices, and interests
 - `/work`: Web, Android, and CLI projects
-- `/writing`: Posts loaded from `https://writing.iambhvsh.in/rss.xml`
+- `/writing`: Prerendered RSS post listings with a checked-in fallback for offline builds
 - `/music`: Last.fm recent/now-playing status (`/api/music`), synced lyrics, iTunes 30s previews, and playlists
 - `/mac`: MacBook Air setup and macOS apps
 - `/phone`: Android phone setup and mobile apps
@@ -59,23 +59,21 @@ Very few web portfolios implement Material Design 3 Expressive directly in CSS a
 ## Layout
 
 ```text
-api/
-  music.ts              # Serverless proxy for Last.fm user.getRecentTracks
-public/
+static/
   .well-known/
     ai-catalog.json     # ARD v1.0 catalog manifest
   media/                # WebP device images and app thumbnails
   llms.txt              # Plain-text site index
   resume.pdf
   robots.txt
-  sitemap.xml
 src/
+  routes/               # Pages, sitemap, and the Last.fm endpoint
   lib/
     api/                # Last.fm, iTunes, lyrics, and RSS fetchers
     config/             # Site constants, route metadata, navigation
     data/               # Static lists (projects, devices, stack, interests, playlist)
     features/           # Route views and page components
-    stores/             # Rune-based state (router, theme, listening, scroll spy)
+    stores/             # Rune-based state (theme and listening)
     types/              # Shared TypeScript types
     ui/                 # Base primitives (Shape, Card, Button, Subhero, Split, Wave)
     utils/              # DOM, SEO, media, morpher, RSS parser, URL helpers
@@ -84,7 +82,7 @@ src/
 
 ## Local Development
 
-Requires Node.js 20+ and `pnpm`.
+Requires Node.js 24 and `pnpm`.
 
 ```bash
 pnpm install
@@ -104,10 +102,12 @@ pnpm dev
 
 ## Scripts
 
-- `pnpm dev`: Run Vite dev server with local `/api/music` middleware
-- `pnpm build`: Build production assets into `dist/`
-- `pnpm preview`: Serve `dist/` locally
+- `pnpm dev`: Start SvelteKit in development mode
+- `pnpm build`: Prerender public pages and generate the Vercel Build Output in `.vercel/output/`
+- `pnpm preview`: Preview the production build locally
+- `pnpm test`: Check the production output after `pnpm build`
 - `pnpm check`: Run `svelte-check` against `tsconfig.json`
+- `pnpm exec knip`: Check for unused files, exports, and dependencies
 - `pnpm format`: Format files with Prettier
 - `pnpm format:check`: Verify formatting
 
@@ -116,8 +116,8 @@ pnpm dev
 Deployed on Vercel via `vercel.json`:
 
 - Build command: `pnpm build`
-- Output directory: `dist`
-- SPA rewrites exclude `/api/*`, `/media/*`, `/.well-known/*`, `/llms.txt`, `/robots.txt`, `/sitemap.xml`, `/resume.pdf`, and `/favicon.ico`
+- SvelteKit prerenders the public pages and the Vercel adapter deploys the live music endpoint
+- Vercel project settings supply `LASTFM_API_KEY` and enable Web Analytics
 - Security headers and immutable caching for `/media/*`
 
 ## Support & Contact

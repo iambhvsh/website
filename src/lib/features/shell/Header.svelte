@@ -1,11 +1,11 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { Button } from '$lib/ui';
-  import { NAV_ITEMS, SITE } from '$lib/config';
+  import { Button } from '#lib/ui/index.ts';
+  import { NAV_ITEMS, SITE } from '#lib/config/index.ts';
   import CloseIcon from '~icons/material-symbols/close-rounded';
   import ContrastIcon from '~icons/material-symbols/contrast';
   import MenuIcon from '~icons/material-symbols/menu-rounded';
-  import { themeStore } from '$lib/stores/theme.svelte';
+  import { themeStore } from '#lib/stores/theme.svelte.ts';
   import Drawer from './Drawer.svelte';
 
   interface Props {

@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Component, Snippet } from 'svelte';
-  import { getBadgeShape, HERO_SHAPE_CYCLE } from '$lib/utils';
+  import { getBadgeShape, HERO_SHAPE_CYCLE } from '#lib/utils/index.ts';
   import Badge from './Badge.svelte';
   import Scroll from './Scroll.svelte';
   import Shape from './Shape.svelte';

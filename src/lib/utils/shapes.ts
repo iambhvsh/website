@@ -1,13 +1,5 @@
 import { getMorph, type ShapeName } from './morpher';
 
-export {
-  createInterruptibleMorph,
-  getShapePath,
-  type InterruptibleMorphController,
-  type ShapeName,
-  type SpringPreset,
-} from './morpher';
-
 export const HERO_SHAPE_CYCLE: readonly ShapeName[] = [
   'Cookie9Sided',
   'Cookie12Sided',
@@ -35,7 +27,7 @@ export const BADGE_REST_SHAPES: readonly ShapeName[] = [
   'SoftBurst',
 ];
 
-export const BADGE_HOVER_SHAPES: readonly ShapeName[] = [
+const BADGE_HOVER_SHAPES: readonly ShapeName[] = [
   'Sunny',
   'VerySunny',
   'Cookie12Sided',

@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Section, Shape } from '$lib/ui';
-  import { FAVORITE_ARTISTS, MUSIC_CATEGORIES } from '$lib/data';
-  import { fetchItunesMedia } from '$lib/api';
-  import type { FavoriteTrack, ItunesMedia } from '$lib/types';
-  import { ARTWORK_SHAPES, fetchArtistProfileImage, type ShapeName } from '$lib/utils';
+  import { Section, Shape } from '#lib/ui/index.ts';
+  import { MUSIC_CATEGORIES } from '#lib/data/index.ts';
+  import { fetchItunesMedia } from '#lib/api/index.ts';
+  import type { FavoriteTrack, ItunesMedia } from '#lib/types/index.ts';
+  import { ARTWORK_SHAPES, type ShapeName } from '#lib/utils/index.ts';
   import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
   import PauseIcon from '~icons/material-symbols/pause-rounded';
   import PlayArrowIcon from '~icons/material-symbols/play-arrow-rounded';
@@ -28,7 +28,6 @@
   ).map((track, idx) => ({ ...track, flatIndex: idx }));
 
   let tracks = $state<LoadedTrack[]>(initialTracks);
-  let artistAvatars = $state<Record<string, string>>({});
   let activeIndex = $state<number | null>(null);
   let hoveredIndex = $state<number | null>(null);
   let playing = $state(false);
@@ -46,11 +45,7 @@
   );
 
   function getArtistAvatar(name: string): string {
-    return (
-      artistAvatars[name] ??
-      tracks.find((t) => t.category === name && t.artworkUrl)?.artworkUrl ??
-      ''
-    );
+    return tracks.find((track) => track.category === name && track.artworkUrl)?.artworkUrl ?? '';
   }
 
   function getTrackShape(index: number): ShapeName {
@@ -132,15 +127,6 @@
 
   $effect(() => {
     const controller = new AbortController();
-    void (async () => {
-      const entries = await Promise.all(
-        FAVORITE_ARTISTS.map(
-          async (a) => [a.name, await fetchArtistProfileImage(a.name, controller.signal)] as const
-        )
-      );
-      if (!controller.signal.aborted) artistAvatars = Object.fromEntries(entries);
-    })();
-
     const root = categoriesEl;
     if (root && typeof IntersectionObserver !== 'undefined') {
       const io = new IntersectionObserver(

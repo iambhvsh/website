@@ -1,4 +1,4 @@
-import type { InterestItem } from '$lib/types';
+import type { InterestItem } from '#lib/types/index.ts';
 import CropSquareIcon from '~icons/material-symbols/crop-square-outline-rounded';
 import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
 import FlightIcon from '~icons/material-symbols/flight-rounded';
@@ -9,7 +9,7 @@ import SkullIcon from '~icons/material-symbols/skull-outline';
 export const INTERESTS: readonly InterestItem[] = [
   { label: 'Aviation', icon: FlightIcon },
   { label: 'Horror', icon: SkullIcon },
-  { label: 'Music', icon: MusicNoteIcon, href: '/music' },
+  { label: 'Music', icon: MusicNoteIcon },
   { label: 'Movies', icon: MovieIcon },
   { label: 'Minimal design', icon: CropSquareIcon },
   { label: 'Late nights', icon: DarkModeIcon },

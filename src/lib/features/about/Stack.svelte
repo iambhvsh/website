@@ -1,8 +1,8 @@
 <script lang="ts">
   import type { Component } from 'svelte';
-  import { Badge, Panel, Pill, Section } from '$lib/ui';
-  import { STACK_GROUPS } from '$lib/data/stack';
-  import { getBadgeShape, getTone, type ShapeName } from '$lib/utils';
+  import { Badge, Panel, Pill, Section } from '#lib/ui/index.ts';
+  import { STACK_GROUPS } from '#lib/data/stack.ts';
+  import { getBadgeShape, getTone, type ShapeName } from '#lib/utils/index.ts';
   import AndroidIcon from '~icons/material-symbols/android';
   import DnsIcon from '~icons/material-symbols/dns-outline-rounded';
   import LanguageIcon from '~icons/material-symbols/language';

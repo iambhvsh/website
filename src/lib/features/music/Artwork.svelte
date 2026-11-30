@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Loader, Shape } from '$lib/ui';
-  import type { ShapeName } from '$lib/utils';
+  import { Loader, Shape } from '#lib/ui/index.ts';
+  import type { ShapeName } from '#lib/utils/index.ts';
   import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
 
   interface Props {

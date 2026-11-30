@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Loader, Section, Split, Subhero, type SplitMenuItem } from '$lib/ui';
-  import { SITE } from '$lib/config';
-  import { fetchWritingPosts } from '$lib/api';
-  import type { WritingPost } from '$lib/types';
+  import { Section, Split, Subhero, type SplitMenuItem } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
+  import { fetchWritingPosts } from '#lib/api/index.ts';
+  import type { WritingPost } from '#lib/types/index.ts';
   import EditNoteIcon from '~icons/material-symbols/edit-note-rounded';
   import RssFeedIcon from '~icons/material-symbols/rss-feed-rounded';
   import Post from './Post.svelte';
@@ -22,34 +22,18 @@
     },
   ];
 
-  let posts = $state<WritingPost[]>([]);
-  let error = $state(false);
-  let loading = $state(true);
+  let { initialPosts }: { initialPosts: readonly WritingPost[] } = $props();
+  let refreshedPosts = $state<WritingPost[]>();
+  const posts = $derived(refreshedPosts ?? initialPosts);
 
   $effect(() => {
-    let cancelled = false;
-    loading = true;
-    fetchWritingPosts()
+    const controller = new AbortController();
+    void fetchWritingPosts(controller.signal)
       .then((items) => {
-        if (!cancelled) {
-          posts = items;
-          error = items.length === 0;
-        }
+        if (!controller.signal.aborted && items.length) refreshedPosts = items;
       })
-      .catch(() => {
-        if (!cancelled && posts.length === 0) {
-          error = true;
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          loading = false;
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
+      .catch(() => {});
+    return () => controller.abort();
   });
 </script>
 
@@ -83,11 +67,7 @@
       </Split>
     </div>
 
-    {#if loading && posts.length === 0}
-      <div class="loading-row">
-        <Loader label="Loading latest writing…" />
-      </div>
-    {:else if posts.length > 0}
+    {#if posts.length > 0}
       <div class="masonry">
         {#each posts as post, i (post.link)}
           <div class="masonry-item">
@@ -95,8 +75,8 @@
           </div>
         {/each}
       </div>
-    {:else if error}
-      <p class="bm fallback">Couldn’t load writing right now.</p>
+    {:else}
+      <p class="bm fallback">Read the latest posts on the writing site.</p>
     {/if}
   </div>
 </Section>
@@ -122,13 +102,6 @@
     justify-content: space-between;
     gap: 12px;
     margin-bottom: 24px;
-  }
-
-  .loading-row {
-    min-height: 360px;
-    padding: 16px 0;
-    display: flex;
-    align-items: flex-start;
   }
 
   .fallback {

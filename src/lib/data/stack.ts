@@ -1,4 +1,4 @@
-import type { StackGroup } from '$lib/types';
+import type { StackGroup } from '#lib/types/index.ts';
 
 export const STACK_GROUPS: readonly StackGroup[] = [
   {

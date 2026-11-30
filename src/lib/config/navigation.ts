@@ -1,4 +1,5 @@
-import type { FooterLink, NavItem } from '$lib/types';
+import { SITE } from '#lib/config/site.ts';
+import type { FooterLink, NavItem } from '#lib/types/index.ts';
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'About', href: '/about', sectionId: 'about' },
@@ -9,31 +10,10 @@ export const NAV_ITEMS: readonly NavItem[] = [
   { label: 'Phone', href: '/phone', sectionId: 'phone' },
 ];
 
-export const SCROLL_SPY_SECTIONS = [
-  'top',
-  'about',
-  'stack',
-  'work',
-  'writing',
-  'now',
-  'devices',
-  'interests',
-  'sponsor',
-  'links',
-] as const;
-
-export const SCROLL_SPY_ALIASES: Record<string, string> = {
-  top: '',
-  stack: 'about',
-  devices: 'now',
-  interests: 'now',
-  sponsor: 'now',
-};
-
 export const FOOTER_LINKS: readonly FooterLink[] = [
   { label: 'GitHub', href: 'https://github.com/iambhvsh', external: true },
-  { label: 'Sponsor', href: '/#sponsor' },
+  { label: 'LinkedIn', href: 'https://linkedin.com/in/iambhvsh', external: true },
   { label: 'Email', href: 'mailto:iambhvsh@proton.me' },
-  { label: 'Résumé', href: 'https://iambhvsh.in/resume' },
-  { label: 'Writing', href: 'https://writing.iambhvsh.in', external: true },
+  { label: 'Résumé', href: '/resume.pdf' },
+  { label: 'Writing', href: SITE.writingUrl, external: true },
 ];

@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Card, Badge } from '$lib/ui';
-  import type { DeviceItem } from '$lib/types';
-  import { getBadgeShape, getTone } from '$lib/utils';
+  import { Card, Badge } from '#lib/ui/index.ts';
+  import type { DeviceItem } from '#lib/types/index.ts';
+  import { getBadgeShape, getTone } from '#lib/utils/index.ts';
   import ArrowForwardIcon from '~icons/material-symbols/arrow-forward-rounded';
 
   interface Props {

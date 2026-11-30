@@ -1,11 +1,11 @@
-import type { TrackLyrics } from '$lib/types';
+import type { TrackLyrics } from '#lib/types/index.ts';
 import {
   createTimeoutSignal,
   parseLrcLyrics,
   parseLyricsContent,
   parsePlainLyrics,
   sanitizeHttpsUrl,
-} from '$lib/utils';
+} from '#lib/utils/index.ts';
 
 interface UnisonSubmitter {
   keyId?: unknown;
@@ -41,8 +41,8 @@ const SAFE_ID_RE = /^[a-zA-Z0-9_-]{4,128}$/;
 
 const lyricsCache = new Map<string, TrackLyrics | null>();
 
-function cacheKey(artist: string, song: string): string {
-  return `${artist.trim().toLowerCase()}::${song.trim().toLowerCase()}`;
+function cacheKey(artist: string, song: string, album: string): string {
+  return JSON.stringify([artist, song, album].map((value) => value.toLowerCase()));
 }
 
 function setCachedLyrics(key: string, value: TrackLyrics | null): void {
@@ -211,20 +211,23 @@ export async function fetchTrackLyrics(
   const cleanAlbum = album.trim();
   if (!cleanArtist || !cleanSong) return null;
 
-  const key = cacheKey(cleanArtist, cleanSong);
+  const key = cacheKey(cleanArtist, cleanSong, cleanAlbum);
   if (!forceRefresh && lyricsCache.has(key)) {
     return lyricsCache.get(key) ?? null;
   }
 
   const candidates = buildArtistCandidates(cleanArtist);
 
-  // 1️⃣ Try Unison first (rich TTML/LRC support), then fall back to LRCLib
+  let unisonError: unknown;
   const hit =
     (await findFirstLyricsHit(
       candidates,
       (candidateArtist) => queryUnison(cleanSong, candidateArtist, externalSignal),
       externalSignal
-    )) ??
+    ).catch((error: unknown) => {
+      unisonError = error;
+      return null;
+    })) ??
     (await findFirstLyricsHit(
       candidates,
       (candidateArtist) => queryLrclib(cleanSong, candidateArtist, cleanAlbum, externalSignal),
@@ -232,6 +235,7 @@ export async function fetchTrackLyrics(
     ));
 
   if (externalSignal?.aborted) return null;
+  if (!hit && unisonError) throw unisonError;
 
   setCachedLyrics(key, hit);
   return hit;

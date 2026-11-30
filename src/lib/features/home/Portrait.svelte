@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { Shape } from '$lib/ui';
-  import { SITE } from '$lib/config';
-  import { HERO_SHAPE_CYCLE, prewarmMorphCycle } from '$lib/utils';
+  import { Shape } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
+  import { HERO_SHAPE_CYCLE, prewarmMorphCycle } from '#lib/utils/index.ts';
 
-  const PROFILE_IMAGE = 'https://github.com/iambhvsh.png?size=280';
+  const PROFILE_IMAGE = '/media/portrait.jpg';
   let imgLoaded = $state(false);
   let imgError = $state(false);
 

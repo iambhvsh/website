@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { Badge, Section } from '$lib/ui';
-  import { EXPLORE_ITEMS } from '$lib/data/explore';
-  import { getBadgeShape, type ShapeName } from '$lib/utils';
+  import { Badge, Section } from '#lib/ui/index.ts';
+  import { EXPLORE_ITEMS } from '#lib/data/explore.ts';
+  import { getBadgeShape, type ShapeName } from '#lib/utils/index.ts';
   import ArrowForwardIcon from '~icons/material-symbols/arrow-forward-rounded';
 
   let hoveredIndex = $state<number | null>(null);

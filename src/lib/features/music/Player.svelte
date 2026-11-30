@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { Wave } from '$lib/ui';
+  import { Wave } from '#lib/ui/index.ts';
   import PauseIcon from '~icons/material-symbols/pause-rounded';
   import PlayArrowIcon from '~icons/material-symbols/play-arrow-rounded';
 

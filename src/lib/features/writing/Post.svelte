@@ -1,8 +1,8 @@
 <script lang="ts">
-  import { Card } from '$lib/ui';
+  import { Card } from '#lib/ui/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
   import EditNoteIcon from '~icons/material-symbols/edit-note-rounded';
-  import type { WritingPost } from '$lib/types';
+  import type { WritingPost } from '#lib/types/index.ts';
 
   interface Props {
     post: WritingPost;
@@ -38,7 +38,7 @@
   <div class="post-meta">
     <div class="post-top">
       {#if post.formattedDate}
-        <span class="label post-cat">{post.formattedDate}</span>
+        <time class="label post-cat" datetime={post.publishedAt}>{post.formattedDate}</time>
       {/if}
       <ArrowOutwardIcon class="ext-icon" aria-hidden="true" />
     </div>

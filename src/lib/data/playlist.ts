@@ -1,4 +1,4 @@
-import type { FavoriteArtist, MusicCategory } from '$lib/types';
+import type { FavoriteArtist, MusicCategory } from '#lib/types/index.ts';
 
 export const FAVORITE_ARTISTS: readonly FavoriteArtist[] = [
   {

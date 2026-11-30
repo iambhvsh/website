@@ -1,16 +1,10 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": "vite",
+  "framework": "sveltekit",
   "buildCommand": "pnpm build",
-  "outputDirectory": "dist",
   "rewrites": [
     {
       "source": "/resume",
       "destination": "/resume.pdf"
-    },
-    {
-      "source": "/((?!api/|media/|\\.well-known/|favicon\\.ico|resume\\.pdf|robots\\.txt|sitemap\\.xml|llms\\.txt).*)",
-      "destination": "/index.html"
     }
   ],
   "headers": [
@@ -47,6 +41,18 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/now",
+      "destination": "/music",
+      "permanent": true
+    },
+    {
+      "source": "/playing",
+      "destination": "/music",
+      "permanent": true
     }
   ]
 }

@@ -1,16 +1,101 @@
-import type { RouteMatch } from '$lib/config';
-import { PROJECTS } from '$lib/data';
+import { SITE, type RouteMeta } from '#lib/config/index.ts';
+import { PROJECTS } from '#lib/data/index.ts';
+import type { WritingPost } from '#lib/types/index.ts';
 
-const ORIGIN = 'https://iambhvsh.in';
-const ROUTE_LD_ID = 'route-jsonld';
+const ORIGIN = SITE.origin;
 
-function setMeta(attr: 'name' | 'property', key: string, content: string) {
-  const el = document.querySelector(`meta[${attr}="${key}"]`);
-  if (el) el.setAttribute('content', content);
-}
+const person = {
+  '@type': 'Person',
+  '@id': `${ORIGIN}/#person`,
+  name: SITE.fullName,
+  givenName: 'Bhavesh',
+  familyName: 'Patil',
+  alternateName: SITE.handle,
+  url: `${ORIGIN}/`,
+  image: `${ORIGIN}/media/portrait.jpg`,
+  email: `mailto:${SITE.email}`,
+  jobTitle: 'Software Developer and UI Engineer',
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Software Developer',
+    occupationalCategory: '15-1252.00',
+    skills:
+      'Svelte, TypeScript, React, Next.js, Tailwind CSS, Kotlin, Jetpack Compose, Material Design 3',
+  },
+  description:
+    'IT student and developer in Chhatrapati Sambhajinagar, India building web interfaces, Android apps, developer tools, and small systems.',
+  homeLocation: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chhatrapati Sambhajinagar',
+      addressRegion: 'Maharashtra',
+      addressCountry: 'IN',
+    },
+  },
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chhatrapati Sambhajinagar',
+    addressRegion: 'Maharashtra',
+    addressCountry: 'IN',
+  },
+  nationality: {
+    '@type': 'Country',
+    name: 'India',
+  },
+  knowsLanguage: ['English', 'Hindi', 'Marathi'],
+  knowsAbout: [
+    'Svelte',
+    'TypeScript',
+    'React',
+    'Next.js',
+    'Tailwind CSS',
+    'Kotlin',
+    'Jetpack Compose',
+    'Android Development',
+    'Material Design 3',
+    'UI Engineering',
+    'Developer Tools',
+    'SwiftUI',
+  ],
+  sameAs: [SITE.githubUrl, 'https://linkedin.com/in/iambhvsh', SITE.writingUrl, SITE.lastfmUrl],
+};
 
-function buildRouteSchema(route: RouteMatch, canonicalUrl: string): Record<string, unknown> | null {
-  if (route.noindex || route.id === 'home') return null;
+const website = {
+  '@type': 'WebSite',
+  '@id': `${ORIGIN}/#website`,
+  url: `${ORIGIN}/`,
+  name: SITE.fullName,
+  inLanguage: 'en',
+  description: 'Personal website, projects, writing, music, and setup of Bhavesh Patil (iambhvsh).',
+  publisher: {
+    '@id': `${ORIGIN}/#person`,
+  },
+};
+
+export function buildRouteSchema(
+  route: RouteMeta,
+  canonicalUrl: string,
+  writingPosts?: readonly WritingPost[]
+): Record<string, unknown> | null {
+  if (route.noindex) return null;
+  if (route.id === 'home') {
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        person,
+        website,
+        {
+          '@type': 'ProfilePage',
+          '@id': `${ORIGIN}/#profile`,
+          url: canonicalUrl,
+          name: route.title,
+          isPartOf: { '@id': `${ORIGIN}/#website` },
+          mainEntity: { '@id': `${ORIGIN}/#person` },
+        },
+      ],
+    };
+  }
 
   const pageLabel = route.title.replace(' - Bhavesh Patil', '');
   const breadcrumb = {
@@ -46,65 +131,33 @@ function buildRouteSchema(route: RouteMatch, canonicalUrl: string): Record<strin
         '@type': 'ListItem',
         position: index + 1,
         item: {
-          '@type': 'SoftwareSourceCode',
+          '@type': project.url.startsWith('https://github.com/')
+            ? 'SoftwareSourceCode'
+            : 'CreativeWork',
           name: project.name,
           description: project.description,
-          programmingLanguage: project.stack,
-          codeRepository: project.url,
+          url: project.url,
+          ...(project.url.startsWith('https://github.com/') ? { codeRepository: project.url } : {}),
           author: { '@id': `${ORIGIN}/#person` },
         },
       })),
     };
   }
 
+  if (route.id === 'writing' && writingPosts?.length) {
+    pageNode.mainEntity = {
+      '@type': 'ItemList',
+      itemListElement: writingPosts.map((post, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: post.title,
+        url: post.link,
+      })),
+    };
+  }
+
   return {
     '@context': 'https://schema.org',
-    '@graph': [pageNode, breadcrumb],
+    '@graph': [person, website, pageNode, breadcrumb],
   };
-}
-
-function syncRouteJsonLd(route: RouteMatch, canonicalUrl: string) {
-  const existing = document.getElementById(ROUTE_LD_ID);
-  const schema = buildRouteSchema(route, canonicalUrl);
-  if (!schema) {
-    existing?.remove();
-    return;
-  }
-
-  const script =
-    existing instanceof HTMLScriptElement
-      ? existing
-      : Object.assign(document.createElement('script'), {
-          id: ROUTE_LD_ID,
-          type: 'application/ld+json',
-        });
-
-  script.textContent = JSON.stringify(schema);
-  if (!existing) {
-    document.head.appendChild(script);
-  }
-}
-
-export function syncRouteSeo(route: RouteMatch) {
-  if (typeof document === 'undefined') return;
-
-  const canonicalUrl = `${ORIGIN}${route.canonicalPath}`;
-  document.title = route.title;
-
-  setMeta('name', 'description', route.description);
-  setMeta(
-    'name',
-    'robots',
-    route.noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large'
-  );
-  setMeta('property', 'og:title', route.title);
-  setMeta('property', 'og:description', route.description);
-  setMeta('property', 'og:url', canonicalUrl);
-  setMeta('name', 'twitter:title', route.title);
-  setMeta('name', 'twitter:description', route.description);
-
-  const canonical = document.querySelector('link[rel="canonical"]');
-  if (canonical) canonical.setAttribute('href', canonicalUrl);
-
-  syncRouteJsonLd(route, canonicalUrl);
 }

@@ -1,6 +1,6 @@
 <script lang="ts">
   import Shape from './Shape.svelte';
-  import { LOADING_SHAPES } from '$lib/utils';
+  import { LOADING_SHAPES } from '#lib/utils/index.ts';
 
   interface Props {
     size?: 'sm' | 'md' | 'lg';

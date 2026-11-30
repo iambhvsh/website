@@ -1,4 +1,4 @@
-import type { SetupApp, SpecItem } from '$lib/types';
+import type { SetupApp, SpecItem } from '#lib/types/index.ts';
 import ArchiveIcon from '~icons/material-symbols/folder-zip-outline-rounded';
 import CleaningIcon from '~icons/material-symbols/cleaning-services-outline-rounded';
 import CodeIcon from '~icons/material-symbols/code-rounded';
@@ -25,7 +25,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Development',
     description: 'Building and learning Swift & SwiftUI apps.',
     icon: CodeIcon,
-    image: '/media/thumbs/xcode.webp',
+    image: '/media/apps/xcode-400.webp',
+    imageSrcset:
+      '/media/apps/xcode-400.webp 400w, /media/apps/xcode-720.webp 720w, /media/apps/xcode-960.webp 960w',
     imageKind: 'banner',
     url: 'https://developer.apple.com/xcode/',
   },
@@ -34,7 +36,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Editor',
     description: 'Primary IDE for web, TypeScript, Svelte and agentic workflows.',
     icon: CodeIcon,
-    image: '/media/thumbs/antigravity.webp',
+    image: '/media/apps/antigravity-400.webp',
+    imageSrcset:
+      '/media/apps/antigravity-400.webp 400w, /media/apps/antigravity-720.webp 720w, /media/apps/antigravity-960.webp 960w',
     imageKind: 'banner',
     url: 'https://antigravity.google',
   },
@@ -43,7 +47,7 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Browser',
     description: 'Default daily browser: fast, quiet and easy on battery.',
     icon: WebIcon,
-    image: '/media/thumbs/safari.webp',
+    image: '/media/apps/safari.webp',
     imageKind: 'icon',
     stageColor: '#0388fe',
     url: 'https://www.apple.com/safari/',
@@ -53,7 +57,7 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Browser',
     description: 'Minimal, privacy-focused browser for clean, distraction-free browsing.',
     icon: WebIcon,
-    image: '/media/thumbs/helium.webp',
+    image: '/media/apps/helium.webp',
     imageKind: 'banner',
     url: 'https://helium.computer',
   },
@@ -62,7 +66,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Utilities',
     description: 'Open-source cache and Xcode derived-data cleaner.',
     icon: CleaningIcon,
-    image: '/media/thumbs/purge.webp',
+    image: '/media/apps/purge-400.webp',
+    imageSrcset:
+      '/media/apps/purge-400.webp 400w, /media/apps/purge-720.webp 720w, /media/apps/purge-960.webp 960w',
     imageKind: 'banner',
     url: 'https://purgemac.com',
   },
@@ -71,7 +77,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Music',
     description: 'Native SwiftUI Liquid Glass client for YouTube Music.',
     icon: MusicNoteIcon,
-    image: '/media/thumbs/koda.webp',
+    image: '/media/apps/koda-400.webp',
+    imageSrcset:
+      '/media/apps/koda-400.webp 400w, /media/apps/koda-720.webp 720w, /media/apps/koda-960.webp 960w',
     imageKind: 'banner',
     url: 'https://github.com/Ivorisnoob/iKoda',
   },
@@ -80,7 +88,7 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Media',
     description: 'Modern, native macOS media player built on mpv.',
     icon: PlayCircleIcon,
-    image: '/media/thumbs/icon.webp',
+    image: '/media/apps/icon.webp',
     imageKind: 'icon',
     stageColor: '#25272b',
     url: 'https://iina.io',
@@ -90,7 +98,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Transfer',
     description: 'Instant cross-device file transfers between Mac and Android.',
     icon: SendIcon,
-    image: '/media/thumbs/blip.webp',
+    image: '/media/apps/blip-400.webp',
+    imageSrcset:
+      '/media/apps/blip-400.webp 400w, /media/apps/blip-720.webp 720w, /media/apps/blip-960.webp 960w',
     imageKind: 'banner',
     url: 'https://blip.net',
   },
@@ -99,7 +109,9 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Utilities',
     description: 'Handles every archive format cleanly without getting in the way.',
     icon: ArchiveIcon,
-    image: '/media/thumbs/unarchiver.webp',
+    image: '/media/apps/unarchiver-400.webp',
+    imageSrcset:
+      '/media/apps/unarchiver-400.webp 400w, /media/apps/unarchiver-720.webp 720w, /media/apps/unarchiver-960.webp 960w',
     imageKind: 'banner',
     url: 'https://theunarchiver.com',
   },
@@ -108,7 +120,7 @@ export const MAC_APPS: readonly SetupApp[] = [
     category: 'Mouse',
     description: 'Smooth scrolling and separate scroll direction for external mice.',
     icon: MouseIcon,
-    image: '/media/thumbs/mos.webp',
+    image: '/media/apps/mos.webp',
     imageKind: 'icon',
     stageColor: '#161927',
     url: 'https://mos.caldis.me',

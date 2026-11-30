@@ -60,7 +60,7 @@ export function getShapePath(name: ShapeName): string {
   return data;
 }
 
-export interface InterruptibleMorphController {
+interface InterruptibleMorphController {
   morphTo: (nextShape: ShapeName, preset?: SpringPreset) => void;
   setVisible: (visible: boolean) => void;
   destroy: () => void;

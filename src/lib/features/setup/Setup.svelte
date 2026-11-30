@@ -1,36 +1,23 @@
 <script lang="ts">
-  import type { Component, Snippet } from 'svelte';
-  import { Card, Section, Subhero } from '$lib/ui';
+  import type { Snippet } from 'svelte';
+  import type { SetupApp, SpecItem } from '#lib/types/index.ts';
+  import { Card, Section, Subhero } from '#lib/ui/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
-
-  export interface SetupSpec {
-    label: string;
-    value: string;
-    icon: Component;
-  }
-
-  export interface SetupApp {
-    name: string;
-    category: string;
-    description: string;
-    icon: Component;
-    url?: string;
-    image?: string;
-    imageKind?: 'icon' | 'banner';
-    stageColor?: string;
-  }
 
   interface Props {
     id: 'mac' | 'phone';
     title: string;
     subtitle: string;
-    specs: readonly SetupSpec[];
+    specs: readonly SpecItem[];
     appsTitle: string;
     apps: readonly SetupApp[];
     illustration?: Snippet;
   }
 
   let { id, title, subtitle, specs, appsTitle, apps, illustration }: Props = $props();
+
+  const bannerSizes =
+    'auto, (width < 576px) calc(100vw - 64px), (width < 852px) calc(50vw - 52px), (width < 1100px) calc((100vw - 144px) / 3), 319px';
 
   function getStageTone(index: number): string {
     return ['stage-primary', 'stage-secondary', 'stage-tertiary'][index % 3];
@@ -57,7 +44,14 @@
           <Card compact href={app.url} external={Boolean(app.url)} class="setup-card">
             {#if app.image && app.imageKind === 'banner'}
               <div class="app-banner">
-                <img src={app.image} alt={app.name} loading="lazy" decoding="async" />
+                <img
+                  src={app.image}
+                  srcset={app.imageSrcset}
+                  sizes={app.imageSrcset ? bannerSizes : undefined}
+                  alt={app.name}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             {:else if app.image}
               <div

@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { Button, Icon, Scroll } from '$lib/ui';
-  import { SITE } from '$lib/config';
+  import { Button, Icon, Scroll } from '#lib/ui/index.ts';
+  import { SITE } from '#lib/config/index.ts';
   import ArrowDownwardIcon from '~icons/material-symbols/arrow-downward-rounded';
   import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';
   import MailIcon from '~icons/material-symbols/mail-outline-rounded';

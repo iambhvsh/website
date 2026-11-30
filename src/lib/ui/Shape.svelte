@@ -1,7 +1,3 @@
-<script lang="ts" module>
-  let shapeUid = 0;
-</script>
-
 <script lang="ts">
   import type { Snippet } from 'svelte';
   import { untrack } from 'svelte';
@@ -10,7 +6,7 @@
     getShapePath,
     type ShapeName,
     type SpringPreset,
-  } from '$lib/utils';
+  } from '#lib/utils/index.ts';
 
   interface Props {
     shape: ShapeName;
@@ -32,7 +28,7 @@
     children,
   }: Props = $props();
 
-  const clipId = `m3-shape-${++shapeUid}`;
+  const clipId = $props.id();
   const initialPath = untrack(() => getShapePath(shape));
   let containerEl = $state<HTMLDivElement | undefined>(undefined);
   let pathEl = $state<SVGPathElement | undefined>(undefined);

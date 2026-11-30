@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="keywords"
+      content="Bhavesh Patil, iambhvsh, Software Developer, UI Engineer, Web Interfaces, Android Apps, Developer Tools, Svelte, TypeScript, React, Next.js, Kotlin, Jetpack Compose, Material Design 3, Chhatrapati Sambhajinagar, India"
+    />
+    <meta name="author" content="Bhavesh Patil" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Bhavesh Patil Writing"
+      href="https://writing.iambhvsh.in/rss.xml"
+    />
+    <link rel="dns-prefetch" href="https://writing.iambhvsh.in" />
+    <link rel="dns-prefetch" href="https://itunes.apple.com" />
+    <meta name="theme-color" content="#141218" />
+    <title data-fallback>Bhavesh Patil</title>
+    %sveltekit.head%
+    <script>
+      try {
+        const theme = localStorage.getItem('theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+          document.querySelector('meta[name="theme-color"]').content =
+            theme === 'dark' ? '#141218' : '#fef7ff';
+        }
+      } catch {}
+    </script>
+    <meta property="og:site_name" content="Bhavesh Patil" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="profile:first_name" content="Bhavesh" />
+    <meta property="profile:last_name" content="Patil" />
+    <meta property="profile:username" content="iambhvsh" />
+    <meta property="og:image" content="https://iambhvsh.in/media/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Bhavesh Patil, software developer, iambhvsh.in" />
+    <meta name="twitter:image:alt" content="Bhavesh Patil, software developer, iambhvsh.in" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://iambhvsh.in/media/social.png" />
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

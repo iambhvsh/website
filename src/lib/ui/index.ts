@@ -4,7 +4,6 @@ export { default as Card } from './Card.svelte';
 export { default as Icon } from './Icon.svelte';
 export { default as Item } from './Item.svelte';
 export { default as Loader } from './Loader.svelte';
-export { default as Menu } from './Menu.svelte';
 export { default as Panel } from './Panel.svelte';
 export { default as Pill } from './Pill.svelte';
 export { default as Scroll } from './Scroll.svelte';

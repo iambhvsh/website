@@ -1,5 +1,4 @@
-export type RouteId =
-  'home' | 'about' | 'work' | 'writing' | 'music' | 'mac' | 'phone' | 'not-found';
+type RouteId = 'home' | 'about' | 'work' | 'writing' | 'music' | 'mac' | 'phone' | 'not-found';
 
 export interface RouteMeta {
   id: RouteId;
@@ -8,10 +7,6 @@ export interface RouteMeta {
   description: string;
   canonicalPath: string;
   noindex?: boolean;
-}
-
-export interface RouteMatch extends RouteMeta {
-  path: string;
 }
 
 export const ROUTES: Record<string, RouteMeta> = {
@@ -48,22 +43,6 @@ export const ROUTES: Record<string, RouteMeta> = {
     canonicalPath: '/writing',
   },
   '/music': {
-    id: 'music',
-    navId: 'music',
-    title: 'Music - Bhavesh Patil',
-    description:
-      'Live Last.fm scrobbling activity, synced lyrics, favorite artists, and curated playlists by Bhavesh Patil.',
-    canonicalPath: '/music',
-  },
-  '/playing': {
-    id: 'music',
-    navId: 'music',
-    title: 'Music - Bhavesh Patil',
-    description:
-      'Live Last.fm scrobbling activity, synced lyrics, favorite artists, and curated playlists by Bhavesh Patil.',
-    canonicalPath: '/music',
-  },
-  '/now': {
     id: 'music',
     navId: 'music',
     title: 'Music - Bhavesh Patil',
