@@ -6,14 +6,9 @@
 
   interface Props {
     post: WritingPost;
-    index?: number;
   }
 
-  let { post, index = 0 }: Props = $props();
-
-  const stageTone = $derived(
-    index % 3 === 1 ? 'stage-secondary' : index % 3 === 2 ? 'stage-tertiary' : 'stage-primary'
-  );
+  let { post }: Props = $props();
 </script>
 
 <Card href={post.link} external compact class="setup-card">
@@ -28,7 +23,7 @@
       />
     </div>
   {:else}
-    <div class="post-icon-stage {stageTone}">
+    <div class="icon-stage">
       <span class="post-icon" aria-hidden="true">
         <EditNoteIcon />
       </span>
@@ -79,30 +74,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-
-  .post-icon-stage {
-    width: 100%;
-    height: 124px;
-    border-radius: var(--r-lg);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .post-icon-stage.stage-primary {
-    background: var(--pc);
-    color: var(--onpc);
-  }
-
-  .post-icon-stage.stage-secondary {
-    background: var(--sc);
-    color: var(--onsc);
-  }
-
-  .post-icon-stage.stage-tertiary {
-    background: var(--tc);
-    color: var(--ontc);
   }
 
   .post-icon {
@@ -175,7 +146,7 @@
       max-height: 180px;
     }
 
-    .post-icon-stage {
+    .icon-stage {
       height: 96px;
     }
   }

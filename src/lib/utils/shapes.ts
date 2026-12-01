@@ -55,12 +55,6 @@ export function getBadgeShape(
   return BADGE_REST_SHAPES[(index + restOffset) % BADGE_REST_SHAPES.length];
 }
 
-const TONES = ['primary', 'secondary', 'tertiary'] as const;
-
-export function getTone(index: number): 'primary' | 'secondary' | 'tertiary' {
-  return TONES[index % TONES.length];
-}
-
 export function prewarmMorphCycle(shapes: readonly ShapeName[]): () => void {
   if (typeof window === 'undefined' || shapes.length < 2) return () => {};
 

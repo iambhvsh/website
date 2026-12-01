@@ -17,6 +17,11 @@ export interface NowPlayingTrack {
   isLive: boolean;
 }
 
+export interface ListeningActivity {
+  nowPlaying: NowPlayingTrack | null;
+  lastPlayed: NowPlayingTrack | null;
+}
+
 export interface TrackLyrics {
   lines: string[];
   songUrl: string;

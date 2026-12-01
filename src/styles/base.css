@@ -1,6 +1,13 @@
 html {
+  background: var(--bg);
+  accent-color: var(--p);
   scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 88px);
   scroll-behavior: smooth;
+}
+
+::selection {
+  background: var(--p);
+  color: var(--onp);
 }
 
 *,
@@ -74,19 +81,21 @@ body {
   transition: color var(--dur-med2) var(--ease-emphasized);
 }
 
-.badge.morph-shape.primary {
+.badge.morph-shape,
+.visual-shape {
   --shape-fill: var(--pc);
   color: var(--onpc);
 }
 
-.badge.morph-shape.secondary {
-  --shape-fill: var(--sc);
-  color: var(--onsc);
-}
-
-.badge.morph-shape.tertiary {
-  --shape-fill: var(--tc);
-  color: var(--ontc);
+.icon-stage {
+  width: 100%;
+  height: 124px;
+  border-radius: var(--r-lg);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: var(--pc);
+  color: var(--onpc);
 }
 
 .badge.morph-shape .ms-icon {

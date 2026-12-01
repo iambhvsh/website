@@ -55,11 +55,7 @@
             aria-current={isActive ? 'page' : undefined}
             onclick={handleItemClick}
           >
-            <Badge
-              shape={BADGE_REST_SHAPES[i % BADGE_REST_SHAPES.length]}
-              tone={isActive ? 'primary' : 'secondary'}
-              spring="fast"
-            >
+            <Badge shape={BADGE_REST_SHAPES[i % BADGE_REST_SHAPES.length]} spring="fast">
               <ItemIcon />
             </Badge>
             <span class="tm flex600 mobile-label">{item.label}</span>

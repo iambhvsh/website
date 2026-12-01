@@ -1,7 +1,6 @@
 <script lang="ts">
   import { untrack } from 'svelte';
   import { Button, Icon, Scroll, Section } from '#lib/ui/index.ts';
-  import type { NowPlayingTrack } from '#lib/types/index.ts';
   import LyricsIcon from '~icons/material-symbols/lyrics-rounded';
   import RefreshIcon from '~icons/material-symbols/refresh-rounded';
   import {
@@ -18,7 +17,6 @@
   import Lyrics from './Lyrics.svelte';
   import Player from './Player.svelte';
 
-  let { snapshot }: { snapshot: { track: NowPlayingTrack; capturedAt: string } | null } = $props();
   const player = createListeningState();
   const FOCUS_COOLDOWN_MS = 10_000;
 
@@ -37,7 +35,7 @@
   const previewProgress = $derived(
     duration > 0 ? Math.max(0, Math.min(1, currentTime / duration)) : 0
   );
-  const displayTrack = $derived(player.track ?? snapshot?.track);
+  const displayTrack = $derived(player.track);
   const titleText = $derived(displayTrack?.name ?? 'Music');
   const appleMusicUrl = $derived(
     player.appleMusicUrl ||
@@ -155,16 +153,17 @@
   <div class="subpage-hero music-hero">
     <div class="hero-left">
       <div class="subpage-head" aria-live="polite" aria-atomic="true">
-        <span class="label eyebrow">{displayTrack ? 'Now Playing' : 'Listening'}</span>
+        <span class="label eyebrow">
+          {displayTrack?.isLive ? 'Now Playing' : displayTrack ? 'Last Played' : 'Listening'}
+        </span>
         <h1 class="hero music-title">{titleText}</h1>
         <p class="tl music-sub">
           {displayTrack?.artist ||
             'My listening activity, favorite artists, and curated playlists.'}
         </p>
-        {#if !player.track && snapshot}
+        {#if displayTrack?.isLive && player.lastPlayed}
           <p class="bs music-sub">
-            Last.fm snapshot from
-            <time datetime={snapshot.capturedAt}>{snapshot.capturedAt.slice(0, 10)}</time>
+            Last played · {player.lastPlayed.name} by {player.lastPlayed.artist}
           </p>
         {/if}
         {#if player.failed}

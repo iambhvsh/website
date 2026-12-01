@@ -1,9 +1,8 @@
-import type { ItunesMedia, NowPlayingTrack } from '#lib/types/index.ts';
+import type { ItunesMedia, ListeningActivity, NowPlayingTrack } from '#lib/types/index.ts';
+import { SITE } from '#lib/config/site.ts';
 import { sanitizeHttpsUrl } from '#lib/utils/index.ts';
 import { cleanTrackText, LastFmFetchError, readSafeText } from './lastfm';
 import { fetchJson, fetchWithTimeout } from './client';
-
-export type { NowPlayingTrack };
 
 interface ItunesResult {
   artistName?: unknown;
@@ -210,25 +209,38 @@ export async function fetchItunesMedia(
   return result;
 }
 
-export async function fetchLatestTrack(
+export async function fetchListeningActivity(
   timeoutMs = 10000,
   externalSignal?: AbortSignal
-): Promise<NowPlayingTrack> {
+): Promise<ListeningActivity> {
   const res = await fetchWithTimeout('/api/music', timeoutMs, externalSignal);
   if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
   if (!res.ok) throw new LastFmFetchError(`Music API returned ${res.status}`);
 
-  const track = (await res.json()) as Partial<NowPlayingTrack>;
-  if (!track || typeof track !== 'object' || typeof track.name !== 'string') {
-    throw new LastFmFetchError('No track data returned');
+  const activity = (await res.json()) as Partial<ListeningActivity> | null;
+  if (
+    !activity ||
+    typeof activity !== 'object' ||
+    !('nowPlaying' in activity) ||
+    !('lastPlayed' in activity)
+  ) {
+    throw new LastFmFetchError('No listening activity returned');
   }
+  return {
+    nowPlaying: sanitizeTrack(activity.nowPlaying),
+    lastPlayed: sanitizeTrack(activity.lastPlayed),
+  };
+}
+
+function sanitizeTrack(track: Partial<NowPlayingTrack> | null | undefined): NowPlayingTrack | null {
+  if (!track || typeof track.name !== 'string') return null;
 
   return {
     name: track.name,
     artist: typeof track.artist === 'string' ? track.artist : '',
     album: typeof track.album === 'string' ? track.album : '',
     date: typeof track.date === 'string' ? track.date : '',
-    url: sanitizeHttpsUrl(track.url, ['last.fm'], 'https://www.last.fm/user/iambhvsh'),
+    url: sanitizeHttpsUrl(track.url, ['last.fm'], SITE.lastfmUrl),
     artworkUrl: sanitizeHttpsUrl(track.artworkUrl, ['freetls.fastly.net', 'akamaized.net']),
     isLive: Boolean(track.isLive),
   };

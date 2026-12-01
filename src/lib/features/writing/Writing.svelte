@@ -39,7 +39,6 @@
 
 <Section id="writing">
   <Subhero
-    class="writing-hero"
     eyebrow="Writing"
     title="Writing"
     subtitle="Essays, notes, and posts on software, interfaces, and things I’m learning."
@@ -69,9 +68,9 @@
 
     {#if posts.length > 0}
       <div class="masonry">
-        {#each posts as post, i (post.link)}
+        {#each posts as post (post.link)}
           <div class="masonry-item">
-            <Post {post} index={i} />
+            <Post {post} />
           </div>
         {/each}
       </div>
@@ -84,11 +83,6 @@
 <style>
   :global(#writing.page-section) {
     padding-top: 0 !important;
-  }
-
-  :global(.writing-hero .visual-shape) {
-    --shape-fill: var(--tc);
-    color: var(--ontc);
   }
 
   .posts-body {

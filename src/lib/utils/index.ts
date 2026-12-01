@@ -20,7 +20,6 @@ export {
   HERO_SHAPE_CYCLE,
   LOADING_SHAPES,
   getBadgeShape,
-  getTone,
   prewarmMorphCycle,
 } from './shapes';
 export { createTimeoutSignal, sanitizeHttpsUrl } from './url';

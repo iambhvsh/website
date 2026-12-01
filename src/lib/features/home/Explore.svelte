@@ -16,7 +16,7 @@
       {@const IconComponent = item.icon}
       <a
         href={item.href}
-        class="tile surface-morph interactive {item.span} {item.surface}"
+        class="tile surface-morph interactive {item.span}"
         class:has-preview={Boolean(item.preview)}
         onpointerenter={() => {
           hoveredIndex = i;
@@ -27,11 +27,7 @@
         }}
       >
         <div class="tile-top">
-          <Badge
-            shape={getShape(i)}
-            tone={item.surface === 'primary' ? 'tertiary' : 'primary'}
-            spring="fast"
-          >
+          <Badge shape={getShape(i)} spring="fast">
             <IconComponent />
           </Badge>
           <span class="cta-pill label">
@@ -81,33 +77,6 @@
     background: var(--sf2);
   }
 
-  .tile.primary {
-    background: var(--pc);
-    color: var(--onpc);
-  }
-
-  .tile.primary:hover {
-    background: color-mix(in srgb, var(--pc) 88%, var(--p));
-  }
-
-  .tile.secondary {
-    background: var(--sc);
-    color: var(--onsc);
-  }
-
-  .tile.secondary:hover {
-    background: color-mix(in srgb, var(--sc) 88%, var(--s));
-  }
-
-  .tile.tertiary {
-    background: var(--tc);
-    color: var(--ontc);
-  }
-
-  .tile.tertiary:hover {
-    background: color-mix(in srgb, var(--tc) 88%, var(--t));
-  }
-
   .tile:focus-visible {
     outline: 3px solid var(--p);
     outline-offset: 3px;
@@ -153,8 +122,8 @@
     gap: 6px;
     padding: 8px 14px;
     border-radius: var(--r-pill-btn);
-    background: color-mix(in srgb, currentColor 10%, transparent);
-    color: inherit;
+    background: var(--sc);
+    color: var(--onsc);
     transition:
       border-radius var(--dur-spring-fast) var(--spring-fast),
       background-color var(--dur-short4) var(--ease-emphasized);
@@ -162,7 +131,7 @@
 
   .tile:hover .cta-pill {
     border-radius: var(--r-lg);
-    background: color-mix(in srgb, currentColor 16%, transparent);
+    background: color-mix(in srgb, var(--sc) 88%, var(--onsc));
   }
 
   .tile:active .cta-pill {
@@ -178,7 +147,7 @@
   }
 
   .tile-summary {
-    opacity: 0.84;
+    color: var(--onv);
     max-width: 42ch;
   }
 

@@ -2,7 +2,7 @@
   import { Badge, Card, Item } from '#lib/ui/index.ts';
   import type { Project } from '#lib/types/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
-  import { getBadgeShape, getTone } from '#lib/utils/index.ts';
+  import { getBadgeShape } from '#lib/utils/index.ts';
 
   interface Props {
     project: Project;
@@ -12,8 +12,6 @@
 
   let { project, index, variant = 'card' }: Props = $props();
 
-  const tone = $derived(getTone(index));
-  const stageTone = $derived(`stage-${tone}`);
   const initial = $derived(project.name.replace('@iambhvsh/', '')[0]);
 
   let hovered = $state(false);
@@ -43,7 +41,7 @@
     onpointerleave={handlePointerLeave}
   >
     {#snippet leading()}
-      <Badge shape={displayedShape} {tone} spring="fast">
+      <Badge shape={displayedShape} spring="fast">
         {initial}
       </Badge>
     {/snippet}
@@ -53,7 +51,7 @@
   </Item>
 {:else}
   <Card compact href={project.url} external class="setup-card">
-    <div class="project-stage {stageTone}">
+    <div class="icon-stage">
       <span class="project-mark hero" aria-hidden="true">{initial}</span>
     </div>
 
@@ -73,30 +71,6 @@
   :global(.card.setup-card) {
     padding: 12px;
     gap: 14px;
-  }
-
-  .project-stage {
-    width: 100%;
-    height: 124px;
-    border-radius: var(--r-lg);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .project-stage.stage-primary {
-    background: var(--pc);
-    color: var(--onpc);
-  }
-
-  .project-stage.stage-secondary {
-    background: var(--sc);
-    color: var(--onsc);
-  }
-
-  .project-stage.stage-tertiary {
-    background: var(--tc);
-    color: var(--ontc);
   }
 
   .project-mark {
@@ -149,7 +123,7 @@
   }
 
   @media (max-width: 640px) {
-    .project-stage {
+    .icon-stage {
       height: 96px;
     }
   }

@@ -49,7 +49,6 @@ export const MAC_APPS: readonly SetupApp[] = [
     icon: WebIcon,
     image: '/media/apps/safari.webp',
     imageKind: 'icon',
-    stageColor: '#0388fe',
     url: 'https://www.apple.com/safari/',
   },
   {
@@ -64,7 +63,8 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Purge',
     category: 'Utilities',
-    description: 'Open-source cache and Xcode derived-data cleaner.',
+    description:
+      'Free, open-source Mac cleaner for caches, developer clutter, app leftovers and large files.',
     icon: CleaningIcon,
     image: '/media/apps/purge-400.webp',
     imageSrcset:
@@ -90,7 +90,6 @@ export const MAC_APPS: readonly SetupApp[] = [
     icon: PlayCircleIcon,
     image: '/media/apps/icon.webp',
     imageKind: 'icon',
-    stageColor: '#25272b',
     url: 'https://iina.io',
   },
   {
@@ -122,7 +121,6 @@ export const MAC_APPS: readonly SetupApp[] = [
     icon: MouseIcon,
     image: '/media/apps/mos.webp',
     imageKind: 'icon',
-    stageColor: '#161927',
     url: 'https://mos.caldis.me',
   },
 ];

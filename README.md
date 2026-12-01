@@ -79,12 +79,6 @@ Requires Node.js 24 and `pnpm`.
 pnpm install
 ```
 
-Add a `.env` file in the root (see `.env.example`) for `/api/music`:
-
-```env
-LASTFM_API_KEY=your_lastfm_api_key
-```
-
 Start the dev server:
 
 ```bash
@@ -108,7 +102,8 @@ Deployed on Vercel via `vercel.json`:
 
 - Build command: `pnpm build`
 - SvelteKit prerenders the public pages and the Vercel adapter deploys the live music endpoint
-- Vercel project settings supply `LASTFM_API_KEY` and enable Web Analytics
+- The music endpoint reads the public Last.fm profile configured in `src/lib/config/site.ts`
+- Vercel project settings enable Web Analytics
 - Security headers and immutable caching for `/media/*`
 
 ## Support & Contact

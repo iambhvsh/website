@@ -3,8 +3,8 @@ type Theme = 'light' | 'dark';
 const STORAGE_KEY = 'theme';
 
 const THEME_COLORS: Record<Theme, string> = {
-  light: '#fef7ff',
-  dark: '#141218',
+  light: '#fafafa',
+  dark: '#141414',
 };
 
 function readStoredTheme(): Theme | null {

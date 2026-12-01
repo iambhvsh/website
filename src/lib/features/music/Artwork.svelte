@@ -36,24 +36,26 @@
       {/if}
     {/if}
     {#if artworkSrc}
-      <img
-        src={artworkSrc}
-        alt="Album art"
-        width="344"
-        height="344"
-        fetchpriority="high"
-        decoding="async"
-        referrerpolicy="no-referrer"
-        class:visible={artworkLoaded}
-        onload={onArtLoad}
-        onerror={() => {
-          if (fallbackArtworkUrl && artworkSrc !== fallbackArtworkUrl) {
-            onArtFallback(fallbackArtworkUrl);
-            return;
-          }
-          onArtFallback('');
-        }}
-      />
+      {#key artworkSrc}
+        <img
+          src={artworkSrc}
+          alt="Album art"
+          width="344"
+          height="344"
+          fetchpriority="high"
+          decoding="async"
+          referrerpolicy="no-referrer"
+          class:visible={artworkLoaded}
+          onload={onArtLoad}
+          onerror={() => {
+            if (fallbackArtworkUrl && artworkSrc !== fallbackArtworkUrl) {
+              onArtFallback(fallbackArtworkUrl);
+              return;
+            }
+            onArtFallback('');
+          }}
+        />
+      {/key}
     {/if}
   </Shape>
 </div>

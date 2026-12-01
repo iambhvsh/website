@@ -178,8 +178,6 @@
   .stage :global(.visual-shape) {
     width: 240px;
     height: 240px;
-    --shape-fill: var(--tc);
-    color: var(--ontc);
   }
 
   .code-mark {

@@ -62,7 +62,6 @@
 
 <Section id="work">
   <Subhero
-    class="work-hero"
     eyebrow="Work"
     title="Work"
     subtitle="A collection of web interfaces, Android apps, and small tools I’ve built."
@@ -103,11 +102,6 @@
 <style>
   :global(#work.page-section) {
     padding-top: 0 !important;
-  }
-
-  :global(.work-hero .visual-shape) {
-    --shape-fill: var(--sc);
-    color: var(--onsc);
   }
 
   .projects-body {

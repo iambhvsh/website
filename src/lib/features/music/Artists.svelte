@@ -146,11 +146,6 @@
     color: var(--onpc);
   }
 
-  .artist-card:nth-child(even) :global(.artist-avatar) {
-    background: var(--sc);
-    color: var(--onsc);
-  }
-
   .artist-card :global(.artist-avatar img) {
     position: absolute;
     inset: 0;

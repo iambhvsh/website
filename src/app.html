@@ -8,7 +8,7 @@
       content="Bhavesh Patil, iambhvsh, Software Developer, UI Engineer, Web Interfaces, Android Apps, Developer Tools, Svelte, TypeScript, React, Next.js, Kotlin, Jetpack Compose, Material Design 3, Chhatrapati Sambhajinagar, India"
     />
     <meta name="author" content="Bhavesh Patil" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
     <link
       rel="alternate"
       type="application/rss+xml"
@@ -17,31 +17,35 @@
     />
     <link rel="dns-prefetch" href="https://writing.iambhvsh.in" />
     <link rel="dns-prefetch" href="https://itunes.apple.com" />
-    <meta name="theme-color" content="#141218" />
+    <meta name="theme-color" content="#fafafa" />
     <title data-fallback>Bhavesh Patil</title>
     %sveltekit.head%
     <script id="theme-bootstrap">
+      let darkTheme = matchMedia('(prefers-color-scheme: dark)').matches;
       try {
         const theme = localStorage.getItem('theme');
         if (theme === 'light' || theme === 'dark') {
           document.documentElement.dataset.theme = theme;
-          document.querySelector('meta[name="theme-color"]').content =
-            theme === 'dark' ? '#141218' : '#fef7ff';
+          darkTheme = theme === 'dark';
         }
       } catch {}
+      document.querySelector('meta[name="theme-color"]').content = darkTheme
+        ? '#141414'
+        : '#fafafa';
     </script>
     <meta property="og:site_name" content="Bhavesh Patil" />
     <meta property="og:locale" content="en_IN" />
     <meta property="profile:first_name" content="Bhavesh" />
     <meta property="profile:last_name" content="Patil" />
     <meta property="profile:username" content="iambhvsh" />
-    <meta property="og:image" content="https://iambhvsh.in/media/social.png" />
+    <meta property="og:image" content="https://iambhvsh.in/media/social.png?v=2" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Bhavesh Patil, software developer, iambhvsh.in" />
     <meta name="twitter:image:alt" content="Bhavesh Patil, software developer, iambhvsh.in" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://iambhvsh.in/media/social.png" />
+    <meta name="twitter:image" content="https://iambhvsh.in/media/social.png?v=2" />
   </head>
   <body>
     <div style="display: contents">%sveltekit.body%</div>

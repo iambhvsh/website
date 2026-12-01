@@ -2,7 +2,7 @@
   import type { Component } from 'svelte';
   import { Badge, Panel, Pill, Section } from '#lib/ui/index.ts';
   import { STACK_GROUPS } from '#lib/data/stack.ts';
-  import { getBadgeShape, getTone, type ShapeName } from '#lib/utils/index.ts';
+  import { getBadgeShape, type ShapeName } from '#lib/utils/index.ts';
   import AndroidIcon from '~icons/material-symbols/android';
   import DnsIcon from '~icons/material-symbols/dns-outline-rounded';
   import LanguageIcon from '~icons/material-symbols/language';
@@ -36,7 +36,7 @@
       >
         <Panel class="stack-panel">
           <div class="stack-head">
-            <Badge shape={getShape(i)} tone={getTone(i)} spring="fast">
+            <Badge shape={getShape(i)} spring="fast">
               <IconComponent />
             </Badge>
             <h3 class="tl flex600">{group.title}</h3>

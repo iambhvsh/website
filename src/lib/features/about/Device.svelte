@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Card, Badge } from '#lib/ui/index.ts';
   import type { DeviceItem } from '#lib/types/index.ts';
-  import { getBadgeShape, getTone } from '#lib/utils/index.ts';
+  import { getBadgeShape } from '#lib/utils/index.ts';
   import ArrowForwardIcon from '~icons/material-symbols/arrow-forward-rounded';
 
   interface Props {
@@ -12,7 +12,6 @@
   let { device, index }: Props = $props();
 
   const IconComponent = $derived(device.icon);
-  const tone = $derived(getTone(index));
 
   let hovered = $state(false);
   let hoverCount = $state(0);
@@ -35,7 +34,7 @@
   onpointerleave={handlePointerLeave}
 >
   <div class="dev-top">
-    <Badge shape={displayedShape} {tone} spring="fast">
+    <Badge shape={displayedShape} spring="fast">
       <IconComponent />
     </Badge>
     {#if device.href}

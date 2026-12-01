@@ -42,7 +42,6 @@ export const PHONE_APPS: readonly SetupApp[] = [
     icon: AccountBalanceWalletIcon,
     image: '/media/apps/outflow.webp',
     imageKind: 'icon',
-    stageColor: '#04a6ba',
     url: 'https://github.com/iambhvsh/outflow',
   },
   {
@@ -75,7 +74,6 @@ export const PHONE_APPS: readonly SetupApp[] = [
     icon: PlayCircleIcon,
     image: '/media/apps/youtube.webp',
     imageKind: 'icon',
-    stageColor: '#fe0838',
     url: 'https://morphe.software',
   },
   {
@@ -85,7 +83,6 @@ export const PHONE_APPS: readonly SetupApp[] = [
     icon: BuildIcon,
     image: '/media/apps/morphe.webp',
     imageKind: 'icon',
-    stageColor: '#1e5ba9',
     url: 'https://github.com/MorpheApp/morphe-manager',
   },
   {
@@ -95,7 +92,6 @@ export const PHONE_APPS: readonly SetupApp[] = [
     icon: StorefrontIcon,
     image: '/media/apps/orion.webp',
     imageKind: 'icon',
-    stageColor: '#666ae2',
     url: 'https://orionstore.pages.dev',
   },
   {
@@ -116,7 +112,6 @@ export const PHONE_APPS: readonly SetupApp[] = [
     icon: CodeIcon,
     image: '/media/apps/spck.webp',
     imageKind: 'icon',
-    stageColor: '#161c25',
     url: 'https://spck.io',
   },
 ];

@@ -2,7 +2,6 @@
   import { Button, Icon, Scroll } from '#lib/ui/index.ts';
   import { SITE } from '#lib/config/index.ts';
   import ArrowDownwardIcon from '~icons/material-symbols/arrow-downward-rounded';
-  import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';
   import MailIcon from '~icons/material-symbols/mail-outline-rounded';
   import Portrait from './Portrait.svelte';
 </script>
@@ -14,14 +13,9 @@
     <h1 class="hero h">{SITE.fullName}</h1>
 
     <p class="lead inline">
-      I’m an IT student and developer building <b>web interfaces</b>, developer tools, and small
-      systems.
+      I’m an IT student and developer based in {SITE.location}. I build <b>web interfaces</b>,
+      developer tools, and small systems.
     </p>
-
-    <span class="label meta-pill tonal-surf">
-      <LocationOnIcon aria-hidden="true" />
-      <span>{SITE.location}</span>
-    </span>
 
     <div class="row acts">
       <Button href="#explore">
@@ -90,23 +84,6 @@
     font-size: clamp(18px, 2.2vw, 22px);
     color: var(--onv);
     max-width: 34ch;
-  }
-
-  .meta-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 12px;
-    border-radius: var(--r-full);
-  }
-
-  .meta-pill :global(.ms-icon) {
-    font-size: 15px;
-  }
-
-  .meta-pill.tonal-surf {
-    background: var(--sf2);
-    color: var(--onv);
   }
 
   @media (max-width: 860px) {

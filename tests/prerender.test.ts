@@ -179,28 +179,71 @@ test('unknown route has an HTTP 404 and noindex', async () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
 });
 
-test('music endpoint fetches Last.fm through the server and caches successful responses', async (t) => {
-  const server = await createServer({ LASTFM_API_KEY: 'test-key' });
-  const upstream = t.mock.method(globalThis, 'fetch', async (input: string) => {
-    const url = new URL(input);
-    assert.equal(url.hostname, 'ws.audioscrobbler.com');
-    assert.equal(url.searchParams.get('api_key'), 'test-key');
-    return Response.json({
-      recenttracks: {
-        track: [{ name: 'Track', artist: { '#text': 'Artist' }, '@attr': { nowplaying: 'true' } }],
-      },
-    });
+function scrobbleRow(title: string, live = false) {
+  return `<tr class="chartlist-row" data-scrobble-row data-timestamp="1796130780">
+    <td class="chartlist-image"><img src="https://lastfm-img.freetls.fastly.net/i/u/64s/cover.jpg" alt="Album"></td>
+    <td class="chartlist-name"><a href="/music/Artist/_/Track">${title}</a></td>
+    <td class="chartlist-artist"><a href="/music/Artist">Artist</a></td>
+    <td class="chartlist-timestamp">${live ? '<span class="chartlist-now-scrobbling">Scrobbling now</span>' : ''}</td>
+  </tr>`;
+}
+
+test('music endpoint reads the public profile and caches successful responses', async (t) => {
+  const server = await createServer({});
+  const upstream = t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
+    assert.equal(input, `${SITE.lastfmUrl}/partial/recenttracks`);
+    assert.equal(init.credentials, 'omit');
+    return new Response(`<table><tbody>
+      ${scrobbleRow('Song &amp; Dance', true)}
+      ${scrobbleRow('Previous Track')}
+      ${scrobbleRow('Older Track')}
+    </tbody></table>`);
   });
 
   const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
-  const track = await response.json();
   assert.equal(response.status, 200);
   assert.match(response.headers.get('cache-control') ?? '', /s-maxage=10/);
   assert.equal(response.headers.get('x-robots-tag'), 'noindex');
-  assert.equal(track.name, 'Track');
-  assert.equal(track.artist, 'Artist');
-  assert.equal(track.isLive, true);
+  const activity = await response.json();
+  assert.equal(activity.nowPlaying.name, 'Song & Dance');
+  assert.equal(activity.nowPlaying.artist, 'Artist');
+  assert.equal(activity.nowPlaying.album, 'Album');
+  assert.equal(activity.nowPlaying.url, 'https://www.last.fm/music/Artist/_/Track');
+  assert.match(activity.nowPlaying.artworkUrl, /cover\.jpg$/);
+  assert.equal(activity.nowPlaying.isLive, true);
+  assert.equal(activity.nowPlaying.date, '');
+  assert.equal(activity.lastPlayed.name, 'Previous Track');
+  assert.equal(activity.lastPlayed.isLive, false);
+  assert.equal(activity.lastPlayed.date, new Date(1796130780 * 1000).toISOString());
   assert.equal(upstream.mock.callCount(), 1);
+});
+
+test('music endpoint returns only the last played track when idle', async (t) => {
+  const server = await createServer({});
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response(`<table><tbody>${scrobbleRow('Last Track')}</tbody></table>`)
+  );
+
+  const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
+  assert.equal(response.status, 200);
+  const activity = await response.json();
+  assert.equal(activity.nowPlaying, null);
+  assert.equal(activity.lastPlayed.name, 'Last Track');
+});
+
+test('music endpoint treats unexpected upstream HTML as unavailable', async (t) => {
+  const server = await createServer({});
+  t.mock.method(
+    globalThis,
+    'fetch',
+    async () => new Response('<html><title>Client Challenge</title></html>')
+  );
+
+  const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
+  assert.equal(response.status, 502);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
 });
 
 test('music endpoint does not cache upstream rate limits', async (t) => {
@@ -209,7 +252,7 @@ test('music endpoint does not cache upstream rate limits', async (t) => {
     'fetch',
     async () => new Response(null, { status: 429 })
   );
-  const configured = await createServer({ LASTFM_API_KEY: 'test-key' });
+  const configured = await createServer({});
   const rateLimited: Response = await configured.respond(
     new Request('https://iambhvsh.in/api/music'),
     {}

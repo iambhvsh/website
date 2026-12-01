@@ -2,125 +2,171 @@
   import type { Component } from 'svelte';
   import { Icon } from '#lib/ui/index.ts';
   import { FOOTER_LINKS, SITE } from '#lib/config/index.ts';
+  import ArticleIcon from '~icons/material-symbols/article-outline-rounded';
   import DescriptionIcon from '~icons/material-symbols/description-outline-rounded';
   import MailIcon from '~icons/material-symbols/mail-outline-rounded';
 
   const LINK_ICONS: Record<string, Component> = {
     Email: MailIcon,
     Résumé: DescriptionIcon,
+    Writing: ArticleIcon,
   };
 </script>
 
 <footer>
-  <nav class="footer-links" aria-label="Footer links">
-    {#each FOOTER_LINKS as link (link.href)}
-      {@const LinkIcon = LINK_ICONS[link.label]}
-      <a
-        class="footer-link label flex500"
-        href={link.href}
-        target={link.external ? '_blank' : undefined}
-        rel={link.external ? 'noopener noreferrer' : undefined}
-      >
-        {#if link.label === 'GitHub'}
-          <Icon name="github" />
-        {:else if link.label === 'LinkedIn'}
-          <Icon name="linkedin" />
-        {:else if LinkIcon}
-          <LinkIcon aria-hidden="true" />
-        {/if}
-        <span>{link.label}</span>
-      </a>
-    {/each}
-  </nav>
-
-  <p class="bs">{SITE.copyright}</p>
+  <div class="wrap ft-content">
+    <nav class="fl-group" aria-label="Footer links">
+      {#each FOOTER_LINKS as link (link.href)}
+        {@const LinkIcon = LINK_ICONS[link.label]}
+        <a
+          class="fl-btn flex500"
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+        >
+          <span class="fl-ic" aria-hidden="true">
+            {#if link.label === 'GitHub'}
+              <Icon name="github" />
+            {:else if link.label === 'LinkedIn'}
+              <Icon name="linkedin" />
+            {:else if LinkIcon}
+              <LinkIcon />
+            {/if}
+          </span>
+          <span>{link.label}</span>
+        </a>
+      {/each}
+    </nav>
+    <p class="ft-copy bs">{SITE.copyright}</p>
+  </div>
 </footer>
 
 <style>
   footer {
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-    padding: 48px 20px 40px;
-    text-align: center;
-    color: var(--onv);
+    padding: 48px 0 40px;
   }
 
-  .footer-links {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    width: min(100%, 32rem);
-    gap: 3px;
-  }
-
-  .footer-link {
-    --inner-radius: var(--r-sm);
+  .ft-content {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .fl-group {
+    display: flex;
+    width: 100%;
+    max-width: 36rem;
+    gap: 2px;
+  }
+
+  .fl-btn {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 16px;
+    display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
-    min-height: 48px;
-    border-radius: var(--inner-radius);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
     background: var(--sf2);
     color: var(--on);
     text-decoration: none;
+    border-radius: var(--r-sm);
+    white-space: nowrap;
     transition:
       border-radius var(--dur-spring-fast) var(--spring-fast),
       background-color var(--dur-short4) var(--ease-emphasized),
       color var(--dur-short4) var(--ease-emphasized);
   }
 
-  .footer-link:where(:first-child) {
-    border-start-start-radius: var(--r-pill-btn);
-    border-end-start-radius: var(--r-pill-btn);
+  .fl-btn:first-child {
+    border-radius: var(--r-pill-btn) var(--r-sm) var(--r-sm) var(--r-pill-btn);
   }
 
-  .footer-link:where(:last-child) {
-    border-start-end-radius: var(--r-pill-btn);
-    border-end-end-radius: var(--r-pill-btn);
+  .fl-btn:last-child {
+    border-radius: var(--r-sm) var(--r-pill-btn) var(--r-pill-btn) var(--r-sm);
   }
 
-  .footer-link :global(svg) {
-    width: 20px;
-    height: 20px;
+  .fl-btn:only-child {
+    border-radius: var(--r-pill-btn);
   }
 
-  .footer-link:is(:hover, :focus-visible) {
-    --inner-radius: var(--r-lg);
-    background: var(--sf3);
-  }
-
-  .footer-link:active {
-    border-radius: var(--r-md);
+  .fl-btn:hover {
     background: var(--sc);
     color: var(--onsc);
+    border-radius: var(--r-lg);
   }
 
-  .footer-link:focus-visible {
+  .fl-btn:first-child:hover {
+    border-radius: var(--r-pill-btn) var(--r-lg) var(--r-lg) var(--r-pill-btn);
+  }
+
+  .fl-btn:last-child:hover {
+    border-radius: var(--r-lg) var(--r-pill-btn) var(--r-pill-btn) var(--r-lg);
+  }
+
+  .fl-btn:active,
+  .fl-btn:first-child:active,
+  .fl-btn:last-child:active {
+    background: var(--pc);
+    color: var(--onpc);
+    border-radius: var(--r-md);
+  }
+
+  .fl-btn:focus-visible {
     outline: 3px solid var(--p);
     outline-offset: 2px;
     z-index: 1;
   }
 
-  @media (max-width: 640px) {
-    footer {
-      padding-block: 36px 32px;
-    }
+  .fl-ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--onv);
+    transition: color var(--dur-short4) var(--ease-emphasized);
   }
 
-  @media (max-width: 440px) {
-    .footer-links {
+  .fl-btn:hover .fl-ic {
+    color: var(--onsc);
+  }
+
+  .fl-btn:active .fl-ic {
+    color: var(--onpc);
+  }
+
+  .fl-ic :global(.glyph) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ft-copy {
+    color: var(--onv);
+    text-align: center;
+  }
+
+  @media (max-width: 520px) {
+    footer {
+      padding: 36px 0 32px;
+    }
+
+    .fl-group {
+      display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 20rem;
     }
 
-    .footer-link:where(:nth-child(odd)) {
-      border-start-start-radius: var(--r-pill-btn);
-      border-end-start-radius: var(--r-pill-btn);
+    .fl-btn:nth-child(odd) {
+      border-radius: var(--r-pill-btn) var(--r-sm) var(--r-sm) var(--r-pill-btn);
     }
 
-    .footer-link:where(:nth-child(even)) {
-      border-start-end-radius: var(--r-pill-btn);
-      border-end-end-radius: var(--r-pill-btn);
+    .fl-btn:nth-child(even) {
+      border-radius: var(--r-sm) var(--r-pill-btn) var(--r-pill-btn) var(--r-sm);
     }
   }
 </style>

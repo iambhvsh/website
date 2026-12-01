@@ -1,6 +1,6 @@
 import {
   fetchItunesMedia,
-  fetchLatestTrack,
+  fetchListeningActivity,
   fetchTrackLyrics,
   LastFmFetchError,
   UnisonFetchError,
@@ -13,6 +13,7 @@ const MAX_BACKOFF_MS = 180_000;
 
 export function createListeningState() {
   let track = $state<NowPlayingTrack | null>(null);
+  let lastPlayed = $state<NowPlayingTrack | null>(null);
   let artworkSrc = $state('');
   let fallbackArtworkUrl = $state('');
   let artworkLoaded = $state(false);
@@ -114,9 +115,10 @@ export function createListeningState() {
   function handleLoadError(err: unknown, silent: boolean) {
     const rateLimited = err instanceof LastFmFetchError && err.rateLimited;
     failureStreak = rateLimited ? Math.max(failureStreak + 1, 2) : failureStreak + 1;
-    if (silent) return;
     failed = true;
+    if (silent && !track?.isLive) return;
     track = null;
+    lastPlayed = null;
     clearMedia();
     lyricsController?.abort();
     lyricsLoading = false;
@@ -136,9 +138,13 @@ export function createListeningState() {
     }
     const seq = ++requestSeq;
     try {
-      const latest = await fetchLatestTrack(10000, controller.signal);
+      const activity = await fetchListeningActivity(10000, controller.signal);
       if (seq !== requestSeq || controller.signal.aborted) return;
+      const latest = activity.nowPlaying ?? activity.lastPlayed;
+      if (!latest) throw new LastFmFetchError('No tracks returned');
       failureStreak = 0;
+      failed = false;
+      lastPlayed = activity.lastPlayed;
       if (silent && isSameTrack(track, latest)) {
         track = latest;
         return;
@@ -151,8 +157,11 @@ export function createListeningState() {
         controller.signal
       );
       if (seq !== requestSeq || controller.signal.aborted) return;
-      fallbackArtworkUrl = media.artworkUrl;
-      if (!artworkSrc && media.artworkUrl) artworkSrc = media.artworkUrl;
+      if (media.artworkUrl && artworkSrc !== media.artworkUrl) {
+        fallbackArtworkUrl = latest.artworkUrl;
+        artworkLoaded = false;
+        artworkSrc = media.artworkUrl;
+      }
       previewUrl = media.previewUrl;
       appleMusicUrl = media.appleMusicUrl ?? '';
     } catch (err) {
@@ -168,6 +177,9 @@ export function createListeningState() {
   return {
     get track() {
       return track;
+    },
+    get lastPlayed() {
+      return lastPlayed;
     },
     get artworkSrc() {
       return artworkSrc;

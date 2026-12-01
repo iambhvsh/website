@@ -5,14 +5,13 @@
 
   interface Props {
     shape: ShapeName;
-    tone?: 'primary' | 'secondary' | 'tertiary';
     spring?: SpringPreset;
     children?: Snippet;
   }
 
-  let { shape, tone = 'primary', spring = 'fast', children }: Props = $props();
+  let { shape, spring = 'fast', children }: Props = $props();
 </script>
 
-<Shape {shape} {spring} ariaHidden class="badge flex600 {tone}">
+<Shape {shape} {spring} ariaHidden class="badge flex600">
   {@render children?.()}
 </Shape>

@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Badge, Section, Subhero } from '#lib/ui/index.ts';
   import { SITE } from '#lib/config/index.ts';
-  import { BADGE_REST_SHAPES, getTone } from '#lib/utils/index.ts';
+  import { BADGE_REST_SHAPES } from '#lib/utils/index.ts';
   import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
   import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';
   import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';
@@ -20,7 +20,6 @@
 
 <Section id="about">
   <Subhero
-    class="about-hero"
     eyebrow="About"
     title="Bhavesh"
     subtitle="My background, the tools and devices I use, and what I’m interested in."
@@ -36,7 +35,7 @@
   <div class="bio-grid">
     <div>
       <div class="bio-head">
-        <Badge shape={BADGE_REST_SHAPES[0]} tone={getTone(0)}><SchoolIcon /></Badge>
+        <Badge shape={BADGE_REST_SHAPES[0]}><SchoolIcon /></Badge>
         <h3 class="tl flex600">Education</h3>
       </div>
       <p class="bl inline">
@@ -46,7 +45,7 @@
     </div>
     <div>
       <div class="bio-head">
-        <Badge shape={BADGE_REST_SHAPES[1]} tone={getTone(1)}><LightbulbIcon /></Badge>
+        <Badge shape={BADGE_REST_SHAPES[1]}><LightbulbIcon /></Badge>
         <h3 class="tl flex600">How I started</h3>
       </div>
       <p class="bl inline">
@@ -57,7 +56,7 @@
     </div>
     <div>
       <div class="bio-head">
-        <Badge shape={BADGE_REST_SHAPES[2]} tone={getTone(2)}><LanguageIcon /></Badge>
+        <Badge shape={BADGE_REST_SHAPES[2]}><LanguageIcon /></Badge>
         <h3 class="tl flex600">Frontend focus</h3>
       </div>
       <p class="bl inline">
@@ -72,11 +71,6 @@
 <style>
   :global(#about.page-section) {
     padding-top: 0 !important;
-  }
-
-  :global(.about-hero .visual-shape) {
-    --shape-fill: var(--pc);
-    color: var(--onpc);
   }
 
   .bio-grid {

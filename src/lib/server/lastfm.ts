@@ -1,117 +1,85 @@
+import { DOMParser, type Element } from '@xmldom/xmldom';
 import { cleanTrackText, LastFmFetchError, readSafeText } from '#lib/api/lastfm.ts';
-import type { NowPlayingTrack } from '#lib/types/index.ts';
-import { createTimeoutSignal, sanitizeHttpsUrl } from '#lib/utils/index.ts';
+import { SITE } from '#lib/config/site.ts';
+import type { ListeningActivity, NowPlayingTrack } from '#lib/types/index.ts';
+import { createTimeoutSignal, sanitizeHttpsUrl } from '#lib/utils/url.ts';
 
-interface LastFmImage {
-  '#text'?: unknown;
-  size?: unknown;
-}
+const RECENT_TRACKS_URL = `${SITE.lastfmUrl}/partial/recenttracks`;
+const DEFAULT_ART_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
 
-interface RawLastFmTrack {
-  name?: unknown;
-  url?: unknown;
-  artist?: { '#text'?: unknown };
-  album?: { '#text'?: unknown };
-  date?: { '#text'?: unknown };
-  image?: LastFmImage[];
-  '@attr'?: { nowplaying?: unknown };
-}
+function readTrack(row: Element, isLive: boolean): NowPlayingTrack {
+  const nameLink = row
+    .getElementsByClassName('chartlist-name')
+    .item(0)
+    ?.getElementsByTagName('a')
+    .item(0);
+  const artistCell = row.getElementsByClassName('chartlist-artist').item(0);
+  const artwork = row
+    .getElementsByClassName('chartlist-image')
+    .item(0)
+    ?.getElementsByTagName('img')
+    .item(0);
+  const name = cleanTrackText(readSafeText(nameLink?.textContent));
+  const artist = cleanTrackText(readSafeText(artistCell?.textContent));
+  if (!name || !artist) throw new LastFmFetchError('Incomplete Last.fm track data');
 
-interface LastFmRecentTracksResponse {
-  error?: unknown;
-  message?: unknown;
-  recenttracks?: {
-    track?: RawLastFmTrack | RawLastFmTrack[];
+  const href = nameLink?.getAttribute('href');
+  const trackUrl =
+    href && URL.canParse(href, SITE.lastfmUrl) ? new URL(href, SITE.lastfmUrl).href : '';
+  const artworkUrl = artwork?.getAttribute('src') ?? '';
+  const timestamp = row.attributes.getNamedItem('data-timestamp')?.value ?? '';
+
+  return {
+    name,
+    artist,
+    album: cleanTrackText(readSafeText(artwork?.getAttribute('alt'))),
+    date:
+      !isLive && /^\d{1,12}$/.test(timestamp)
+        ? new Date(Number(timestamp) * 1000).toISOString()
+        : '',
+    url: sanitizeHttpsUrl(trackUrl, ['last.fm'], SITE.lastfmUrl),
+    artworkUrl: artworkUrl.includes(DEFAULT_ART_HASH)
+      ? ''
+      : sanitizeHttpsUrl(artworkUrl, ['freetls.fastly.net', 'akamaized.net']),
+    isLive,
   };
 }
 
-const LASTFM_USER = 'iambhvsh';
-const DEFAULT_LASTFM_PROFILE = `https://www.last.fm/user/${LASTFM_USER}`;
-const LASTFM_API_BASE = 'https://ws.audioscrobbler.com/2.0/';
-const LASTFM_DEFAULT_ART_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
-const LASTFM_IMAGE_SIZES = ['mega', 'extralarge', 'large', 'medium', 'small'] as const;
-
-function extractLastFmArtwork(images: LastFmImage[] | undefined): string {
-  if (!Array.isArray(images)) return '';
-
-  for (const size of LASTFM_IMAGE_SIZES) {
-    const match = images.find((img) => img?.size === size);
-    const raw = readSafeText(match?.['#text']).replace(/^http:/i, 'https:');
-    if (!raw || raw.includes(LASTFM_DEFAULT_ART_HASH)) continue;
-
-    const clean = sanitizeHttpsUrl(raw, ['freetls.fastly.net', 'akamaized.net']);
-    if (clean) return clean;
-  }
-
-  return '';
-}
-
-function extractRawTrack(json: LastFmRecentTracksResponse): RawLastFmTrack | undefined {
-  if (typeof json.error === 'number') {
-    const msg = readSafeText(json.message, `Last.fm error ${json.error}`);
-    throw new LastFmFetchError(msg, json.error === 29);
-  }
-  const raw = json?.recenttracks?.track;
-  return Array.isArray(raw) ? raw[0] : raw;
-}
-
-/** Fetch the latest or currently playing Last.fm track. */
-export async function fetchLastFmLatestTrack(
-  apiKey: string,
+/** Read the current track and latest completed scrobble from the public profile. */
+export async function fetchLastFmActivity(
   timeoutMs = 10000,
   externalSignal?: AbortSignal
-): Promise<NowPlayingTrack> {
-  const cleanKey = apiKey.trim();
-  if (!cleanKey) {
-    throw new LastFmFetchError('Missing LASTFM_API_KEY');
-  }
-
-  const params = new URLSearchParams({
-    method: 'user.getrecenttracks',
-    user: LASTFM_USER,
-    api_key: cleanKey,
-    format: 'json',
-    limit: '1',
-  });
-  const endpoint = `${LASTFM_API_BASE}?${params.toString()}`;
+): Promise<ListeningActivity> {
   const req = createTimeoutSignal(timeoutMs, externalSignal);
 
   try {
-    const res = await fetch(endpoint, {
+    const res = await fetch(RECENT_TRACKS_URL, {
+      headers: {
+        Accept: 'text/html',
+        'User-Agent': `${new URL(SITE.origin).hostname} public listening status (${SITE.origin}/music)`,
+      },
       signal: req.signal,
       cache: 'no-store',
       credentials: 'omit',
+      redirect: 'error',
       referrerPolicy: 'no-referrer',
     });
-    if (res.status === 429) {
-      throw new LastFmFetchError('Last.fm rate limit exceeded', true);
-    }
-    if (!res.ok) {
-      throw new LastFmFetchError(`Last.fm API returned ${res.status}`);
-    }
+    if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
+    if (!res.ok) throw new LastFmFetchError(`Last.fm returned ${res.status}`);
 
-    const json = (await res.json()) as LastFmRecentTracksResponse;
-    const t = extractRawTrack(json);
-    if (!t || typeof t !== 'object') {
-      throw new LastFmFetchError('No track data returned');
-    }
+    const document = new DOMParser({ onError() {} }).parseFromString(await res.text(), 'text/html');
+    const rows = Array.from(document.getElementsByClassName('chartlist-row')).filter(
+      (row) => row.attributes.getNamedItem('data-scrobble-row') !== null
+    );
+    if (!rows.length) throw new LastFmFetchError('No scrobbles found in the public Last.fm feed');
 
-    const isLive = t['@attr']?.nowplaying === 'true';
-    const name = cleanTrackText(readSafeText(t.name, 'Unknown'));
-    const artist = cleanTrackText(readSafeText(t.artist?.['#text']));
-    const album = cleanTrackText(readSafeText(t.album?.['#text']));
-    const date = isLive ? '' : readSafeText(t.date?.['#text']);
-    const url = sanitizeHttpsUrl(t.url, ['last.fm'], DEFAULT_LASTFM_PROFILE);
-    const artworkUrl = extractLastFmArtwork(t.image);
-
+    const isLive = (row: Element) =>
+      row.getElementsByClassName('chartlist-now-scrobbling').length > 0;
+    const nowPlaying = rows.find(isLive);
+    const lastPlayed = rows.find((row) => !isLive(row));
     return {
-      name,
-      artist,
-      album,
-      date,
-      url,
-      artworkUrl,
-      isLive,
+      nowPlaying: nowPlaying ? readTrack(nowPlaying, true) : null,
+      lastPlayed: lastPlayed ? readTrack(lastPlayed, false) : null,
     };
   } finally {
     req.cleanup();

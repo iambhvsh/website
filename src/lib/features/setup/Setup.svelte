@@ -18,10 +18,6 @@
 
   const bannerSizes =
     'auto, (width < 576px) calc(100vw - 64px), (width < 852px) calc(50vw - 52px), (width < 1100px) calc((100vw - 144px) / 3), 319px';
-
-  function getStageTone(index: number): string {
-    return ['stage-primary', 'stage-secondary', 'stage-tertiary'][index % 3];
-  }
 </script>
 
 <Section {id} class="setup-page">
@@ -38,7 +34,7 @@
   <div id="apps" class="apps-section">
     <h2 class="headline apps-heading">{appsTitle}</h2>
     <div class="masonry">
-      {#each apps as app, i (app.name)}
+      {#each apps as app (app.name)}
         {@const IconComponent = app.icon}
         <div class="masonry-item">
           <Card compact href={app.url} external={Boolean(app.url)} class="setup-card">
@@ -54,12 +50,7 @@
                 />
               </div>
             {:else if app.image}
-              <div
-                class="app-icon-stage {app.stageColor ? '' : getStageTone(i)}"
-                style:background={app.stageColor
-                  ? `color-mix(in srgb, ${app.stageColor} 28%, var(--sf2))`
-                  : undefined}
-              >
+              <div class="icon-stage">
                 <img
                   src={app.image}
                   alt="{app.name} icon"
@@ -71,7 +62,7 @@
                 />
               </div>
             {:else}
-              <div class="app-icon-stage {getStageTone(i)}">
+              <div class="icon-stage">
                 <span class="app-icon" aria-hidden="true"><IconComponent /></span>
               </div>
             {/if}
@@ -117,30 +108,6 @@
     height: 100%;
     object-fit: cover;
     display: block;
-  }
-
-  .app-icon-stage {
-    width: 100%;
-    height: 124px;
-    border-radius: var(--r-lg);
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-
-  .app-icon-stage.stage-primary {
-    background: var(--pc);
-    color: var(--onpc);
-  }
-
-  .app-icon-stage.stage-secondary {
-    background: var(--sc);
-    color: var(--onsc);
-  }
-
-  .app-icon-stage.stage-tertiary {
-    background: var(--tc);
-    color: var(--ontc);
   }
 
   .app-thumb {
@@ -205,10 +172,6 @@
 
     .app-banner img {
       max-height: 180px;
-    }
-
-    .app-icon-stage {
-      height: 96px;
     }
 
     .app-thumb {

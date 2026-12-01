@@ -11,5 +11,5 @@ export type {
   StackGroup,
   WritingPost,
 } from './content';
-export type { ItunesMedia, NowPlayingTrack, TrackLyrics } from './media';
+export type { ItunesMedia, ListeningActivity, NowPlayingTrack, TrackLyrics } from './media';
 export type { FavoriteArtist, FavoriteTrack, MusicCategory } from './music';

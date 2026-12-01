@@ -80,7 +80,7 @@
               onpointerleave={leaveChip}
               onclick={chip.onclick}
             >
-              <Badge shape={getBadgeShape(i, hovered, hoverCount)} tone="primary" spring="fast">
+              <Badge shape={getBadgeShape(i, hovered, hoverCount)} spring="fast">
                 <ChipIcon />
               </Badge>
               <div class="chip-meta">
@@ -95,7 +95,7 @@
               onpointerenter={() => enterChip(i)}
               onpointerleave={leaveChip}
             >
-              <Badge shape={getBadgeShape(i, hovered, hoverCount)} tone="primary" spring="fast">
+              <Badge shape={getBadgeShape(i, hovered, hoverCount)} spring="fast">
                 <ChipIcon />
               </Badge>
               <div class="chip-meta">

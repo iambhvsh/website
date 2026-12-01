@@ -11,7 +11,7 @@
 
 <svelte:head>
   {#key route.canonicalPath}
-    <link rel="icon" href="/favicon-mark-32.png?v=2" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-mark-32.png?v=3" type="image/png" sizes="32x32" />
   {/key}
   {#if route.id === 'home'}
     <link

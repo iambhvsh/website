@@ -40,10 +40,5 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*"
-  },
-  "knip": {
-    "entry": [
-      "src/env.ts"
-    ]
   }
 }

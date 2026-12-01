@@ -14,7 +14,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'About me',
     icon: PersonIcon,
     span: 'wide',
-    surface: 'primary',
   },
   {
     title: 'Work',
@@ -24,7 +23,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'See projects',
     icon: GridViewIcon,
     span: 'narrow',
-    surface: 'secondary',
   },
   {
     title: 'Writing',
@@ -33,7 +31,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'Read writing',
     icon: EditNoteIcon,
     span: 'narrow',
-    surface: 'surface',
   },
   {
     title: 'Music',
@@ -42,7 +39,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'Open music',
     icon: MusicNoteIcon,
     span: 'wide',
-    surface: 'tertiary',
   },
   {
     title: 'Mac',
@@ -51,7 +47,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'Mac setup',
     icon: LaptopMacIcon,
     span: 'half',
-    surface: 'surface',
     preview: '/media/macbook.webp',
   },
   {
@@ -61,7 +56,6 @@ export const EXPLORE_ITEMS: readonly ExploreItem[] = [
     cta: 'Phone setup',
     icon: SmartphoneIcon,
     span: 'half',
-    surface: 'surface',
     preview: '/media/phone.webp',
   },
 ];

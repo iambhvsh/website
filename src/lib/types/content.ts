@@ -26,7 +26,6 @@ export interface ExploreItem {
   cta: string;
   icon: Component;
   span: 'wide' | 'narrow' | 'half';
-  surface: 'primary' | 'secondary' | 'tertiary' | 'surface';
   preview?: string;
 }
 
@@ -50,7 +49,6 @@ export interface SetupApp {
   image?: string;
   imageSrcset?: string;
   imageKind?: 'banner' | 'icon';
-  stageColor?: string;
   url?: string;
 }
 

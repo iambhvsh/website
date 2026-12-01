@@ -1,7 +1,7 @@
 <script lang="ts">
   import { Badge, Section } from '#lib/ui/index.ts';
   import { INTERESTS } from '#lib/data/interests.ts';
-  import { getBadgeShape, getTone, type ShapeName } from '#lib/utils/index.ts';
+  import { getBadgeShape, type ShapeName } from '#lib/utils/index.ts';
 
   let hoveredIndex = $state<number | null>(null);
   let hoverCount = $state(0);
@@ -25,7 +25,7 @@
             hoveredIndex = null;
           }}
         >
-          <Badge shape={getShape(i)} tone={getTone(i)} spring="fast">
+          <Badge shape={getShape(i)} spring="fast">
             <IconComponent />
           </Badge>
           <span class="tm flex600">{interest.label}</span>
@@ -42,7 +42,7 @@
             hoveredIndex = null;
           }}
         >
-          <Badge shape={getShape(i)} tone={getTone(i)} spring="fast">
+          <Badge shape={getShape(i)} spring="fast">
             <IconComponent />
           </Badge>
           <span class="tm flex600">{interest.label}</span>
