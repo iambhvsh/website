@@ -7,6 +7,7 @@ import { createTimeoutSignal, sanitizeHttpsUrl } from '#lib/utils/url.ts';
 const RECENT_TRACKS_URL = `${SITE.lastfmUrl}/partial/recenttracks`;
 const LASTFM_USER_AGENT = `${new URL(SITE.origin).hostname} public listening status (${SITE.origin}/music)`;
 const DEFAULT_ART_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
+const ARTWORK_DOMAINS = ['freetls.fastly.net', 'akamaized.net'] as const;
 
 function readTrack(row: Element, isLive: boolean): NowPlayingTrack {
   const nameLink = row
@@ -76,35 +77,95 @@ async function fetchActivityPage(url: string, signal: AbortSignal): Promise<List
   };
 }
 
+function toErrorMessage(err: unknown): string {
+  return err instanceof Error ? err.message : String(err);
+}
+
+function sanitizeProxyTrack(raw: Partial<NowPlayingTrack> | null | undefined): NowPlayingTrack | null {
+  if (!raw || typeof raw.name !== 'string') return null;
+  const name = cleanTrackText(readSafeText(raw.name));
+  const artist = cleanTrackText(readSafeText(raw.artist));
+  if (!name || !artist) return null;
+
+  return {
+    name,
+    artist,
+    album: cleanTrackText(readSafeText(raw.album)),
+    date: readSafeText(raw.date),
+    url: sanitizeHttpsUrl(raw.url, ['last.fm'], SITE.lastfmUrl),
+    artworkUrl: sanitizeHttpsUrl(raw.artworkUrl, ARTWORK_DOMAINS),
+    isLive: Boolean(raw.isLive),
+  };
+}
+
+async function fetchProxyActivity(
+  proxyUrl: string,
+  secret: string | undefined,
+  signal: AbortSignal
+): Promise<ListeningActivity> {
+  const headers: Record<string, string> = { Accept: 'application/json' };
+  if (secret) headers['x-proxy-secret'] = secret;
+
+  const res = await fetch(proxyUrl, {
+    headers,
+    signal,
+    cache: 'no-store',
+    credentials: 'omit',
+    redirect: 'error',
+    referrerPolicy: 'no-referrer',
+  });
+  if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
+  if (!res.ok) throw new LastFmFetchError(`Last.fm proxy returned ${res.status}`);
+
+  const data = (await res.json()) as Partial<ListeningActivity> | null;
+  if (!data || typeof data !== 'object' || !('nowPlaying' in data) || !('lastPlayed' in data)) {
+    throw new LastFmFetchError('Invalid response from Last.fm proxy');
+  }
+  return {
+    nowPlaying: sanitizeProxyTrack(data.nowPlaying),
+    lastPlayed: sanitizeProxyTrack(data.lastPlayed),
+  };
+}
+
+async function tryFetchPage(
+  url: string,
+  signal: AbortSignal
+): Promise<{ activity: ListeningActivity } | { error: string }> {
+  try {
+    return { activity: await fetchActivityPage(url, signal) };
+  } catch (err) {
+    signal.throwIfAborted();
+    if (err instanceof LastFmFetchError && err.rateLimited) throw err;
+    return { error: toErrorMessage(err) };
+  }
+}
+
 /** Read the current track and latest completed scrobble from the public profile. */
 export async function fetchLastFmActivity(
   timeoutMs = 10000,
   externalSignal?: AbortSignal
 ): Promise<ListeningActivity> {
   const req = createTimeoutSignal(timeoutMs, externalSignal);
+  const proxyUrl = process.env.LASTFM_PROXY_URL?.trim();
 
   try {
-    try {
-      return await fetchActivityPage(RECENT_TRACKS_URL, req.signal);
-    } catch (fragmentError) {
-      req.signal.throwIfAborted();
-      if (fragmentError instanceof LastFmFetchError && fragmentError.rateLimited)
-        throw fragmentError;
-
-      try {
-        return await fetchActivityPage(SITE.lastfmUrl, req.signal);
-      } catch (profileError) {
-        req.signal.throwIfAborted();
-        if (profileError instanceof LastFmFetchError && profileError.rateLimited)
-          throw profileError;
-        const fragment =
-          fragmentError instanceof Error ? fragmentError.message : String(fragmentError);
-        const profile = profileError instanceof Error ? profileError.message : String(profileError);
-        throw new LastFmFetchError(
-          `Last.fm recent tracks: ${fragment}. Public profile: ${profile}.`
-        );
-      }
+    if (proxyUrl) {
+      return await fetchProxyActivity(
+        proxyUrl,
+        process.env.LASTFM_PROXY_SECRET?.trim(),
+        req.signal
+      );
     }
+
+    const fragment = await tryFetchPage(RECENT_TRACKS_URL, req.signal);
+    if ('activity' in fragment) return fragment.activity;
+
+    const profile = await tryFetchPage(SITE.lastfmUrl, req.signal);
+    if ('activity' in profile) return profile.activity;
+
+    throw new LastFmFetchError(
+      `Last.fm recent tracks: ${fragment.error}. Public profile: ${profile.error}.`
+    );
   } finally {
     req.cleanup();
   }

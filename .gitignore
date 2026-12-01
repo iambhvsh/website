@@ -36,3 +36,8 @@ test-results/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Untracked Cloudflare Worker
+/worker/
+.vercel
+.env*
