@@ -99,7 +99,7 @@
     max-width: 380px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     gap: 22px;
   }
 
@@ -156,7 +156,7 @@
       max-width: 440px;
       margin: 0 auto;
       gap: 0;
-      justify-content: center;
+      align-items: center;
     }
 
     .shapeBox {

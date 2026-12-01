@@ -233,9 +233,36 @@ test('music endpoint returns only the last played track when idle', async (t) =>
   assert.equal(activity.lastPlayed.name, 'Last Track');
 });
 
+test('music endpoint falls back to recent tracks on the public profile after a 406', async (t) => {
+  const server = await createServer({});
+  const upstream = t.mock.method(globalThis, 'fetch', async (input: string) => {
+    if (input === `${SITE.lastfmUrl}/partial/recenttracks`) {
+      return new Response(null, { status: 406 });
+    }
+    assert.equal(input, SITE.lastfmUrl);
+    return new Response(`<html><body>
+      <table><tbody>${scrobbleRow('Unrelated track', true)}</tbody></table>
+      <section id="recent-tracks-section"><table><tbody>
+        ${scrobbleRow('Current track', true)}
+        ${scrobbleRow('Last track')}
+      </tbody></table></section>
+    </body></html>`);
+  });
+
+  const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
+  assert.equal(response.status, 200);
+  const activity = await response.json();
+  assert.equal(activity.nowPlaying.name, 'Current track');
+  assert.equal(activity.lastPlayed.name, 'Last track');
+  assert.deepEqual(
+    upstream.mock.calls.map(({ arguments: [url] }) => url),
+    [`${SITE.lastfmUrl}/partial/recenttracks`, SITE.lastfmUrl]
+  );
+});
+
 test('music endpoint treats unexpected upstream HTML as unavailable', async (t) => {
   const server = await createServer({});
-  t.mock.method(
+  const upstream = t.mock.method(
     globalThis,
     'fetch',
     async () => new Response('<html><title>Client Challenge</title></html>')
@@ -244,6 +271,7 @@ test('music endpoint treats unexpected upstream HTML as unavailable', async (t) 
   const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
   assert.equal(response.status, 502);
   assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(upstream.mock.callCount(), 2);
 });
 
 test('music endpoint does not cache upstream rate limits', async (t) => {

@@ -37,8 +37,9 @@
 
 .hero-visual {
   width: 100%;
+  min-width: 0;
   display: flex;
-  justify-content: center;
+  justify-content: flex-end;
   align-items: center;
   cursor: pointer;
 }

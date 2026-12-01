@@ -5,6 +5,7 @@ import type { ListeningActivity, NowPlayingTrack } from '#lib/types/index.ts';
 import { createTimeoutSignal, sanitizeHttpsUrl } from '#lib/utils/url.ts';
 
 const RECENT_TRACKS_URL = `${SITE.lastfmUrl}/partial/recenttracks`;
+const LASTFM_USER_AGENT = `${new URL(SITE.origin).hostname} public listening status (${SITE.origin}/music)`;
 const DEFAULT_ART_HASH = '2a96cbd8b46e442fc41c2b86b821562f';
 
 function readTrack(row: Element, isLive: boolean): NowPlayingTrack {
@@ -45,6 +46,36 @@ function readTrack(row: Element, isLive: boolean): NowPlayingTrack {
   };
 }
 
+async function fetchActivityPage(url: string, signal: AbortSignal): Promise<ListeningActivity> {
+  const res = await fetch(url, {
+    headers: { Accept: 'text/html', 'User-Agent': LASTFM_USER_AGENT },
+    signal,
+    cache: 'no-store',
+    credentials: 'omit',
+    redirect: 'error',
+    referrerPolicy: 'no-referrer',
+  });
+  if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
+  if (!res.ok) throw new LastFmFetchError(`HTTP ${res.status}`);
+
+  const document = new DOMParser({ onError() {} }).parseFromString(await res.text(), 'text/html');
+  const container =
+    url === SITE.lastfmUrl ? document.getElementById('recent-tracks-section') : document;
+  const rows = Array.from(container?.getElementsByClassName('chartlist-row') ?? []).filter(
+    (row) => row.attributes.getNamedItem('data-scrobble-row') !== null
+  );
+  if (!rows.length) throw new LastFmFetchError('No scrobble rows found');
+
+  const isLive = (row: Element) =>
+    row.getElementsByClassName('chartlist-now-scrobbling').length > 0;
+  const nowPlaying = rows.find(isLive);
+  const lastPlayed = rows.find((row) => !isLive(row));
+  return {
+    nowPlaying: nowPlaying ? readTrack(nowPlaying, true) : null,
+    lastPlayed: lastPlayed ? readTrack(lastPlayed, false) : null,
+  };
+}
+
 /** Read the current track and latest completed scrobble from the public profile. */
 export async function fetchLastFmActivity(
   timeoutMs = 10000,
@@ -53,34 +84,27 @@ export async function fetchLastFmActivity(
   const req = createTimeoutSignal(timeoutMs, externalSignal);
 
   try {
-    const res = await fetch(RECENT_TRACKS_URL, {
-      headers: {
-        Accept: 'text/html',
-        'User-Agent': `${new URL(SITE.origin).hostname} public listening status (${SITE.origin}/music)`,
-      },
-      signal: req.signal,
-      cache: 'no-store',
-      credentials: 'omit',
-      redirect: 'error',
-      referrerPolicy: 'no-referrer',
-    });
-    if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
-    if (!res.ok) throw new LastFmFetchError(`Last.fm returned ${res.status}`);
+    try {
+      return await fetchActivityPage(RECENT_TRACKS_URL, req.signal);
+    } catch (fragmentError) {
+      req.signal.throwIfAborted();
+      if (fragmentError instanceof LastFmFetchError && fragmentError.rateLimited)
+        throw fragmentError;
 
-    const document = new DOMParser({ onError() {} }).parseFromString(await res.text(), 'text/html');
-    const rows = Array.from(document.getElementsByClassName('chartlist-row')).filter(
-      (row) => row.attributes.getNamedItem('data-scrobble-row') !== null
-    );
-    if (!rows.length) throw new LastFmFetchError('No scrobbles found in the public Last.fm feed');
-
-    const isLive = (row: Element) =>
-      row.getElementsByClassName('chartlist-now-scrobbling').length > 0;
-    const nowPlaying = rows.find(isLive);
-    const lastPlayed = rows.find((row) => !isLive(row));
-    return {
-      nowPlaying: nowPlaying ? readTrack(nowPlaying, true) : null,
-      lastPlayed: lastPlayed ? readTrack(lastPlayed, false) : null,
-    };
+      try {
+        return await fetchActivityPage(SITE.lastfmUrl, req.signal);
+      } catch (profileError) {
+        req.signal.throwIfAborted();
+        if (profileError instanceof LastFmFetchError && profileError.rateLimited)
+          throw profileError;
+        const fragment =
+          fragmentError instanceof Error ? fragmentError.message : String(fragmentError);
+        const profile = profileError instanceof Error ? profileError.message : String(profileError);
+        throw new LastFmFetchError(
+          `Last.fm recent tracks: ${fragment}. Public profile: ${profile}.`
+        );
+      }
+    }
   } finally {
     req.cleanup();
   }

@@ -67,7 +67,7 @@
     height: 400px;
     display: flex;
     flex-direction: column;
-    align-items: center;
+    align-items: flex-end;
     justify-content: center;
     gap: 20px;
     padding: 0;
@@ -108,6 +108,7 @@
       margin: 0 auto;
       height: 264px;
       gap: 0;
+      align-items: center;
     }
 
     .art-stage :global(.art) {

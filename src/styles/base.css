@@ -44,9 +44,16 @@ body {
 }
 
 .wrap {
-  max-width: 1100px;
+  width: 100%;
+  max-width: var(--layout-max);
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 var(--layout-gutter);
+}
+
+@media (width > 860px) {
+  .wrap {
+    width: var(--layout-width);
+  }
 }
 
 .row {

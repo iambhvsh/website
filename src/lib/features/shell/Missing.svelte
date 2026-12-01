@@ -151,14 +151,6 @@
     border-radius: var(--r-md);
   }
 
-  .hero-visual {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-  }
-
   .stage {
     width: 100%;
     max-width: 360px;
@@ -192,10 +184,6 @@
       grid-template-columns: 1fr;
       gap: 20px;
       padding: var(--hero-pad-mobile);
-    }
-
-    .hero-visual {
-      order: -1;
     }
 
     .stage {

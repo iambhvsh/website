@@ -42,6 +42,10 @@
   --r-pill-btn: 24px;
   --r-pill-hover: 18px;
 
+  --layout-max: 1100px;
+  --layout-gutter: 20px;
+  --layout-width: min(var(--layout-max), calc(100% - 2 * var(--layout-gutter)));
+
   --hero-pad-desktop: 96px 0 80px;
   --hero-pad-mobile: 72px 0 64px;
 

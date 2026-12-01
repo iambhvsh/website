@@ -170,22 +170,16 @@
 
   .bar {
     pointer-events: auto;
-    max-width: 1100px;
-    margin: 0 20px;
+    width: var(--layout-width);
+    margin-inline: auto;
     display: flex;
     align-items: center;
     gap: 8px;
     background: color-mix(in srgb, var(--sf2) 68%, transparent);
     -webkit-backdrop-filter: blur(24px) saturate(1.6);
     backdrop-filter: blur(24px) saturate(1.6);
-    padding: 8px 8px 8px 20px;
+    padding: 8px 8px 8px var(--layout-gutter);
     border-radius: var(--r-xl-inc);
-  }
-
-  @media (min-width: 1140px) {
-    .bar {
-      margin: 0 auto;
-    }
   }
 
   .name {
