@@ -47,7 +47,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'music',
     title: 'Music - Bhavesh Patil',
     description:
-      'Live Last.fm scrobbling activity, synced lyrics, favorite artists, and curated playlists by Bhavesh Patil.',
+      'Live Scroxy scrobbling activity, synced lyrics, favorite artists, and curated playlists by Bhavesh Patil.',
     canonicalPath: '/music',
   },
   '/mac': {

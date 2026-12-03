@@ -1,4 +1,4 @@
-export class LastFmFetchError extends Error {
+export class ScroxyFetchError extends Error {
   readonly rateLimited: boolean;
 
   constructor(message: string, rateLimited = false) {

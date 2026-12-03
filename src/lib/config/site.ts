@@ -9,7 +9,6 @@ export const SITE = {
   githubUrl: 'https://github.com/iambhvsh',
   workUrl: 'https://work.iambhvsh.in',
   writingUrl: 'https://writing.iambhvsh.in',
-  lastfmUrl: 'https://www.last.fm/user/iambhvsh',
   githubSponsorsUrl: 'https://github.com/sponsors/iambhvsh',
   buyMeACoffeeUrl: 'https://www.buymeacoffee.com/iambhvsh',
   get copyright(): string {

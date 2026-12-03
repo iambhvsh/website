@@ -42,7 +42,7 @@ Very few web portfolios implement Material Design 3 Expressive directly in CSS a
 - `/about`: Background, tech stack, devices, and interests
 - `/work`: Web, Android, and CLI projects
 - `/writing`: Prerendered RSS post listings with a checked-in fallback for offline builds
-- `/music`: Last.fm recent/now-playing status (`/api/music`), synced lyrics, iTunes 30s previews, and playlists
+- `/music`: Scroxy recent/now-playing status (`/api/music`), synced lyrics, iTunes 30s previews, and playlists
 - `/mac`: MacBook Air setup and macOS apps
 - `/phone`: Android phone setup and mobile apps
 - `/resume`: Rewrites to `/resume.pdf`
@@ -58,9 +58,9 @@ static/
   resume.pdf
   robots.txt
 src/
-  routes/               # Pages, sitemap, and the Last.fm endpoint
+  routes/               # Pages, sitemap, and the Scroxy endpoint
   lib/
-    api/                # Last.fm, iTunes, lyrics, and RSS fetchers
+    api/                # Scroxy, iTunes, lyrics, and RSS fetchers
     config/             # Site constants, route metadata, navigation
     data/               # Static lists (projects, devices, stack, interests, playlist)
     features/           # Route views and page components
@@ -102,7 +102,7 @@ Deployed on Vercel via `vercel.json`:
 
 - Build command: `pnpm build`
 - SvelteKit prerenders the public pages and the Vercel adapter deploys the live music endpoint
-- The music endpoint reads the public Last.fm profile configured in `src/lib/config/site.ts`
+- The music endpoint reads from `SCROXY_URL` (and optional `SCROXY_SECRET`) configured in environment variables
 - Vercel project settings enable Web Analytics
 - Security headers and immutable caching for `/media/*`
 

@@ -179,25 +179,36 @@ test('unknown route has an HTTP 404 and noindex', async () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow"/);
 });
 
-function scrobbleRow(title: string, live = false) {
-  return `<tr class="chartlist-row" data-scrobble-row data-timestamp="1796130780">
-    <td class="chartlist-image"><img src="https://lastfm-img.freetls.fastly.net/i/u/64s/cover.jpg" alt="Album"></td>
-    <td class="chartlist-name"><a href="/music/Artist/_/Track">${title}</a></td>
-    <td class="chartlist-artist"><a href="/music/Artist">Artist</a></td>
-    <td class="chartlist-timestamp">${live ? '<span class="chartlist-now-scrobbling">Scrobbling now</span>' : ''}</td>
-  </tr>`;
-}
-
-test('music endpoint reads the public profile and caches successful responses', async (t) => {
+test('music endpoint reads from Scroxy and caches successful responses', async (t) => {
+  const prevUrl = process.env.SCROXY_URL;
+  process.env.SCROXY_URL = 'https://scroxy.example.workers.dev/v1/activity';
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.SCROXY_URL;
+    else process.env.SCROXY_URL = prevUrl;
+  });
   const server = await createServer({});
-  const upstream = t.mock.method(globalThis, 'fetch', async (input: string, init: RequestInit) => {
-    assert.equal(input, `${SITE.lastfmUrl}/partial/recenttracks`);
-    assert.equal(init.credentials, 'omit');
-    return new Response(`<table><tbody>
-      ${scrobbleRow('Song &amp; Dance', true)}
-      ${scrobbleRow('Previous Track')}
-      ${scrobbleRow('Older Track')}
-    </tbody></table>`);
+  const upstream = t.mock.method(globalThis, 'fetch', async (input: string) => {
+    assert.equal(input, 'https://scroxy.example.workers.dev/v1/activity');
+    return Response.json({
+      nowPlaying: {
+        name: 'Song & Dance',
+        artist: 'Artist',
+        album: 'Album',
+        date: '',
+        url: 'https://music.apple.com/us/album/track/1',
+        artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/cover.jpg',
+        isLive: true,
+      },
+      lastPlayed: {
+        name: 'Previous Track',
+        artist: 'Artist',
+        album: 'Album',
+        date: '2026-12-02T05:33:20.126Z',
+        url: 'https://music.apple.com/us/album/prev/2',
+        artworkUrl: 'https://is1-ssl.mzstatic.com/image/thumb/cover.jpg',
+        isLive: false,
+      },
+    });
   });
 
   const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
@@ -208,22 +219,37 @@ test('music endpoint reads the public profile and caches successful responses', 
   assert.equal(activity.nowPlaying.name, 'Song & Dance');
   assert.equal(activity.nowPlaying.artist, 'Artist');
   assert.equal(activity.nowPlaying.album, 'Album');
-  assert.equal(activity.nowPlaying.url, 'https://www.last.fm/music/Artist/_/Track');
+  assert.equal(activity.nowPlaying.url, 'https://music.apple.com/us/album/track/1');
   assert.match(activity.nowPlaying.artworkUrl, /cover\.jpg$/);
   assert.equal(activity.nowPlaying.isLive, true);
   assert.equal(activity.nowPlaying.date, '');
   assert.equal(activity.lastPlayed.name, 'Previous Track');
   assert.equal(activity.lastPlayed.isLive, false);
-  assert.equal(activity.lastPlayed.date, new Date(1796130780 * 1000).toISOString());
+  assert.equal(activity.lastPlayed.date, '2026-12-02T05:33:20.126Z');
   assert.equal(upstream.mock.callCount(), 1);
 });
 
 test('music endpoint returns only the last played track when idle', async (t) => {
+  const prevUrl = process.env.SCROXY_URL;
+  process.env.SCROXY_URL = 'https://scroxy.example.workers.dev/v1/activity';
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.SCROXY_URL;
+    else process.env.SCROXY_URL = prevUrl;
+  });
   const server = await createServer({});
-  t.mock.method(
-    globalThis,
-    'fetch',
-    async () => new Response(`<table><tbody>${scrobbleRow('Last Track')}</tbody></table>`)
+  t.mock.method(globalThis, 'fetch', async () =>
+    Response.json({
+      nowPlaying: null,
+      lastPlayed: {
+        name: 'Last Track',
+        artist: 'Artist',
+        album: 'Album',
+        date: '2026-12-02T05:33:20.126Z',
+        url: '',
+        artworkUrl: '',
+        isLive: false,
+      },
+    })
   );
 
   const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
@@ -233,48 +259,33 @@ test('music endpoint returns only the last played track when idle', async (t) =>
   assert.equal(activity.lastPlayed.name, 'Last Track');
 });
 
-test('music endpoint falls back to recent tracks on the public profile after a 406', async (t) => {
-  const server = await createServer({});
-  const upstream = t.mock.method(globalThis, 'fetch', async (input: string) => {
-    if (input === `${SITE.lastfmUrl}/partial/recenttracks`) {
-      return new Response(null, { status: 406 });
-    }
-    assert.equal(input, SITE.lastfmUrl);
-    return new Response(`<html><body>
-      <table><tbody>${scrobbleRow('Unrelated track', true)}</tbody></table>
-      <section id="recent-tracks-section"><table><tbody>
-        ${scrobbleRow('Current track', true)}
-        ${scrobbleRow('Last track')}
-      </tbody></table></section>
-    </body></html>`);
+test('music endpoint treats invalid upstream response as unavailable', async (t) => {
+  const prevUrl = process.env.SCROXY_URL;
+  process.env.SCROXY_URL = 'https://scroxy.example.workers.dev/v1/activity';
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.SCROXY_URL;
+    else process.env.SCROXY_URL = prevUrl;
   });
-
-  const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
-  assert.equal(response.status, 200);
-  const activity = await response.json();
-  assert.equal(activity.nowPlaying.name, 'Current track');
-  assert.equal(activity.lastPlayed.name, 'Last track');
-  assert.deepEqual(
-    upstream.mock.calls.map(({ arguments: [url] }) => url),
-    [`${SITE.lastfmUrl}/partial/recenttracks`, SITE.lastfmUrl]
-  );
-});
-
-test('music endpoint treats unexpected upstream HTML as unavailable', async (t) => {
   const server = await createServer({});
   const upstream = t.mock.method(
     globalThis,
     'fetch',
-    async () => new Response('<html><title>Client Challenge</title></html>')
+    async () => new Response('<html><title>Error</title></html>', { status: 500 })
   );
 
   const response: Response = await server.respond(new Request('https://iambhvsh.in/api/music'), {});
   assert.equal(response.status, 502);
   assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.equal(upstream.mock.callCount(), 2);
+  assert.equal(upstream.mock.callCount(), 1);
 });
 
 test('music endpoint does not cache upstream rate limits', async (t) => {
+  const prevUrl = process.env.SCROXY_URL;
+  process.env.SCROXY_URL = 'https://scroxy.example.workers.dev/v1/activity';
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.SCROXY_URL;
+    else process.env.SCROXY_URL = prevUrl;
+  });
   const upstream = t.mock.method(
     globalThis,
     'fetch',

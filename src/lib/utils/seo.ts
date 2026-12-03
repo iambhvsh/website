@@ -63,7 +63,7 @@ const person = {
     'Developer Tools',
     'SwiftUI',
   ],
-  sameAs: [SITE.githubUrl, 'https://linkedin.com/in/iambhvsh', SITE.writingUrl, SITE.lastfmUrl],
+  sameAs: [SITE.githubUrl, 'https://linkedin.com/in/iambhvsh', SITE.writingUrl],
 };
 
 const website = {

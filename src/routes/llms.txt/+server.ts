@@ -37,7 +37,6 @@ export const GET: RequestHandler = () => {
       ...links,
       `- [Writing blog](${SITE.writingUrl})`,
       `- [Writing RSS feed](${SITE.writingUrl}/rss.xml)`,
-      `- [Last.fm](${SITE.lastfmUrl})`,
       `- [Sitemap](${SITE.origin}/sitemap.xml)`,
       '',
     ].join('\n'),

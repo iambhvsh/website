@@ -1,7 +1,6 @@
 import type { ItunesMedia, ListeningActivity, NowPlayingTrack } from '#lib/types/index.ts';
-import { SITE } from '#lib/config/site.ts';
 import { sanitizeHttpsUrl } from '#lib/utils/index.ts';
-import { cleanTrackText, LastFmFetchError, readSafeText } from './lastfm';
+import { cleanTrackText, readSafeText, ScroxyFetchError } from './scroxy';
 import { fetchJson, fetchWithTimeout } from './client';
 
 interface ItunesResult {
@@ -214,8 +213,8 @@ export async function fetchListeningActivity(
   externalSignal?: AbortSignal
 ): Promise<ListeningActivity> {
   const res = await fetchWithTimeout('/api/music', timeoutMs, externalSignal);
-  if (res.status === 429) throw new LastFmFetchError('Last.fm rate limit exceeded', true);
-  if (!res.ok) throw new LastFmFetchError(`Music API returned ${res.status}`);
+  if (res.status === 429) throw new ScroxyFetchError('Scroxy rate limit exceeded', true);
+  if (!res.ok) throw new ScroxyFetchError(`Music API returned ${res.status}`);
 
   const activity = (await res.json()) as Partial<ListeningActivity> | null;
   if (
@@ -224,7 +223,7 @@ export async function fetchListeningActivity(
     !('nowPlaying' in activity) ||
     !('lastPlayed' in activity)
   ) {
-    throw new LastFmFetchError('No listening activity returned');
+    throw new ScroxyFetchError('No listening activity returned');
   }
   return {
     nowPlaying: sanitizeTrack(activity.nowPlaying),
@@ -240,8 +239,21 @@ function sanitizeTrack(track: Partial<NowPlayingTrack> | null | undefined): NowP
     artist: typeof track.artist === 'string' ? track.artist : '',
     album: typeof track.album === 'string' ? track.album : '',
     date: typeof track.date === 'string' ? track.date : '',
-    url: sanitizeHttpsUrl(track.url, ['last.fm'], SITE.lastfmUrl),
-    artworkUrl: sanitizeHttpsUrl(track.artworkUrl, ['freetls.fastly.net', 'akamaized.net']),
+    url: sanitizeHttpsUrl(track.url, [
+      'music.apple.com',
+      'music.youtube.com',
+      'youtube.com',
+      'youtu.be',
+      'open.spotify.com',
+    ]),
+    artworkUrl: sanitizeHttpsUrl(track.artworkUrl, [
+      'mzstatic.com',
+      'i.ytimg.com',
+      'lh3.googleusercontent.com',
+      'i.scdn.co',
+      'freetls.fastly.net',
+      'akamaized.net',
+    ]),
     isLive: Boolean(track.isLive),
   };
 }

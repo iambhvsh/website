@@ -2,7 +2,7 @@ import {
   fetchItunesMedia,
   fetchListeningActivity,
   fetchTrackLyrics,
-  LastFmFetchError,
+  ScroxyFetchError,
   UnisonFetchError,
 } from '#lib/api/index.ts';
 import type { NowPlayingTrack, TrackLyrics } from '#lib/types/index.ts';
@@ -113,7 +113,7 @@ export function createListeningState() {
   }
 
   function handleLoadError(err: unknown, silent: boolean) {
-    const rateLimited = err instanceof LastFmFetchError && err.rateLimited;
+    const rateLimited = err instanceof ScroxyFetchError && err.rateLimited;
     failureStreak = rateLimited ? Math.max(failureStreak + 1, 2) : failureStreak + 1;
     failed = true;
     if (silent && !track?.isLive) return;
@@ -141,7 +141,7 @@ export function createListeningState() {
       const activity = await fetchListeningActivity(10000, controller.signal);
       if (seq !== requestSeq || controller.signal.aborted) return;
       const latest = activity.nowPlaying ?? activity.lastPlayed;
-      if (!latest) throw new LastFmFetchError('No tracks returned');
+      if (!latest) throw new ScroxyFetchError('No tracks returned');
       failureStreak = 0;
       failed = false;
       lastPlayed = activity.lastPlayed;
