@@ -51,7 +51,7 @@ for (const url of urls) {
     const html = await readFile(`${output}/${name}.html`, 'utf8');
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1];
     assert.ok(main);
-    const content = main.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+    const content = main;
     assert.match(content, /<h1\b/);
     assert.match(content, /<h2\b[^>]*>[^<]+<\/h2>/);
     assert.match(content, /<p\b[^>]*>[^<]+/);
