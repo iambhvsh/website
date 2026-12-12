@@ -154,12 +154,11 @@
     <div class="hero-left">
       <div class="subpage-head" aria-live="polite" aria-atomic="true">
         <span class="label eyebrow">
-          {displayTrack?.isLive ? 'Now Playing' : displayTrack ? 'Last Played' : 'Listening'}
+          {displayTrack?.isLive ? 'Now playing' : displayTrack ? 'Last played' : 'Listening'}
         </span>
         <h1 class="hero music-title">{titleText}</h1>
         <p class="tl music-sub">
-          {displayTrack?.artist ||
-            'My listening activity, favorite artists, and curated playlists.'}
+          {displayTrack?.artist || 'See what I’ve been listening to or play a song preview below.'}
         </p>
         {#if displayTrack?.isLive && player.lastPlayed}
           <p class="bs music-sub">
@@ -167,7 +166,7 @@
           </p>
         {/if}
         {#if player.failed}
-          <p class="bs music-sub">Live listening is temporarily unavailable.</p>
+          <p class="bs music-sub">Couldn’t load my latest track.</p>
         {/if}
       </div>
       <Player

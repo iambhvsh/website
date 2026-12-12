@@ -1,37 +1,34 @@
 <script lang="ts">
-  import { Badge, Section, Subhero } from '#lib/ui/index.ts';
+  import { Badge, DetailList, Section, Subhero } from '#lib/ui/index.ts';
   import { SITE } from '#lib/config/index.ts';
   import { BADGE_REST_SHAPES } from '#lib/utils/index.ts';
-  import DarkModeIcon from '~icons/material-symbols/dark-mode-outline-rounded';
-  import GridViewIcon from '~icons/material-symbols/grid-view-outline-rounded';
-  import LocationOnIcon from '~icons/material-symbols/location-on-outline-rounded';
   import PersonIcon from '~icons/material-symbols/person-outline-rounded';
   import SchoolIcon from '~icons/material-symbols/school-outline-rounded';
   import LanguageIcon from '~icons/material-symbols/language';
   import LightbulbIcon from '~icons/material-symbols/lightbulb-outline-rounded';
 
-  const HIGHLIGHTS = [
-    { label: 'Archive', value: '7 projects', icon: GridViewIcon },
-    { label: 'Hours', value: 'Late nights', icon: DarkModeIcon },
-    { label: 'Based in', value: SITE.location, icon: LocationOnIcon },
-    { label: 'Degree', value: 'BSc IT', icon: SchoolIcon },
+  const DETAILS = [
+    { label: 'Based in', value: SITE.location },
+    { label: 'Degree', value: 'BSc IT' },
   ] as const;
 </script>
 
 <Section id="about">
   <Subhero
-    eyebrow="About"
-    title="Bhavesh"
-    subtitle="My background, the tools and devices I use, and what I’m interested in."
-    chips={HIGHLIGHTS}
+    title="About me"
+    subtitle="I study information technology and focus on frontend development."
     icon={PersonIcon}
     initialShape={0}
-    scrollHref="#bio"
-    scrollLabel="Read more"
+    scrollHref="#profile-details"
+    scrollLabel="Profile details"
   />
 </Section>
 
-<Section id="bio" title="Background and approach">
+<Section id="profile-details" title="Profile details">
+  <DetailList items={DETAILS} />
+</Section>
+
+<Section id="bio" title="Background">
   <div class="bio-grid">
     <div>
       <div class="bio-head">
@@ -39,8 +36,8 @@
         <h3 class="tl flex600">Education</h3>
       </div>
       <p class="bl inline">
-        Pursuing a <b>Bachelor of Science in Information Technology</b> while independently building web
-        interfaces, developer tools and small systems.
+        I’m pursuing a Bachelor of Science in Information Technology alongside independent work on
+        websites, Android apps, and developer tools.
       </p>
     </div>
     <div>
@@ -49,9 +46,8 @@
         <h3 class="tl flex600">How I started</h3>
       </div>
       <p class="bl inline">
-        The interest in technology started early and mostly self-directed. Over time it became more
-        focused: building things with care, and paying attention to the difference between software
-        that <b>works</b> and software that <b>feels right</b>.
+        I got interested in technology early and learned on my own. Over time, my attention turned
+        to how software feels to use.
       </p>
     </div>
     <div>
@@ -60,9 +56,8 @@
         <h3 class="tl flex600">Frontend focus</h3>
       </div>
       <p class="bl inline">
-        Most projects are frontend. Transition timing, state, layout density, behaviour under edge
-        conditions. Small decisions that compound. The preference throughout: do less, but do it
-        carefully.
+        I pay particular attention to layout, transition timing, and how an interface handles
+        unexpected states.
       </p>
     </div>
   </div>
@@ -88,10 +83,6 @@
 
   .bio-grid p {
     color: var(--onv);
-  }
-
-  .bio-grid b {
-    color: var(--on);
   }
 
   @media (max-width: 900px) {

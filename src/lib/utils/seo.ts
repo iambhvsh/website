@@ -1,4 +1,4 @@
-import { SITE, type RouteMeta } from '#lib/config/index.ts';
+import { ROUTES, SITE, type RouteMeta } from '#lib/config/index.ts';
 import {
   FAVORITE_ARTISTS,
   MUSIC_CATEGORIES,
@@ -27,8 +27,7 @@ const person = {
     skills:
       'Svelte, TypeScript, React, Next.js, Tailwind CSS, Kotlin, Jetpack Compose, Material Design 3',
   },
-  description:
-    'IT student and developer in Chhatrapati Sambhajinagar, India building web interfaces, Android apps, developer tools, and small systems.',
+  description: ROUTES['/'].description,
   homeLocation: {
     '@type': 'Place',
     address: {

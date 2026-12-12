@@ -6,7 +6,7 @@
 <Setup
   id="phone"
   title="Phone"
-  subtitle="My daily Android phone and the place where I use my own apps."
+  subtitle="My Motorola Edge 50 Fusion runs PixelOS. It’s where I use the Android apps I build."
   specs={PHONE_SPECS}
   appsTitle="Apps I use"
   apps={PHONE_APPS}

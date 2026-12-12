@@ -7,7 +7,7 @@ export type {
   Project,
   ProjectCategory,
   SetupApp,
-  SpecItem,
+  DetailItem,
   StackGroup,
   WritingPost,
 } from './content';

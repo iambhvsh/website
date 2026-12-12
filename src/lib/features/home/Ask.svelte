@@ -7,8 +7,8 @@
 
   const projects = new Intl.ListFormat('en').format(PROJECTS.map(({ name }) => name));
   const PROMPT =
-    `This is a public portfolio site published by its owner. Start by reading ${SITE.origin}/llms.txt, then tell me about ${SITE.fullName} (@${SITE.handle}), an IT student and software developer from India. ` +
-    `Other sources are ${SITE.origin}/work (projects include ${projects}), ${SITE.githubUrl}, and ${SITE.writingUrl}. Summarize who they are, what they build, and what they seem to care about.`;
+    `What has ${SITE.fullName} (@${SITE.handle}) built and written about? Start with ${SITE.origin}/llms.txt. ` +
+    `The project list at ${SITE.origin}/work includes ${projects}. You can also check ${SITE.githubUrl} and ${SITE.writingUrl}. Link to the sources you use.`;
 
   const encodedPrompt = encodeURIComponent(PROMPT);
 
@@ -59,9 +59,9 @@
       <h2 class="tl flex600">Ask an AI about me</h2>
       <p class="bl ask-sub">
         {#if copied}
-          Copied prompt to clipboard.
+          Prompt copied.
         {:else}
-          Opens your favourite assistant with a ready-made question.
+          Pick an assistant or copy the question.
         {/if}
       </p>
     </div>

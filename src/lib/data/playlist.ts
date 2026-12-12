@@ -1,16 +1,16 @@
 import type { FavoriteArtist, MusicCategory } from '#lib/types/index.ts';
 
 export const MUSIC_PREFERENCES =
-  'Lana Del Rey and Harris Jayaraj are two artists I keep coming back to. My favorite tracks range from indie and folk to classic rock, electronic pop, and South Asian film music.';
+  'Lana Del Rey and Harris Jayaraj are two of my favorite artists. The tracks below also include indie, folk, classic rock, electronic pop, and South Asian film music.';
 
 export const FAVORITE_ARTISTS: readonly FavoriteArtist[] = [
   {
     name: 'Lana Del Rey',
-    note: 'Lana sings as if she is holding a fragile world in her hands, turning ache into something you want to linger inside forever. Where there is no remedy for memory and a face becomes a melody that never leaves your head, her voice stays gentle even when love is not enough and the road gets tough, making you believe someone could still hold you without hurting you.',
+    note: 'Lana sings as if she’s holding a fragile world in her hands, turning ache into something you want to stay with. Where there is no remedy for memory and a face becomes a melody that never leaves your head, her voice stays gentle. Even when love isn’t enough and the road gets tough, she makes you believe someone could still hold you without hurting you.',
   },
   {
     name: 'Harris Jayaraj',
-    note: 'Harris writes love the way monsoon rain pours inside the heart, quiet at first until a single flute note undoes you completely. From Annul Maelae, where a dewdrop rests upon a flame, to drifting like a leaf falling into the wave of a river, his melodies carry a tenderness that needs no translation, making you fall a little deeper with every bar.',
+    note: 'Harris writes love the way monsoon rain falls inside the heart, quiet at first until a single flute note undoes you. In “Annul Maelae,” a dewdrop rests on a flame. A leaf falls into the current of a river. His melodies carry a tenderness that needs no translation.',
   },
 ];
 

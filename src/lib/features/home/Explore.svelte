@@ -30,10 +30,7 @@
           <Badge shape={getShape(i)} spring="fast">
             <IconComponent />
           </Badge>
-          <span class="cta-pill label">
-            {item.cta}
-            <ArrowForwardIcon aria-hidden="true" />
-          </span>
+          <ArrowForwardIcon class="tile-arrow" aria-hidden="true" />
         </div>
 
         <div class="tile-content">
@@ -116,30 +113,9 @@
     gap: 12px;
   }
 
-  .cta-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: var(--r-pill-btn);
-    background: var(--sc);
-    color: var(--onsc);
-    transition:
-      border-radius var(--dur-spring-fast) var(--spring-fast),
-      background-color var(--dur-short4) var(--ease-emphasized);
-  }
-
-  .tile:hover .cta-pill {
-    border-radius: var(--r-lg);
-    background: color-mix(in srgb, var(--sc) 88%, var(--onsc));
-  }
-
-  .tile:active .cta-pill {
-    border-radius: var(--r-md);
-  }
-
-  .cta-pill :global(.ms-icon) {
-    font-size: 16px;
+  .tile-top :global(.tile-arrow) {
+    color: var(--onv);
+    font-size: 22px;
   }
 
   .tile-title {

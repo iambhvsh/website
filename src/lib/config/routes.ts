@@ -15,7 +15,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: '',
     title: 'Bhavesh Patil',
     description:
-      'Bhavesh Patil (iambhvsh) is an IT student and software developer in Chhatrapati Sambhajinagar, India building web interfaces, Android apps, developer tools, and small systems.',
+      'Bhavesh Patil (iambhvsh) studies IT in Chhatrapati Sambhajinagar, India and builds websites, Android apps, and developer tools.',
     canonicalPath: '/',
   },
   '/about': {
@@ -23,7 +23,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'about',
     title: 'About - Bhavesh Patil',
     description:
-      'Background, technical stack (Svelte, TypeScript, React, Kotlin, Jetpack Compose), devices, and interests of Bhavesh Patil in Chhatrapati Sambhajinagar, India.',
+      'What Bhavesh Patil studies, which tools and devices he uses, and what he likes outside of coding.',
     canonicalPath: '/about',
   },
   '/work': {
@@ -31,7 +31,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'work',
     title: 'Work - Bhavesh Patil',
     description:
-      'Open-source web interfaces, Android apps, and developer tools built by Bhavesh Patil (iambhvsh) using Svelte, TypeScript, Next.js, Kotlin, and Material Design 3.',
+      'Web and Android projects by Bhavesh Patil, including Tide, a social network, and Shelf, an offline bookmark app.',
     canonicalPath: '/work',
   },
   '/writing': {
@@ -39,7 +39,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'writing',
     title: 'Writing - Bhavesh Patil',
     description:
-      'Essays, technical notes, and posts on software engineering, web interfaces, SwiftUI, and design systems by Bhavesh Patil.',
+      'Bhavesh Patil’s notes on learning Swift and SwiftUI, along with posts on software and design.',
     canonicalPath: '/writing',
   },
   '/music': {
@@ -47,7 +47,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'music',
     title: 'Music - Bhavesh Patil',
     description:
-      'Live Scroxy scrobbling activity, synced lyrics, favorite artists, and curated playlists by Bhavesh Patil.',
+      'See what Bhavesh Patil is listening to, follow synced lyrics, and play previews of his favorite songs.',
     canonicalPath: '/music',
   },
   '/mac': {
@@ -55,7 +55,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'mac',
     title: 'Mac - Bhavesh Patil',
     description:
-      'MacBook Air M5 specifications and the daily macOS development tools, browsers, and utilities used by Bhavesh Patil.',
+      'Bhavesh Patil’s MacBook Air M5 and the Mac apps he uses for coding, browsing, and music.',
     canonicalPath: '/mac',
   },
   '/phone': {
@@ -63,7 +63,7 @@ export const ROUTES: Record<string, RouteMeta> = {
     navId: 'phone',
     title: 'Phone - Bhavesh Patil',
     description:
-      'Motorola Edge 50 Fusion setup, Android 16 PixelOS specs, and daily Android apps used and built by Bhavesh Patil.',
+      'Bhavesh Patil’s Motorola Edge 50 Fusion runs PixelOS. See the Android apps he uses, including ones he built.',
     canonicalPath: '/phone',
   },
 };

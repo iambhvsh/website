@@ -23,7 +23,6 @@ export interface ExploreItem {
   title: string;
   href: string;
   summary: string;
-  cta: string;
   icon: Component;
   span: 'wide' | 'narrow' | 'half';
   preview?: string;
@@ -35,10 +34,9 @@ export interface InterestItem {
   href?: string;
 }
 
-export interface SpecItem {
+export interface DetailItem {
   label: string;
   value: string;
-  icon: Component;
 }
 
 export interface SetupApp {

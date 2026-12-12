@@ -6,7 +6,7 @@
 <Setup
   id="mac"
   title="Mac"
-  subtitle="My primary machine for writing code and building interfaces."
+  subtitle="My MacBook Air setup for web development and SwiftUI."
   specs={MAC_SPECS}
   appsTitle="Apps I use"
   apps={MAC_APPS}

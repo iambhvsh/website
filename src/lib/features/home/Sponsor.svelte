@@ -17,10 +17,7 @@
 
 <Section id="sponsor" title="Sponsor">
   <Panel tone="tertiary" class="sponsor">
-    <div>
-      <h3 class="tl flex600">Support what I build</h3>
-      <p class="bl copy">If my open-source work or writing is useful to you, you can sponsor it.</p>
-    </div>
+    <p class="bl copy">You can sponsor my open-source projects and writing.</p>
 
     <Split
       label="GitHub Sponsors"
@@ -50,6 +47,5 @@
   .copy {
     color: inherit;
     opacity: 0.85;
-    margin-top: 4px;
   }
 </style>

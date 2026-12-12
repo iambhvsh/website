@@ -1,29 +1,25 @@
-import type { SetupApp, SpecItem } from '#lib/types/index.ts';
+import type { DetailItem, SetupApp } from '#lib/types/index.ts';
 import ArchiveIcon from '~icons/material-symbols/folder-zip-outline-rounded';
 import CleaningIcon from '~icons/material-symbols/cleaning-services-outline-rounded';
 import CodeIcon from '~icons/material-symbols/code-rounded';
-import HardDriveIcon from '~icons/material-symbols/hard-drive-outline-rounded';
-import LaptopMacIcon from '~icons/material-symbols/laptop-mac-outline-rounded';
-import MemoryIcon from '~icons/material-symbols/memory-rounded';
 import MouseIcon from '~icons/material-symbols/mouse-outline-rounded';
 import MusicNoteIcon from '~icons/material-symbols/music-note-rounded';
 import PlayCircleIcon from '~icons/material-symbols/play-circle-outline-rounded';
 import SendIcon from '~icons/material-symbols/send-outline-rounded';
-import SettingsIcon from '~icons/material-symbols/settings-outline-rounded';
 import WebIcon from '~icons/material-symbols/web-asset-rounded';
 
-export const MAC_SPECS: readonly SpecItem[] = [
-  { label: 'Model', value: 'MacBook Air M5', icon: LaptopMacIcon },
-  { label: 'Memory', value: '16GB Unified', icon: MemoryIcon },
-  { label: 'Storage', value: '512GB SSD', icon: HardDriveIcon },
-  { label: 'OS', value: 'macOS Golden Gate 27.2.1', icon: SettingsIcon },
+export const MAC_SPECS: readonly DetailItem[] = [
+  { label: 'Model', value: 'MacBook Air M5' },
+  { label: 'Memory', value: '16 GB unified memory' },
+  { label: 'Storage', value: '512 GB SSD' },
+  { label: 'Operating system', value: 'macOS Golden Gate 27.2.1' },
 ];
 
 export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Xcode',
     category: 'Development',
-    description: 'Building and learning Swift & SwiftUI apps.',
+    description: 'I use Xcode to learn Swift and build apps with SwiftUI.',
     icon: CodeIcon,
     image: '/media/apps/xcode-400.webp',
     imageSrcset:
@@ -34,7 +30,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Antigravity IDE',
     category: 'Editor',
-    description: 'Primary IDE for web, TypeScript, Svelte and agentic workflows.',
+    description: 'My primary editor for Svelte and TypeScript, with built-in coding agents.',
     icon: CodeIcon,
     image: '/media/apps/antigravity-400.webp',
     imageSrcset:
@@ -45,7 +41,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Safari',
     category: 'Browser',
-    description: 'Default daily browser: fast, quiet and easy on battery.',
+    description: 'My default browser for its speed and battery efficiency.',
     icon: WebIcon,
     image: '/media/apps/safari.webp',
     imageKind: 'icon',
@@ -54,7 +50,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Helium',
     category: 'Browser',
-    description: 'Minimal, privacy-focused browser for clean, distraction-free browsing.',
+    description: 'A browser with a simple interface and an emphasis on privacy.',
     icon: WebIcon,
     image: '/media/apps/helium.webp',
     imageKind: 'banner',
@@ -64,7 +60,7 @@ export const MAC_APPS: readonly SetupApp[] = [
     name: 'Purge',
     category: 'Utilities',
     description:
-      'Free, open-source Mac cleaner for caches, developer clutter, app leftovers and large files.',
+      'A free, open-source tool for clearing caches and leftover app files. It also finds large files.',
     icon: CleaningIcon,
     image: '/media/apps/purge-400.webp',
     imageSrcset:
@@ -75,7 +71,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Koda',
     category: 'Music',
-    description: 'Native SwiftUI Liquid Glass client for YouTube Music.',
+    description: 'A YouTube Music app built with SwiftUI that uses Liquid Glass.',
     icon: MusicNoteIcon,
     image: '/media/apps/koda-400.webp',
     imageSrcset:
@@ -86,7 +82,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'IINA',
     category: 'Media',
-    description: 'Modern, native macOS media player built on mpv.',
+    description: 'A Mac media player built on mpv.',
     icon: PlayCircleIcon,
     image: '/media/apps/icon.webp',
     imageKind: 'icon',
@@ -95,7 +91,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'Blip',
     category: 'Transfer',
-    description: 'Instant cross-device file transfers between Mac and Android.',
+    description: 'File transfers between my Mac and Android phone.',
     icon: SendIcon,
     image: '/media/apps/blip-400.webp',
     imageSrcset:
@@ -106,7 +102,7 @@ export const MAC_APPS: readonly SetupApp[] = [
   {
     name: 'The Unarchiver',
     category: 'Utilities',
-    description: 'Handles every archive format cleanly without getting in the way.',
+    description: 'My utility for opening compressed files on the Mac.',
     icon: ArchiveIcon,
     image: '/media/apps/unarchiver-400.webp',
     imageSrcset:

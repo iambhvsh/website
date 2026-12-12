@@ -25,14 +25,7 @@
 <Section id="not-found">
   <div class="missing-hero">
     <div class="hero-left">
-      <span class="error-pill label">Error 404</span>
-
       <h1 class="hero missing-title">Page not found</h1>
-
-      <p class="bm missing-sub">
-        <code class="path-chip">{page.url.pathname}</code>
-        doesn’t exist or may have moved.
-      </p>
 
       <div class="row acts">
         <Button href="/">
@@ -49,12 +42,6 @@
           Go back
         </Button>
       </div>
-
-      <div class="quick-nav" aria-label="Available pages">
-        {#each NAV_ITEMS as item (item.href)}
-          <a href={item.href} class="quick-pill label">{item.label}</a>
-        {/each}
-      </div>
     </div>
 
     <div class="hero-visual" role="presentation" onpointerenter={cycleShape} onclick={cycleShape}>
@@ -65,6 +52,17 @@
       </div>
     </div>
   </div>
+</Section>
+
+<Section id="available-pages" title="Available pages">
+  <p class="missing-sub">
+    Error 404. The page at <code>{page.url.pathname}</code> may have moved.
+  </p>
+  <nav class="quick-nav" aria-label="Available pages">
+    {#each NAV_ITEMS as item (item.href)}
+      <a href={item.href}>{item.label}</a>
+    {/each}
+  </nav>
 </Section>
 
 <style>
@@ -90,15 +88,6 @@
     min-width: 0;
   }
 
-  .error-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    border-radius: var(--r-full);
-    background: var(--tc);
-    color: var(--ontc);
-  }
-
   .missing-title {
     font-size: clamp(42px, 6.8vw, 76px);
     line-height: 0.94;
@@ -108,47 +97,27 @@
   .missing-sub {
     font-size: clamp(16px, 1.8vw, 19px);
     color: var(--onv);
-    max-width: 42ch;
     line-height: 1.6;
   }
 
-  .path-chip {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: var(--r-full);
-    background: var(--sf2);
+  .missing-sub code {
     color: var(--on);
-    font-family: inherit;
-    font-size: 0.92em;
-    max-width: 100%;
     overflow-wrap: anywhere;
   }
 
   .quick-nav {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 4px;
+    gap: 8px 24px;
+    margin-top: 12px;
   }
 
-  .quick-pill {
+  .quick-nav a {
     display: inline-flex;
     align-items: center;
-    padding: 6px 14px;
-    border-radius: var(--r-full);
-    background: var(--sf);
-    color: var(--onv);
-    text-decoration: none;
-    transition:
-      background-color var(--dur-short4) var(--ease-emphasized),
-      color var(--dur-short4) var(--ease-emphasized),
-      border-radius var(--dur-spring-fast) var(--spring-fast);
-  }
-
-  .quick-pill:hover {
-    background: var(--sc);
-    color: var(--onsc);
-    border-radius: var(--r-md);
+    min-height: 44px;
+    color: var(--p);
+    text-underline-offset: 3px;
   }
 
   .stage {
@@ -211,8 +180,7 @@
       gap: 14px;
     }
 
-    .acts,
-    .quick-nav {
+    .acts {
       justify-content: center;
     }
   }

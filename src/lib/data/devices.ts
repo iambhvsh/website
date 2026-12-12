@@ -6,21 +6,19 @@ import SmartphoneIcon from '~icons/material-symbols/smartphone-outline';
 export const DEVICES: readonly DeviceItem[] = [
   {
     name: 'MacBook Air M5',
-    description:
-      'My main machine for writing code, building interfaces and running everything day to day.',
+    description: 'Where I do most of my coding.',
     icon: LaptopMacIcon,
     href: '/mac',
   },
   {
     name: 'Motorola Edge 50 Fusion',
-    description:
-      'My daily phone, and the Android device I carry while building and using my own apps.',
+    description: 'The Android phone I use every day, including for my own apps.',
     icon: SmartphoneIcon,
     href: '/phone',
   },
   {
     name: 'CMF Buds 2 Plus',
-    description: 'My earbuds for music, calls and focus while I work.',
+    description: 'My earbuds for music and calls.',
     icon: EarbudsIcon,
   },
 ];

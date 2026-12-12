@@ -7,11 +7,6 @@
   import RssFeedIcon from '~icons/material-symbols/rss-feed-rounded';
   import Post from './Post.svelte';
 
-  const WRITING_CHIPS = [
-    { label: 'Topics', value: 'Design & Code', icon: EditNoteIcon },
-    { label: 'Feed', value: 'RSS available', icon: RssFeedIcon },
-  ] as const;
-
   const writingMenuItems: readonly SplitMenuItem[] = [
     {
       label: 'RSS feed',
@@ -39,10 +34,8 @@
 
 <Section id="writing">
   <Subhero
-    eyebrow="Writing"
     title="Writing"
-    subtitle="Essays, notes, and posts on software, interfaces, and things I’m learning."
-    chips={WRITING_CHIPS}
+    subtitle="Notes on learning Swift and essays on software and design."
     icon={EditNoteIcon}
     initialShape={2}
     scrollHref="#posts-list"

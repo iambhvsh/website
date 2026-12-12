@@ -1,14 +1,14 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-  import type { SetupApp, SpecItem } from '#lib/types/index.ts';
-  import { Card, Section, Subhero } from '#lib/ui/index.ts';
+  import type { DetailItem, SetupApp } from '#lib/types/index.ts';
+  import { Card, DetailList, Section, Subhero } from '#lib/ui/index.ts';
   import ArrowOutwardIcon from '~icons/material-symbols/arrow-outward-rounded';
 
   interface Props {
     id: 'mac' | 'phone';
     title: string;
     subtitle: string;
-    specs: readonly SpecItem[];
+    specs: readonly DetailItem[];
     appsTitle: string;
     apps: readonly SetupApp[];
     illustration?: Snippet;
@@ -22,76 +22,69 @@
 
 <Section {id} class="setup-page">
   <Subhero
-    eyebrow={id === 'mac' ? 'Workstation' : 'Daily driver'}
     {title}
     {subtitle}
-    chips={specs}
     visual={illustration}
-    scrollHref="#apps"
-    scrollLabel={appsTitle}
+    scrollHref="#specifications"
+    scrollLabel="Specifications"
   />
+</Section>
 
-  <div id="apps" class="apps-section">
-    <h2 class="headline apps-heading">{appsTitle}</h2>
-    <div class="masonry">
-      {#each apps as app (app.name)}
-        {@const IconComponent = app.icon}
-        <div class="masonry-item">
-          <Card compact href={app.url} external={Boolean(app.url)} class="setup-card">
-            {#if app.image && app.imageKind === 'banner'}
-              <div class="app-banner">
-                <img
-                  src={app.image}
-                  srcset={app.imageSrcset}
-                  sizes={app.imageSrcset ? bannerSizes : undefined}
-                  alt={app.name}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            {:else if app.image}
-              <div class="icon-stage">
-                <img
-                  src={app.image}
-                  alt="{app.name} icon"
-                  width="68"
-                  height="68"
-                  class="app-thumb"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            {:else}
-              <div class="icon-stage">
-                <span class="app-icon" aria-hidden="true"><IconComponent /></span>
-              </div>
-            {/if}
-            <div class="app-meta">
-              <div class="app-top">
-                <span class="label app-cat">{app.category}</span>
-                {#if app.url}<ArrowOutwardIcon class="ext-icon" aria-hidden="true" />{/if}
-              </div>
-              <h3 class="tl flex600">{app.name}</h3>
-              <p class="bm app-desc">{app.description}</p>
+<Section id="specifications" title="Specifications">
+  <DetailList items={specs} />
+</Section>
+
+<Section id="apps" title={appsTitle}>
+  <div class="masonry">
+    {#each apps as app (app.name)}
+      {@const IconComponent = app.icon}
+      <div class="masonry-item">
+        <Card compact href={app.url} external={Boolean(app.url)} class="setup-card">
+          {#if app.image && app.imageKind === 'banner'}
+            <div class="app-banner">
+              <img
+                src={app.image}
+                srcset={app.imageSrcset}
+                sizes={app.imageSrcset ? bannerSizes : undefined}
+                alt={app.name}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          </Card>
-        </div>
-      {/each}
-    </div>
+          {:else if app.image}
+            <div class="icon-stage">
+              <img
+                src={app.image}
+                alt="{app.name} icon"
+                width="68"
+                height="68"
+                class="app-thumb"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          {:else}
+            <div class="icon-stage">
+              <span class="app-icon" aria-hidden="true"><IconComponent /></span>
+            </div>
+          {/if}
+          <div class="app-meta">
+            <div class="app-top">
+              <span class="label app-cat">{app.category}</span>
+              {#if app.url}<ArrowOutwardIcon class="ext-icon" aria-hidden="true" />{/if}
+            </div>
+            <h3 class="tl flex600">{app.name}</h3>
+            <p class="bm app-desc">{app.description}</p>
+          </div>
+        </Card>
+      </div>
+    {/each}
   </div>
 </Section>
 
 <style>
   :global(.setup-page) {
     padding-top: 0 !important;
-  }
-
-  .apps-section {
-    padding: 40px 0 32px;
-  }
-
-  .apps-heading {
-    margin-bottom: 24px;
   }
 
   .app-banner {
@@ -166,10 +159,6 @@
   }
 
   @media (max-width: 640px) {
-    .apps-section {
-      padding: 28px 0 16px;
-    }
-
     .app-banner img {
       max-height: 180px;
     }

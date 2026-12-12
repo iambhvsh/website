@@ -8,13 +8,11 @@
 
 <section class="heroSec" id="top">
   <div class="hero-left">
-    <span class="greet-pill label">Hello, I’m</span>
-
     <h1 class="hero h">{SITE.fullName}</h1>
 
     <p class="lead inline">
-      I’m an IT student and developer based in {SITE.location}. I build <b>web interfaces</b>,
-      developer tools, and small systems.
+      I’m a software developer and IT student based in {SITE.location}. I build web interfaces,
+      Android apps, and developer tools.
     </p>
 
     <div class="row acts">
@@ -63,15 +61,6 @@
   .hero-left {
     align-items: flex-start;
     gap: 24px;
-  }
-
-  .greet-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 6px 14px;
-    border-radius: var(--r-full);
-    background: var(--pc);
-    color: var(--onpc);
   }
 
   .hero.h {
