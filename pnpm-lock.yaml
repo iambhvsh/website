@@ -12,8 +12,8 @@ importers:
   .:
     dependencies:
       '@fontsource-variable/google-sans-flex':
-        specifier: ^5.3.2
-        version: 5.3.2
+        specifier: ^5.3.5
+        version: 5.3.5
       '@vercel/analytics':
         specifier: ^2.0.1
         version: 2.0.1(@sveltejs/kit@3.4.1(@sveltejs/vite-plugin-svelte@7.3.2(svelte@5.59.2)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.59.2)(typescript@6.0.3)(vite@8.4.0(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.59.2)
@@ -87,8 +87,8 @@ packages:
   '@emnapi/wasi-threads@1.2.2':
     resolution: {integrity: sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==}
 
-  '@fontsource-variable/google-sans-flex@5.3.2':
-    resolution: {integrity: sha512-y7k6vuO6ib6GdOns4Da7NungIK7W5PXblS+ObXyaHPcKNKNSmJrEFMzsMsIL2SINGjV3+knXzyGnyfcj4X44qw==}
+  '@fontsource-variable/google-sans-flex@5.3.5':
+    resolution: {integrity: sha512-M+OUgwQEUT/v24G9hBqaBH0VmGjCiKZA7ecv3lMoaVXf4QXk7fjoIPmkIdWyascy/mGNCGeyAm7zqoPdzcxPIg==}
 
   '@iconify-json/material-symbols@1.2.101':
     resolution: {integrity: sha512-k2cOWfrsLM9TpCr34UZ34toSotApzFDxh+DX7tVk4EkqO2XhoiuDPs1oAbiZSJQQ3JHjhkS9kBlMFa36yYda0Q==}
@@ -1440,7 +1440,7 @@ snapshots:
       tslib: 2.9.1
     optional: true
 
-  '@fontsource-variable/google-sans-flex@5.3.2': {}
+  '@fontsource-variable/google-sans-flex@5.3.5': {}
 
   '@iconify-json/material-symbols@1.2.101':
     dependencies:
