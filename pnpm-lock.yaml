@@ -18,8 +18,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(@sveltejs/kit@3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.0)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.61.0)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.61.0)
       '@vercel/functions':
-        specifier: ^4.0.0
-        version: 4.0.0(ws@8.23.4)
+        specifier: ^4.0.8
+        version: 4.0.8(ws@8.23.4)
       '@xmldom/xmldom':
         specifier: ^0.9.12
         version: 0.9.12
@@ -698,15 +698,15 @@ packages:
       vue-router:
         optional: true
 
-  '@vercel/cli-config@0.5.1':
-    resolution: {integrity: sha512-vysmbQNNeR01xcp9DMZlKJusTHAQ7H6nwTKgOgIy5u6Q8gmjkRa/cW16wYOCABnMCqtgv1p8no9bDFUphsr6hA==}
+  '@vercel/cli-config@0.6.4':
+    resolution: {integrity: sha512-uzzTXQs08K3hrLRXQyk1d2D/5vc8+X4huEpi+p1q4kOka815Cruj2cuaQYeRqTOoxGSU6Vyzl7qTgEWq160g/Q==}
 
-  '@vercel/cli-exec@2.0.0':
-    resolution: {integrity: sha512-qB5O22IFMCOV5AC783P0SSIzn6+MNM8WJYkxDZP8TkAtn/sH03aJovyhRHMPk578kD8A/3RTJmCG4iSyB3JrPg==}
+  '@vercel/cli-exec@2.0.4':
+    resolution: {integrity: sha512-Fxduw9HQo3egHqXGwLKhHLFJDFpAyAqaCRVMo8X5iCqgeMvX6YUYVhXz9pelvGlnFi/izO0x8Bh8NyvBt3/qDw==}
     engines: {node: '>= 22'}
 
-  '@vercel/functions@4.0.0':
-    resolution: {integrity: sha512-83eeOMVx2yL9fPUzQljXuqYsU+tOwbfbyhFk1CsYL2Uq7L/oDgUz9IuHsrQtOoin+rkxdF4kSwkZaISPR8BQkg==}
+  '@vercel/functions@4.0.8':
+    resolution: {integrity: sha512-RsywMiyBhqSvBKWfxjUL6V+jiwWknMReBg6+rQQQU3zEsG8jEzDbHWGc5ZV5zQsCUDpqjhQa+FdoUI3A6k9Azw==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@aws-sdk/credential-provider-web-identity': '*'
@@ -722,8 +722,8 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@vercel/oidc@6.0.0':
-    resolution: {integrity: sha512-xO3ya5a7JiX5YxKbt36U1l5tEEvAEqTLjz6xwpugo17EBEU3lStln3BUG1+RYVIbGWgpS96nGLM+XGdAfcnDLw==}
+  '@vercel/oidc@6.0.8':
+    resolution: {integrity: sha512-bP/o0Uv2viZ8hy9sz+aRDszVC49Jr9Z1gGfpBuRLCJSmXVHuXa2GOE1R+zgHjw9NTEd0KwFm6GPK7KXEdWitCg==}
     engines: {node: '>= 22'}
 
   '@xmldom/xmldom@0.9.12':
@@ -1814,18 +1814,18 @@ snapshots:
       '@sveltejs/kit': 3.5.2(@sveltejs/vite-plugin-svelte@7.3.3(svelte@5.61.0)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)))(svelte@5.61.0)(typescript@6.0.3)(vite@8.4.2(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1))
       svelte: 5.61.0
 
-  '@vercel/cli-config@0.5.1':
+  '@vercel/cli-config@0.6.4':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
 
-  '@vercel/cli-exec@2.0.0':
+  '@vercel/cli-exec@2.0.4':
     dependencies:
       execa: 5.1.1
 
-  '@vercel/functions@4.0.0(ws@8.23.4)':
+  '@vercel/functions@4.0.8(ws@8.23.4)':
     dependencies:
-      '@vercel/oidc': 6.0.0
+      '@vercel/oidc': 6.0.8
     optionalDependencies:
       ws: 8.23.4
 
@@ -1848,10 +1848,10 @@ snapshots:
       - rollup
       - supports-color
 
-  '@vercel/oidc@6.0.0':
+  '@vercel/oidc@6.0.8':
     dependencies:
-      '@vercel/cli-config': 0.5.1
-      '@vercel/cli-exec': 2.0.0
+      '@vercel/cli-config': 0.6.4
+      '@vercel/cli-exec': 2.0.4
 
   '@xmldom/xmldom@0.9.12': {}
 
