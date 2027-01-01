@@ -3,7 +3,7 @@
   import { afterNavigate, onNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { inject, pageview } from '@vercel/analytics';
-  import '@fontsource-variable/google-sans-flex';
+  import '@fontsource-variable/google-sans-flex/full.css';
   import '../styles/tokens.css';
   import '../styles/typography.css';
   import '../styles/base.css';
