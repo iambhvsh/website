@@ -3,12 +3,12 @@
     'Google Sans Flex Variable', 'Google Sans Flex', 'Google Sans', system-ui, sans-serif;
 
   /* Material 3 Expressive: Light palette */
-  --bg: #fafafa;
+  --bg: #f9f9ff;
   --sf-lowest: #ffffff;
-  --sf: #f0f0f0;
-  --sf2: #eaeaea;
-  --sf3: #e4e4e4;
-  --sf4: #dcdcdc;
+  --sf: #eef0f8;
+  --sf2: #e8eaf3;
+  --sf3: #e2e5ee;
+  --sf4: #dcdfe9;
   --on: #1a1a1a;
   --onv: #515151;
   --ol: #6b6b6b;
@@ -17,14 +17,14 @@
   --onp: #ffffff;
   --pc: #dce7f7;
   --onpc: #243b5c;
-  --s: #4d5c72;
+  --s: #65558f;
   --ons: #ffffff;
-  --sc: #e6ebf3;
-  --onsc: #354257;
-  --t: #455879;
+  --sc: #eae2fb;
+  --onsc: #3f3267;
+  --t: #8c3f6d;
   --ont: #ffffff;
-  --tc: #e0e8f5;
-  --ontc: #2d405d;
+  --tc: #ffd8ec;
+  --ontc: #5f1a47;
 
   --r-xs: 4px;
   --r-sm: 8px;
@@ -129,12 +129,12 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #141414;
-    --sf-lowest: #0f0f0f;
-    --sf: #1f1f1f;
-    --sf2: #262626;
-    --sf3: #2e2e2e;
-    --sf4: #383838;
+    --bg: #111318;
+    --sf-lowest: #0c0e13;
+    --sf: #1d2026;
+    --sf2: #24272e;
+    --sf3: #2c2f36;
+    --sf4: #363941;
     --on: #ededed;
     --onv: #bfbfbf;
     --ol: #a0a0a0;
@@ -143,25 +143,25 @@
     --onp: #1d304c;
     --pc: #2b3c55;
     --onpc: #d7e6ff;
-    --s: #b7c4d9;
-    --ons: #273449;
-    --sc: #303948;
-    --onsc: #dce5f3;
-    --t: #b3c2df;
-    --ont: #263654;
-    --tc: #33415a;
-    --ontc: #dee8fb;
+    --s: #cfbdfe;
+    --ons: #36265d;
+    --sc: #463a6b;
+    --onsc: #eaddff;
+    --t: #ffafd7;
+    --ont: #55113e;
+    --tc: #6f2855;
+    --ontc: #ffd8ec;
     color-scheme: dark;
   }
 }
 
 :root[data-theme='dark'] {
-  --bg: #141414;
-  --sf-lowest: #0f0f0f;
-  --sf: #1f1f1f;
-  --sf2: #262626;
-  --sf3: #2e2e2e;
-  --sf4: #383838;
+  --bg: #111318;
+  --sf-lowest: #0c0e13;
+  --sf: #1d2026;
+  --sf2: #24272e;
+  --sf3: #2c2f36;
+  --sf4: #363941;
   --on: #ededed;
   --onv: #bfbfbf;
   --ol: #a0a0a0;
@@ -170,13 +170,13 @@
   --onp: #1d304c;
   --pc: #2b3c55;
   --onpc: #d7e6ff;
-  --s: #b7c4d9;
-  --ons: #273449;
-  --sc: #303948;
-  --onsc: #dce5f3;
-  --t: #b3c2df;
-  --ont: #263654;
-  --tc: #33415a;
-  --ontc: #dee8fb;
+  --s: #cfbdfe;
+  --ons: #36265d;
+  --sc: #463a6b;
+  --onsc: #eaddff;
+  --t: #ffafd7;
+  --ont: #55113e;
+  --tc: #6f2855;
+  --ontc: #ffd8ec;
   color-scheme: dark;
 }
