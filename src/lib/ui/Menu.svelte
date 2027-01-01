@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import CheckIcon from '~icons/material-symbols/check-rounded';
   import type { SplitMenuItem } from './Split.svelte';
 
@@ -11,9 +12,55 @@
   }
 
   let { items, align, menuLabel, onSelect, onClose }: Props = $props();
+
+  let menuEl: HTMLDivElement;
+  let trigger: HTMLElement | null | undefined;
+
+  const menuItems = () => [...menuEl.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+
+  onMount(() => {
+    trigger = menuEl.parentElement?.querySelector<HTMLElement>('[aria-haspopup="menu"]');
+    menuItems()[0]?.focus({ preventScroll: true });
+  });
+
+  function handleKeyDown(event: KeyboardEvent) {
+    const list = menuItems();
+    const index = list.indexOf(document.activeElement as HTMLElement);
+    let next: number;
+
+    if (event.key === 'ArrowDown') next = (index + 1) % list.length;
+    else if (event.key === 'ArrowUp') next = (index - 1 + list.length) % list.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = list.length - 1;
+    else {
+      if (event.key === 'Escape' || event.key === 'Tab') {
+        if (event.key === 'Escape') event.preventDefault();
+        // Focus the trigger first, so Tab continues from there
+        trigger?.focus();
+        onClose();
+      }
+      return;
+    }
+
+    event.preventDefault();
+    list[next]?.focus();
+  }
+
+  function select(item: SplitMenuItem) {
+    trigger?.focus();
+    onSelect(item);
+  }
 </script>
 
-<div class="split-menu" class:align-end={align === 'end'} role="menu" aria-label={menuLabel}>
+<div
+  class="split-menu"
+  class:align-end={align === 'end'}
+  role="menu"
+  tabindex="-1"
+  aria-label={menuLabel}
+  bind:this={menuEl}
+  onkeydown={handleKeyDown}
+>
   {#each items as item (item.label)}
     {#snippet itemBody()}
       {@const ItemIcon = item.icon}
@@ -39,6 +86,7 @@
         target={item.external ? '_blank' : undefined}
         rel={item.external ? 'noopener noreferrer' : undefined}
         role="menuitem"
+        tabindex="-1"
         onclick={onClose}
       >
         {@render itemBody()}
@@ -49,7 +97,8 @@
         class="menu-item label"
         class:selected={item.selected}
         role="menuitem"
-        onclick={() => onSelect(item)}
+        tabindex="-1"
+        onclick={() => select(item)}
       >
         {@render itemBody()}
       </button>
